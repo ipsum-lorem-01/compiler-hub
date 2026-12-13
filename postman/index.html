@@ -885,7 +885,7 @@ input.fi.mono,textarea.fi{font-family:var(--mono);font-size:11.5px}
 <script>(function(){var c=window.HUB_AUTH||{};if(!(c.url&&c.anonKey))return;
 document.documentElement.classList.add('hub-wait');
 /* no Supabase cookie at all: skip the wait and go straight to the login */
-if(!/(^|;\s*)sb-[^=]*-auth-token/.test(document.cookie))location.replace(new URL('../?login=1&next='+encodeURIComponent(location.pathname),location.href));})();</script>
+if(!matchMedia('(max-width:880px), (hover:none) and (pointer:coarse) and (max-width:1180px)').matches&&!/(^|;\s*)sb-[^=]*-auth-token/.test(document.cookie))location.replace(new URL('../?login=1&next='+encodeURIComponent(location.pathname),location.href));})();</script>
 <link rel="stylesheet" href="../auth/header.css">
 <script type="module" src="../auth/guard.js"></script>
 <!--HUB-GUARD-END-->

@@ -31,8 +31,26 @@ function addButtons(user) {
   else { out.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:99999'; document.body.appendChild(out); }
 }
 
+/* Phones / small tablets get a "use a laptop" screen instead of the compiler (styled in header.css). */
+const SMALL = '(max-width:880px), (hover:none) and (pointer:coarse) and (max-width:1180px)';
+function mobileBlock() {
+  if (document.getElementById('mobileBlock')) return;
+  const name = (document.title.split(/[|·—]/)[0] || 'This compiler').trim();
+  const box = document.createElement('div');
+  box.id = 'mobileBlock'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'mbTitle');
+  box.innerHTML = '<div class="mb-card"><i class="mb-mark" aria-hidden="true">HS</i>'
+    + '<span class="mb-icon" aria-hidden="true">\u{1F4BB}</span>'
+    + '<h1 id="mbTitle">Please open this on a laptop or desktop</h1><p></p>'
+    + '<a href="' + new URL('../', location.href).pathname + '">← Back to Compiler Hub</a></div>';
+  box.querySelector('p').textContent = name + ' needs a bigger screen and a keyboard to write and run code. You can still browse Compiler Hub on your phone.';
+  document.body.appendChild(box);
+}
+
 (async () => {
   const ready = (fn) => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+  const allowMobile = root.hasAttribute('data-allow-mobile');   /* the training site reads fine on a phone */
+  if (!allowMobile && matchMedia(SMALL).matches) { root.classList.remove('hub-wait'); ready(mobileBlock); return; }
+  if (!allowMobile) addEventListener('resize', () => { if (matchMedia(SMALL).matches) ready(mobileBlock); });
   if (!configured) { root.classList.remove('hub-wait'); ready(() => { addButtons(null); lockRunWidth(); }); console.warn('Compiler Hub: login is off (auth/config.js is empty).'); return; }
   const user = await currentUser();
   if (!user) return toLogin();

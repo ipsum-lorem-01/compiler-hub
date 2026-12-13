@@ -19,3 +19,24 @@
   .bar > .speed{display:none!important}
   #runBtn kbd,.bar > #run kbd{display:none!important}   /* Ctrl+Enter still works and is in the tooltip */
 }
+
+/* Phones and small tablets: the compilers need a big screen and a keyboard, so show a
+   "use a laptop" message instead (auth/guard.js adds #mobileBlock). */
+#mobileBlock{display:none}
+@media (max-width:880px), (hover:none) and (pointer:coarse) and (max-width:1180px){
+  html:not([data-allow-mobile]),html:not([data-allow-mobile]) body{overflow:hidden!important;height:100%!important}
+  html:not([data-allow-mobile]) body > *:not(#mobileBlock){display:none!important}
+  html.hub-wait:not([data-allow-mobile]) body{visibility:visible!important}
+  #mobileBlock{display:flex;position:fixed;inset:0;z-index:2147483647;align-items:center;justify-content:center;padding:24px 20px;
+    background:radial-gradient(circle at 12% 0%, rgba(28,126,214,.15), transparent 55%),radial-gradient(circle at 88% 4%, rgba(18,184,134,.13), transparent 50%),linear-gradient(180deg,#f8f7f3 0%,#eef2f6 55%,#f6f0e9 100%);
+    color:#0d141f;font:15px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;text-align:center}
+  :root[data-theme="dark"] #mobileBlock{background:radial-gradient(circle at 12% 0%, rgba(98,165,255,.17), transparent 55%),radial-gradient(circle at 88% 4%, rgba(61,220,151,.11), transparent 50%),linear-gradient(180deg,#0b1018 0%,#0a0f16 45%,#0e141d 100%);color:#e6edf5}
+  #mobileBlock .mb-card{max-width:380px;width:100%;padding:28px 22px;border-radius:16px;background:rgba(255,255,255,.85);border:1px solid rgba(13,23,35,.12);box-shadow:0 20px 50px rgba(0,0,0,.12)}
+  :root[data-theme="dark"] #mobileBlock .mb-card{background:rgba(20,28,39,.92);border-color:rgba(255,255,255,.10)}
+  #mobileBlock .mb-mark{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:14px;background:linear-gradient(135deg,#0d141f,#1c7ed6);color:#fff;font-weight:700;font-size:18px;font-style:normal;margin-bottom:14px}
+  #mobileBlock h1{margin:0 0 8px;font-size:21px;line-height:1.25}
+  #mobileBlock p{margin:0 0 18px;opacity:.8}
+  #mobileBlock .mb-icon{font-size:30px;display:block;margin-bottom:6px}
+  #mobileBlock a{display:inline-block;padding:11px 20px;border-radius:10px;background:#1c7ed6;color:#fff;font-weight:700;text-decoration:none}
+  :root[data-theme="dark"] #mobileBlock a{background:#62a5ff;color:#0a1e38}
+}
