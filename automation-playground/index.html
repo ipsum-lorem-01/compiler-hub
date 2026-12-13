@@ -40,6 +40,8 @@ code{font:12.5px/1.4 "JetBrains Mono",Consolas,monospace;background:var(--code);
 .wrap{max-width:1180px;margin:auto;padding:22px 16px 60px}
 .hero{display:grid;gap:8px;margin-bottom:18px}
 .hero h1{margin:0;font-size:28px;line-height:1.2}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero p code{white-space:nowrap}
 .hero p{margin:0;color:var(--muted);max-width:760px}
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .toc a{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none}
@@ -165,7 +167,7 @@ input[type=text],input[type=email],input[type=password],input[type=search],input
 
 <main class="wrap" id="advanced">
   <section class="hero">
-    <h1>Practice every Playwright concept</h1>
+    <h1>Practice every <em>Playwright concept</em></h1>
     <p>One page with the real-world widgets UI tests meet: forms, dropdowns, alerts, frames, tables, mouse and keyboard,
       uploads, downloads, waits, shadow DOM and flaky behaviour. Point Playwright or Selenium at
       <code>https://compiler-hub.vercel.app/automation-playground</code> and practise.</p>
