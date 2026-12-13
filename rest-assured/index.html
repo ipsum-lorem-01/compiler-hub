@@ -555,6 +555,7 @@ details.hd[open] summary::before{transform:rotate(90deg)}
 document.documentElement.classList.add('hub-wait');
 /* no Supabase cookie at all: skip the wait and go straight to the login */
 if(!/(^|;\s*)sb-[^=]*-auth-token/.test(document.cookie))location.replace(new URL('../?login=1&next='+encodeURIComponent(location.pathname),location.href));})();</script>
+<link rel="stylesheet" href="../auth/header.css">
 <script type="module" src="../auth/guard.js"></script>
 <!--HUB-GUARD-END-->
 

@@ -1,0 +1,21 @@
+/* Every compiler's top bar: always ONE row on desktop, so Run and the other buttons never jump
+   to a second line when a label changes (lesson title, "Saved", "Running…", Log out…).
+   Buttons keep their size and stay pinned right; only the brand name and the lesson title give way. */
+@media (min-width:881px){
+  .bar{flex-wrap:nowrap!important;overflow:hidden}
+  .bar > *{flex-shrink:0}
+  .bar > .spacer{flex:1 1 0!important;min-width:0!important}
+  .bar > .brand{flex-shrink:1;min-width:30px;overflow:hidden}
+  .bar > .brand > *{flex-shrink:0}
+  .bar > .brand *{white-space:nowrap}
+  .bar > .brand > b,.bar > .brand > span{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .bar > .ls-now{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #runBtn,.bar > #run{min-width:112px;justify-content:center}
+  #hubHome{white-space:nowrap}
+}
+@media (min-width:881px) and (max-width:1480px){ #hubHome .hh-l{display:none} }
+/* tight desktop widths: the typing-speed slider makes room so every button still fits */
+@media (min-width:881px) and (max-width:1100px){
+  .bar > .speed{display:none!important}
+  #runBtn kbd,.bar > #run kbd{display:none!important}   /* Ctrl+Enter still works and is in the tooltip */
+}
