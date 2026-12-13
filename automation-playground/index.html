@@ -44,7 +44,7 @@ code{font:12.5px/1.4 "JetBrains Mono",Consolas,monospace;background:var(--code);
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .toc a{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none}
 .toc a:hover{background:var(--panel2);color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
 .card.wide{grid-column:1 / -1}
 .card h2{margin:0 0 4px;font-size:18px}
@@ -137,6 +137,18 @@ body{background:
     radial-gradient(circle at 12% 0%, rgba(98,165,255,.17), transparent 55%),
     radial-gradient(circle at 88% 4%, rgba(61,220,151,.11), transparent 50%),
     linear-gradient(180deg,#0b1018 0%,#0a0f16 45%,#0e141d 100%);background-attachment:fixed}
+/* one control height so buttons, inputs and results line up */
+.btn{min-height:38px;justify-content:center}
+input[type=text],input[type=email],input[type=password],input[type=search],input[type=date],input:not([type]),select:not([multiple]){height:38px;padding-top:0;padding-bottom:0}
+.result{min-height:38px;display:flex;align-items:center}
+#page-table .btn{min-height:28px}
+.row > .result{margin:0;flex:1;min-width:0}
+.pair{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;align-items:center;margin-top:10px}
+.pair .btn{width:100%}
+.pair .result{margin:0}
+.files-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#dynamic-zone .btn,#dynamic-zone input{flex:none}
+.card > .row + .result,.card > .row + .area{margin-top:10px}
 </style>
 </head>
 <body>
@@ -210,28 +222,6 @@ body{background:
       </form>
     </section>
 
-    <!-- DROPDOWNS -->
-    <section class="card" id="dropdowns" aria-labelledby="dd-h">
-      <h2 id="dd-h">Custom Dropdowns</h2>
-      <p class="hint">Not a &lt;select&gt;: a button that opens a list, a long list with hidden items, and an auto-suggest box.</p>
-      <div class="row">
-        <div class="dd">
-          <button class="btn dropdown-toggle" type="button" id="role-toggle" aria-label="Select role" aria-haspopup="listbox" aria-expanded="false">Select role</button>
-          <ul class="dd-menu dropdown-menu" id="role-menu" role="listbox" aria-label="Roles" hidden>
-            <li role="option" data-value="admin">Admin</li><li role="option" data-value="editor">Editor</li><li role="option" data-value="viewer">Viewer</li>
-          </ul>
-        </div>
-        <div class="dd">
-          <button class="btn" type="button" id="item-toggle" aria-label="Select item" aria-haspopup="listbox" aria-expanded="false">Select item</button>
-          <ul class="dd-menu scroll" id="item-menu" role="listbox" aria-label="Items" hidden></ul>
-        </div>
-      </div>
-      <div class="sub">Auto-suggestion</div>
-      <div class="field"><label for="auto-suggest">Auto-suggestion</label>
-        <input id="auto-suggest" name="country-search" type="search" autocomplete="off" placeholder="Type a country, e.g. Ind"></div>
-      <ul class="suggestions" id="suggestions" hidden></ul>
-    </section>
-
     <!-- ALERTS -->
     <section class="card" id="alerts" aria-labelledby="al-h">
       <h2 id="al-h">Alerts</h2>
@@ -253,6 +243,28 @@ body{background:
         <button class="btn" type="button" id="new-tab">Open new tab</button>
         <button class="btn" type="button" id="new-window">Open new window</button>
       </div>
+    </section>
+
+    <!-- DROPDOWNS -->
+    <section class="card" id="dropdowns" aria-labelledby="dd-h">
+      <h2 id="dd-h">Custom Dropdowns</h2>
+      <p class="hint">Not a &lt;select&gt;: a button that opens a list, a long list with hidden items, and an auto-suggest box.</p>
+      <div class="row">
+        <div class="dd">
+          <button class="btn dropdown-toggle" type="button" id="role-toggle" aria-label="Select role" aria-haspopup="listbox" aria-expanded="false">Select role</button>
+          <ul class="dd-menu dropdown-menu" id="role-menu" role="listbox" aria-label="Roles" hidden>
+            <li role="option" data-value="admin">Admin</li><li role="option" data-value="editor">Editor</li><li role="option" data-value="viewer">Viewer</li>
+          </ul>
+        </div>
+        <div class="dd">
+          <button class="btn" type="button" id="item-toggle" aria-label="Select item" aria-haspopup="listbox" aria-expanded="false">Select item</button>
+          <ul class="dd-menu scroll" id="item-menu" role="listbox" aria-label="Items" hidden></ul>
+        </div>
+      </div>
+      <div class="sub">Auto-suggestion</div>
+      <div class="field"><label for="auto-suggest">Auto-suggestion</label>
+        <input id="auto-suggest" name="country-search" type="search" autocomplete="off" placeholder="Type a country, e.g. Ind"></div>
+      <ul class="suggestions" id="suggestions" hidden></ul>
     </section>
 
     <!-- FRAMES -->
@@ -349,14 +361,13 @@ body{background:
     <section class="card" id="files" aria-labelledby="fl-h">
       <h2 id="fl-h">Upload and Download</h2>
       <p class="hint">Single and multiple file inputs, a styled file chooser button, and two downloads.</p>
-      <div class="field"><label for="upload-single">Single file</label><input id="upload-single" type="file"></div>
-      <div class="field" style="margin-top:8px"><label for="upload-multi">Multiple files</label><input id="upload-multi" type="file" multiple></div>
-      <div class="row" style="margin-top:8px"><button class="btn" type="button" id="submit-upload">Upload</button><span class="result" id="upload-result" style="margin:0;flex:1"></span></div>
-      <div class="row" style="margin-top:10px">
-        <input id="upload-hidden" type="file" hidden>
-        <button class="btn" type="button" id="choose-file">Choose file</button>
-        <span id="chosen-file" class="result" style="margin:0;flex:1"></span>
+      <div class="files-grid">
+        <div class="field"><label for="upload-single">Single file</label><input id="upload-single" type="file"></div>
+        <div class="field"><label for="upload-multi">Multiple files</label><input id="upload-multi" type="file" multiple></div>
       </div>
+      <div class="pair"><button class="btn" type="button" id="submit-upload">Upload</button><span class="result" id="upload-result"></span></div>
+      <input id="upload-hidden" type="file" hidden>
+      <div class="pair"><button class="btn" type="button" id="choose-file">Choose file</button><span id="chosen-file" class="result"></span></div>
       <div class="row" style="margin-top:12px">
         <a class="btn" id="download-sample" href="sample.txt" download="sample.txt">Download sample file</a>
         <a class="btn" id="download-invoice" href="invoice.pdf" download="invoice.pdf">Download invoice PDF</a>
