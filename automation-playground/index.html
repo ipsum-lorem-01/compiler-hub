@@ -1,0 +1,560 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Playwright Practice | Automation Practice Playground</title>
+<meta name="description" content="A practice page for Playwright and Selenium: forms, dropdowns, alerts, frames, tables, mouse actions, uploads, downloads, waits and more.">
+<!-- relative links work at /automation-playground and /automation-playground/ alike -->
+<script>(function(){var p=location.pathname;if(!/\/$/.test(p)&&!/\.[a-z0-9]+$/i.test(p))p+='/';document.write('<base href="'+p.replace(/[^/]*$/,'')+'">');})();</script>
+<!-- one theme for the whole Compiler Hub: light unless the visitor picked dark -->
+<script>(function(){var t=null;try{t=localStorage.getItem('hub-theme');}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');})();</script>
+<style>
+:root{
+  --paper:#f6f4ef;--panel:#ffffff;--panel2:#f2f4f7;--soft:#f8fafc;--ink:#0d141f;--muted:#56606e;
+  --line:rgba(13,23,35,.12);--line-h:rgba(13,23,35,.26);--accent:#1c7ed6;--on-accent:#fff;
+  --ok:#2b8a3e;--bad:#c92a2a;--warn:#e67700;--chip:rgba(13,23,35,.06);--code:#eef2f7;
+}
+:root[data-theme="dark"]{
+  --paper:#0e131a;--panel:#141c27;--panel2:#1c2533;--soft:#10171f;--ink:#e6edf5;--muted:#a6b2c1;
+  --line:rgba(255,255,255,.10);--line-h:rgba(255,255,255,.24);--accent:#62a5ff;--on-accent:#0a1e38;
+  --ok:#69db7c;--bad:#ff8787;--warn:#ffc078;--chip:rgba(255,255,255,.07);--code:#1c2533;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+a{color:var(--accent)}
+code{font:12.5px/1.4 "JetBrains Mono",Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:5px}
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1180px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#0d141f,#1c7ed6);color:#fff;font:700 13px/1 Calibri,Carlito,sans-serif;font-style:normal;flex:none}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0}
+.brand b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .sp{flex:1}
+.btn{font:inherit;font-weight:700;font-size:13.5px;padding:7px 14px;border-radius:9px;border:1px solid var(--line-h);background:var(--panel);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.btn:hover{background:var(--panel2)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.pri:hover{filter:brightness(1.07)}
+.wrap{max-width:1180px;margin:auto;padding:22px 16px 60px}
+.hero{display:grid;gap:8px;margin-bottom:18px}
+.hero h1{margin:0;font-size:28px;line-height:1.2}
+.hero p{margin:0;color:var(--muted);max-width:760px}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
+.toc a{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none}
+.toc a:hover{background:var(--panel2);color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card.wide{grid-column:1 / -1}
+.card h2{margin:0 0 4px;font-size:18px}
+.card .hint{margin:0 0 14px;color:var(--muted);font-size:13px}
+.sub{margin:16px 0 8px;font-size:13px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field > label,.lbl{font-weight:700;font-size:13px}
+input[type=text],input[type=email],input[type=password],input[type=search],input:not([type]),select,textarea{
+  width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line-h);border-radius:9px;background:var(--soft);color:var(--ink)}
+textarea{min-height:70px;resize:vertical}
+select[multiple]{min-height:96px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.opts{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0}
+.opts label{display:inline-flex;align-items:center;gap:6px}
+.result{margin-top:10px;padding:8px 12px;border-radius:9px;background:var(--chip);font-weight:700;min-height:38px}
+.result:empty::before{content:"\2014";color:var(--muted);font-weight:400}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{background:var(--panel2);font-weight:700}
+.tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:700}
+.tag.paid{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.tag.pending{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}
+.tag.overdue{background:color-mix(in srgb,var(--bad) 18%,transparent);color:var(--bad)}
+.dd{position:relative;display:inline-block}
+.dd-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:20;min-width:180px;margin:0;padding:4px;list-style:none;background:var(--panel);border:1px solid var(--line-h);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.dd-menu[hidden]{display:none}
+.dd-menu li{padding:6px 10px;border-radius:7px;cursor:pointer}
+.dd-menu li:hover,.dd-menu li[aria-selected="true"]{background:var(--panel2)}
+.dd-menu.scroll{max-height:150px;overflow:auto}
+.suggestions{margin:4px 0 0;padding:4px;list-style:none;border:1px solid var(--line-h);border-radius:9px;background:var(--panel)}
+.suggestions[hidden]{display:none}
+.suggestions li{padding:5px 9px;border-radius:6px;cursor:pointer}
+.suggestions li:hover{background:var(--panel2)}
+.tip-wrap{position:relative;display:inline-block}
+.tooltip{position:absolute;left:0;top:calc(100% + 6px);white-space:nowrap;background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:7px;font-size:12.5px;visibility:hidden}
+.tip-wrap:hover .tooltip,.tip-wrap:focus-within .tooltip{visibility:visible}
+.area{padding:16px;border:1px dashed var(--line-h);border-radius:10px;background:var(--soft);text-align:center;user-select:none}
+.dnd{display:flex;gap:14px;flex-wrap:wrap}
+.dnd > div{width:140px;height:96px;display:grid;place-items:center;border-radius:12px;font-weight:700}
+#drag-item{background:var(--accent);color:var(--on-accent);cursor:grab}
+#drop-zone{border:2px dashed var(--line-h);background:var(--soft)}
+#drop-zone.over{border-color:var(--accent)}
+.cal{display:grid;grid-template-columns:repeat(7,34px);gap:3px;margin-top:6px;padding:8px;border:1px solid var(--line-h);border-radius:10px;background:var(--panel);width:max-content}
+.cal[hidden]{display:none}
+.cal .h{grid-column:1/-1;font-weight:700;text-align:center;margin-bottom:2px}
+.cal button{font:inherit;padding:5px 0;border:0;border-radius:6px;background:var(--panel2);color:var(--ink);cursor:pointer}
+.cal button:hover{background:var(--accent);color:var(--on-accent)}
+.progress{height:14px;border-radius:999px;background:var(--panel2);overflow:hidden;margin:8px 0}
+#progress-bar{height:100%;width:0;background:var(--ok);transition:width .15s linear}
+.toast{position:fixed;right:20px;bottom:20px;z-index:60;padding:12px 16px;border-radius:10px;background:var(--ok);color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(20px);opacity:0;pointer-events:none;transition:.2s}
+.toast.show{transform:none;opacity:1}
+#scroll-box{height:180px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+#scroll-box > div{padding:8px 12px;border-bottom:1px solid var(--line)}
+.sticky-wrap{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+#sticky-table thead th{position:sticky;top:0}
+iframe{width:100%;border:1px solid var(--line-h);border-radius:10px;background:#fff}
+img.broken{width:140px;height:80px;border:2px dashed var(--bad);border-radius:8px;object-fit:cover}
+.hidden-btn{display:none}
+.foot{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
+@media (max-width:900px){.grid{grid-template-columns:1fr}.cols3{grid-template-columns:1fr}.hero h1{font-size:23px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="in">
+    <a class="brand" href="../" aria-label="Compiler Hub home"><i class="mark" aria-hidden="true">HS</i><b>Automation Practice Playground</b></a>
+    <span class="sp"></span>
+    <button class="btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="toc">Menu</button>
+    <button class="btn" id="theme" type="button" aria-pressed="false">Dark mode</button>
+  </div>
+</header>
+
+<noscript><p style="margin:0;padding:10px 16px;background:#fff3bf;color:#5c3c00;text-align:center"><b>JavaScript is disabled.</b> The page still loads, but the interactive widgets need it.</p></noscript>
+
+<main class="wrap" id="advanced">
+  <section class="hero">
+    <h1>Practice every Playwright concept</h1>
+    <p>One page with the real-world widgets UI tests meet: forms, dropdowns, alerts, frames, tables, mouse and keyboard,
+      uploads, downloads, waits, shadow DOM and flaky behaviour. Point Playwright or Selenium at
+      <code>https://compiler-hub.vercel.app/automation-playground</code> and practise.</p>
+    <nav class="toc" id="toc" aria-label="Sections">
+      <a href="#forms">Forms</a><a href="#dropdowns">Dropdowns</a><a href="#alerts">Alerts</a><a href="#windows">Windows</a>
+      <a href="#frames">Frames</a><a href="#tables">Tables</a><a href="#dates">Dates</a><a href="#mouse">Mouse</a>
+      <a href="#files">Files</a><a href="#widgets">Widgets</a><a href="#waits">Waits</a><a href="#advanced-dom">Shadow DOM</a>
+    </nav>
+  </section>
+
+  <div class="grid">
+    <!-- FORMS -->
+    <section class="card wide" id="forms" aria-labelledby="forms-h">
+      <h2 id="forms-h">Form Controls</h2>
+      <p class="hint">Text inputs, radio buttons, checkboxes, native and multi-select dropdowns, a textarea, Submit and Reset.</p>
+      <form id="practice-form" class="form-card" onsubmit="return false" novalidate>
+        <div class="cols3">
+          <div class="field form-card"><label for="name">Name</label><input id="name" name="name" type="text" autocomplete="off"></div>
+          <div class="field form-card"><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="off"></div>
+          <div class="field form-card"><label for="password" id="password-label">Password</label><input id="password" name="password" type="password"></div>
+        </div>
+        <div class="sub">Gender</div>
+        <div class="opts" role="radiogroup" aria-label="Gender">
+          <label><input type="radio" name="gender" id="male" value="male"> Male</label>
+          <label><input type="radio" name="gender" id="female" value="female"> Female</label>
+        </div>
+        <div class="sub">Skills</div>
+        <div class="opts">
+          <label><input type="checkbox" id="chk-js" value="js"> JavaScript</label>
+          <label><input type="checkbox" id="chk-ts" value="ts"> TypeScript</label>
+          <label><input type="checkbox" id="chk-pw" value="pw"> Playwright</label>
+          <label><input type="checkbox" id="chk-java" value="java"> Java</label>
+          <label><input type="checkbox" id="chk-selenium" value="selenium"> Selenium</label>
+        </div>
+        <div class="cols3" style="margin-top:12px">
+          <div class="field"><label for="country">Country</label>
+            <select id="country" name="country">
+              <option value="">Choose a country</option>
+              <option value="India">India</option><option value="USA">USA</option><option value="UK">UK</option>
+              <option value="Germany">Germany</option><option value="Japan">Japan</option>
+            </select></div>
+          <div class="field"><label for="skills">Skills (multi-select)</label>
+            <select id="skills" name="skills" multiple>
+              <option value="js">JavaScript</option><option value="ts">TypeScript</option><option value="pw">Playwright</option>
+              <option value="api">API testing</option><option value="java">Java</option><option value="selenium">Selenium</option>
+            </select></div>
+          <div class="field"><label for="about">About you</label><textarea id="about" name="about"></textarea></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn pri" type="button" id="submit-form">Submit</button>
+          <button class="btn" type="button" id="reset-form">Reset</button>
+        </div>
+        <div class="result" id="form-result" role="status">Awaiting submission...</div>
+      </form>
+    </section>
+
+    <!-- DROPDOWNS -->
+    <section class="card" id="dropdowns" aria-labelledby="dd-h">
+      <h2 id="dd-h">Custom Dropdowns</h2>
+      <p class="hint">Not a &lt;select&gt;: a button that opens a list, a long list with hidden items, and an auto-suggest box.</p>
+      <div class="row">
+        <div class="dd">
+          <button class="btn dropdown-toggle" type="button" id="role-toggle" aria-label="Select role" aria-haspopup="listbox" aria-expanded="false">Select role</button>
+          <ul class="dd-menu dropdown-menu" id="role-menu" role="listbox" aria-label="Roles" hidden>
+            <li role="option" data-value="admin">Admin</li><li role="option" data-value="editor">Editor</li><li role="option" data-value="viewer">Viewer</li>
+          </ul>
+        </div>
+        <div class="dd">
+          <button class="btn" type="button" id="item-toggle" aria-label="Select item" aria-haspopup="listbox" aria-expanded="false">Select item</button>
+          <ul class="dd-menu scroll" id="item-menu" role="listbox" aria-label="Items" hidden></ul>
+        </div>
+      </div>
+      <div class="sub">Auto-suggestion</div>
+      <div class="field"><label for="auto-suggest">Auto-suggestion</label>
+        <input id="auto-suggest" name="country-search" type="search" autocomplete="off" placeholder="Type a country, e.g. Ind"></div>
+      <ul class="suggestions" id="suggestions" hidden></ul>
+    </section>
+
+    <!-- ALERTS -->
+    <section class="card" id="alerts" aria-labelledby="al-h">
+      <h2 id="al-h">Alerts</h2>
+      <p class="hint">JavaScript alert, confirm and prompt dialogs. The result of the last one is shown below.</p>
+      <div class="row">
+        <button class="btn" type="button" id="simple">Simple alert</button>
+        <button class="btn" type="button" id="confirm">Confirm alert</button>
+        <button class="btn" type="button" id="prompt">Prompt alert</button>
+      </div>
+      <div class="result" id="alert-result" role="status"></div>
+    </section>
+
+    <!-- WINDOWS -->
+    <section class="card" id="windows" aria-labelledby="win-h">
+      <h2 id="win-h">Windows and Tabs</h2>
+      <p class="hint">Open a page in the same tab, a new tab or a new window, then come back.</p>
+      <div class="row">
+        <button class="btn" type="button" id="same-tab">Open same tab</button>
+        <button class="btn" type="button" id="new-tab">Open new tab</button>
+        <button class="btn" type="button" id="new-window">Open new window</button>
+      </div>
+    </section>
+
+    <!-- FRAMES -->
+    <section class="card" id="frames" aria-labelledby="fr-h">
+      <h2 id="fr-h">Frames</h2>
+      <p class="hint">An iframe (<code>#demo-frame</code>) with a nested iframe inside it (<code>#inner-frame</code>).</p>
+      <iframe id="demo-frame" name="frame1" title="demo frame" src="frame.html" height="250"></iframe>
+    </section>
+
+    <!-- TABLES -->
+    <section class="card wide" id="tables" aria-labelledby="tb-h">
+      <h2 id="tb-h">Web Tables</h2>
+      <p class="hint">A static table, a table with checkboxes, a paginated table and a scrolling table with a sticky header.</p>
+      <div class="grid">
+        <div>
+          <div class="sub">Orders</div>
+          <table id="static-table">
+            <thead><tr><th>Order</th><th>Customer</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>#1001</td><td>Ava James</td><td>$120</td><td><span class="tag paid">Paid</span></td></tr>
+              <tr><td>#1002</td><td>Noah Smith</td><td>$75</td><td><span class="tag pending">Pending</span></td></tr>
+              <tr><td>#1003</td><td>Mia Khan</td><td>$210</td><td><span class="tag paid">Paid</span></td></tr>
+              <tr><td>#1004</td><td>Liam Rao</td><td>$48</td><td><span class="tag overdue">Overdue</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="sub">Invoices</div>
+          <table id="checkbox-table">
+            <thead><tr><th>Select</th><th>Invoice</th><th>Due</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td><input type="checkbox" aria-label="Select INV-201"></td><td>INV-201</td><td>$300</td><td>Paid</td></tr>
+              <tr><td><input type="checkbox" aria-label="Select INV-202"></td><td>INV-202</td><td>$150</td><td>Overdue</td></tr>
+              <tr><td><input type="checkbox" aria-label="Select INV-203"></td><td>INV-203</td><td>$123</td><td>Pending</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <div class="sub">Products (paginated)</div>
+          <table id="page-table">
+            <thead><tr><th>Product</th><th>Price</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+          <div class="row" style="margin-top:8px">
+            <button class="btn" type="button" id="prev-page">Previous page</button>
+            <span id="page-info">Page 1</span>
+            <button class="btn" type="button" id="next-page">Next page</button>
+          </div>
+        </div>
+        <div>
+          <div class="sub">Sticky header</div>
+          <div class="sticky-wrap">
+            <table id="sticky-table"><thead><tr><th>#</th><th>City</th><th>Visitors</th></tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DATES -->
+    <section class="card" id="dates" aria-labelledby="dt-h">
+      <h2 id="dt-h">Date Pickers</h2>
+      <p class="hint">A native date input, a text field filled by a button, and a custom calendar widget.</p>
+      <div class="field"><label for="date-native">Native date</label><input id="date-native" type="date"></div>
+      <div class="sub">US format (MM/DD/YYYY)</div>
+      <div class="row"><input id="date-text-us" type="text" aria-label="US date" placeholder="MM/DD/YYYY" style="max-width:180px">
+        <button class="btn" type="button" id="pick-today">Pick today</button></div>
+      <div class="sub">Calendar widget</div>
+      <div class="row"><input id="date-text-eu" type="text" aria-label="Calendar date" placeholder="MM/DD/YYYY" readonly style="max-width:180px">
+        <button class="btn" type="button" id="date-open-eu" aria-label="Open calendar">&#128197;</button></div>
+      <div class="cal" id="ui-datepicker-eu" hidden></div>
+    </section>
+
+    <!-- MOUSE -->
+    <section class="card" id="mouse" aria-labelledby="ms-h">
+      <h2 id="ms-h">Mouse and Keyboard</h2>
+      <p class="hint">Hover, right click, double click and drag and drop.</p>
+      <div class="row">
+        <span class="tip-wrap"><button class="btn" type="button" id="hover-btn">Hover me</button><span class="tooltip" role="tooltip">Tooltip visible</span></span>
+        <button class="btn" type="button" id="double-click">Double click me</button>
+      </div>
+      <div class="result" id="double-result"></div>
+      <div class="area" id="context-area" style="margin-top:10px">Right click inside this box</div>
+      <div class="result" id="context-result"></div>
+      <div class="sub">Drag and drop</div>
+      <div class="dnd"><div id="drag-item" draggable="true">Drag me</div><div id="drop-zone">Drop here</div></div>
+    </section>
+
+    <!-- FILES -->
+    <section class="card" id="files" aria-labelledby="fl-h">
+      <h2 id="fl-h">Upload and Download</h2>
+      <p class="hint">Single and multiple file inputs, a styled file chooser button, and two downloads.</p>
+      <div class="field"><label for="upload-single">Single file</label><input id="upload-single" type="file"></div>
+      <div class="field" style="margin-top:8px"><label for="upload-multi">Multiple files</label><input id="upload-multi" type="file" multiple></div>
+      <div class="row" style="margin-top:10px">
+        <input id="upload-hidden" type="file" hidden>
+        <button class="btn" type="button" id="choose-file">Choose file</button>
+        <span id="chosen-file" class="result" style="margin:0;flex:1"></span>
+      </div>
+      <div class="row" style="margin-top:12px">
+        <a class="btn" id="download-sample" href="sample.txt" download="sample.txt">Download sample file</a>
+        <a class="btn" id="download-invoice" href="invoice.pdf" download="invoice.pdf">Download invoice PDF</a>
+      </div>
+    </section>
+
+    <!-- WIDGETS -->
+    <section class="card" id="widgets" aria-labelledby="wg-h">
+      <h2 id="wg-h">Widgets</h2>
+      <p class="hint">Range slider, progress bar, toast notification and a broken image.</p>
+      <div class="field"><label for="range">Volume</label><input id="range" type="range" min="0" max="100" value="30"></div>
+      <div id="range-value">Value: 30</div>
+      <div class="sub">Progress</div>
+      <div class="progress"><div id="progress-bar" role="progressbar" aria-label="Upload progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"></div></div>
+      <div class="row"><button class="btn" type="button" id="auto-progress">Auto progress</button>
+        <button class="btn" type="button" id="show-toast">Show toast</button></div>
+      <div class="sub">Broken image</div>
+      <img id="broken-img" class="broken" src="missing-image.png" alt="Broken image example">
+    </section>
+
+    <!-- WAITS -->
+    <section class="card" id="waits" aria-labelledby="wt-h">
+      <h2 id="wt-h">Waits and Flaky Elements</h2>
+      <p class="hint">Infinite scroll, a delayed element, a button that gets replaced, a flaky action and an API call.</p>
+      <div class="sub">Infinite scroll</div>
+      <div id="scroll-box" tabindex="0" aria-label="Infinite scroll list"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" type="button" id="show-delayed">Show after 3s</button>
+        <button class="btn" type="button" id="stale-btn">Replace button</button>
+        <button class="btn" type="button" id="flaky-btn">Maybe works</button>
+        <button class="btn" type="button" id="fetch-data">Fetch data</button>
+      </div>
+      <div id="delayed-slot"></div>
+      <div id="stale-slot"></div>
+      <div class="result" id="flaky-result"></div>
+      <div class="result" id="api-result"></div>
+    </section>
+
+    <!-- SHADOW DOM -->
+    <section class="card" id="advanced-dom" aria-labelledby="sd-h">
+      <h2 id="sd-h">Shadow DOM and JS Executor</h2>
+      <p class="hint">A button inside an open shadow root, plus a hidden button and a read-only field for JavaScriptExecutor practice.</p>
+      <div id="shadow-host"></div>
+      <div class="row" style="margin-top:12px">
+        <button class="btn hidden-btn" type="button" id="hiddenButton" onclick="document.getElementById('js-result').textContent='Hidden button clicked'">Hidden button</button>
+        <input id="textBox" type="text" readonly value="" aria-label="Read-only text box" style="max-width:240px">
+      </div>
+      <div class="result" id="js-result"></div>
+    </section>
+  </div>
+
+  <p class="foot" id="footer">Automation Practice Playground &middot; part of <a href="../">Compiler Hub</a> &middot; designed &amp; developed by Hussain S I</p>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite">Saved successfully</div>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var on = function (id, ev, fn) { $(id).addEventListener(ev, fn); };
+
+  /* theme - shared with every Compiler Hub page */
+  function setTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    $('theme').textContent = t === 'dark' ? 'Light mode' : 'Dark mode';
+    $('theme').setAttribute('aria-pressed', String(t === 'dark'));
+  }
+  setTheme(document.documentElement.getAttribute('data-theme'));
+  on('theme', 'click', function () {
+    var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    setTheme(t); try { localStorage.setItem('hub-theme', t); } catch (e) {}
+  });
+  on('menu-btn', 'click', function () {
+    var open = this.getAttribute('aria-expanded') !== 'true';
+    this.setAttribute('aria-expanded', String(open));
+    $('toc').scrollIntoView({ block: 'center' });
+  });
+
+  /* form */
+  on('submit-form', 'click', function () { $('form-result').textContent = 'Submitted successfully'; });
+  on('reset-form', 'click', function () { $('practice-form').reset(); $('form-result').textContent = 'Reset complete'; });
+
+  /* custom dropdowns */
+  function dropdown(toggleId, menuId) {
+    var t = $(toggleId), m = $(menuId);
+    t.addEventListener('click', function () { var open = m.hidden; m.hidden = !open; t.setAttribute('aria-expanded', String(open)); });
+    m.addEventListener('click', function (e) {
+      var li = e.target.closest('[role=option]'); if (!li) return;
+      [].forEach.call(m.children, function (c) { c.setAttribute('aria-selected', String(c === li)); });
+      t.textContent = li.textContent; m.hidden = true; t.setAttribute('aria-expanded', 'false');
+    });
+    document.addEventListener('click', function (e) { if (!t.contains(e.target) && !m.contains(e.target)) { m.hidden = true; t.setAttribute('aria-expanded', 'false'); } });
+  }
+  for (var i = 1; i <= 20; i++) { var li = document.createElement('li'); li.setAttribute('role', 'option'); li.textContent = 'Option ' + i; $('item-menu').appendChild(li); }
+  dropdown('role-toggle', 'role-menu');
+  dropdown('item-toggle', 'item-menu');
+
+  /* auto-suggest */
+  var COUNTRIES = ['India', 'Indonesia', 'Iran', 'Ireland', 'Italy', 'Japan', 'Germany', 'Ghana', 'Brazil', 'Bangladesh', 'Canada', 'USA', 'UK'];
+  on('auto-suggest', 'input', function () {
+    var v = this.value.trim().toLowerCase(), box = $('suggestions');
+    box.innerHTML = '';
+    if (!v) { box.hidden = true; return; }
+    COUNTRIES.filter(function (c) { return c.toLowerCase().indexOf(v) === 0; }).forEach(function (c) {
+      var li = document.createElement('li'); li.textContent = c; box.appendChild(li);
+    });
+    box.hidden = !box.children.length;
+  });
+  on('suggestions', 'click', function (e) {
+    var li = e.target.closest('li'); if (!li) return;
+    $('auto-suggest').value = li.textContent; this.hidden = true;
+  });
+
+  /* alerts */
+  on('simple', 'click', function () { alert('This is a simple alert'); $('alert-result').textContent = 'Alert: OK'; });
+  on('confirm', 'click', function () { $('alert-result').textContent = 'Confirm: ' + (confirm('Do you want to continue?') ? 'OK' : 'Cancel'); });
+  on('prompt', 'click', function () {
+    var v = prompt('What is your name?');
+    $('alert-result').textContent = v === null ? 'Prompt: Cancel' : 'Prompt: ' + v;
+  });
+
+  /* windows */
+  on('same-tab', 'click', function () { location.href = 'hussain-playwright'; });
+  on('new-tab', 'click', function () { window.open('hussain-playwright', '_blank'); });
+  on('new-window', 'click', function () { window.open('hussain-playwright', 'hussainWindow', 'width=820,height=620'); });
+
+  /* tables */
+  var PRODUCTS = [['Laptop', '$999'], ['Mouse', '$25'], ['Keyboard', '$45'], ['Monitor', '$220'], ['Webcam', '$60'], ['Headset', '$80'], ['USB hub', '$30'], ['Desk lamp', '$40']];
+  var PER = 5, page = 1, pages = Math.ceil(PRODUCTS.length / PER);
+  function renderPage() {
+    var tb = document.querySelector('#page-table tbody'); tb.innerHTML = '';
+    PRODUCTS.slice((page - 1) * PER, page * PER).forEach(function (p) {
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td>' + p[0] + '</td><td>' + p[1] + '</td><td><button class="btn" type="button">Delete</button></td>';
+      tb.appendChild(tr);
+    });
+    $('page-info').textContent = 'Page ' + page;
+    $('prev-page').disabled = page === 1; $('next-page').disabled = page === pages;
+  }
+  on('next-page', 'click', function () { if (page < pages) { page++; renderPage(); } });
+  on('prev-page', 'click', function () { if (page > 1) { page--; renderPage(); } });
+  $('page-table').addEventListener('click', function (e) {
+    if (e.target.textContent === 'Delete') e.target.closest('tr').remove();
+  });
+  renderPage();
+  var CITIES = ['Chennai', 'Mumbai', 'Delhi', 'Bengaluru', 'Hyderabad', 'Pune', 'Kolkata', 'Jaipur', 'Kochi', 'Mysuru', 'Madurai', 'Goa'];
+  CITIES.forEach(function (c, i) {
+    var tr = document.createElement('tr'); tr.innerHTML = '<td>' + (i + 1) + '</td><td>' + c + '</td><td>' + (1200 + i * 137) + '</td>';
+    document.querySelector('#sticky-table tbody').appendChild(tr);
+  });
+
+  /* dates */
+  var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+  on('pick-today', 'click', function () {
+    var d = new Date(); $('date-text-us').value = pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + '/' + d.getFullYear();
+  });
+  var now = new Date(), cal = $('ui-datepicker-eu');
+  var days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+  cal.innerHTML = '<div class="h">' + now.toLocaleString('en', { month: 'long' }) + ' ' + now.getFullYear() + '</div>';
+  for (var d = 1; d <= days; d++) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = d; b.setAttribute('data-day', d); cal.appendChild(b);
+  }
+  on('date-open-eu', 'click', function () { cal.hidden = !cal.hidden; });
+  cal.addEventListener('click', function (e) {
+    var day = e.target.getAttribute('data-day'); if (!day) return;
+    $('date-text-eu').value = pad(now.getMonth() + 1) + '/' + pad(+day) + '/' + now.getFullYear(); cal.hidden = true;
+  });
+
+  /* mouse */
+  on('double-click', 'dblclick', function () { $('double-result').textContent = 'Double click captured'; });
+  on('context-area', 'contextmenu', function (e) { e.preventDefault(); $('context-result').textContent = 'Right click captured'; });
+  var dz = $('drop-zone');
+  $('drag-item').addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', 'drag-item'); });
+  dz.addEventListener('dragover', function (e) { e.preventDefault(); dz.classList.add('over'); });
+  dz.addEventListener('dragleave', function () { dz.classList.remove('over'); });
+  dz.addEventListener('drop', function (e) { e.preventDefault(); dz.classList.remove('over'); dz.textContent = 'Dropped'; });
+  /* mouse-event fallback (Selenium's clickAndHold/moveToElement/release) */
+  var dragging = false;
+  $('drag-item').addEventListener('mousedown', function () { dragging = true; });
+  document.addEventListener('mouseup', function (e) {
+    if (dragging && dz.contains(document.elementFromPoint(e.clientX, e.clientY))) dz.textContent = 'Dropped';
+    dragging = false;
+  });
+
+  /* files */
+  on('choose-file', 'click', function () { $('upload-hidden').click(); });
+  on('upload-hidden', 'change', function () {
+    $('chosen-file').textContent = [].map.call(this.files, function (f) { return f.name; }).join(', ');
+  });
+
+  /* widgets */
+  on('range', 'input', function () { $('range-value').textContent = 'Value: ' + this.value; });
+  on('auto-progress', 'click', function () {
+    var w = 0, bar = $('progress-bar');
+    var id = setInterval(function () {
+      w = Math.min(100, w + 10); bar.style.width = w + '%'; bar.setAttribute('aria-valuenow', String(w));
+      if (w >= 100) clearInterval(id);
+    }, 150);
+  });
+  var toastTimer;
+  on('show-toast', 'click', function () {
+    var t = $('toast'); t.classList.add('show'); clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove('show'); }, 3000);
+  });
+
+  /* waits */
+  var box = $('scroll-box'), count = 0;
+  function more(n) { for (var i = 0; i < n; i++) { var d = document.createElement('div'); d.textContent = 'Item ' + (++count); box.appendChild(d); } }
+  more(10);
+  box.addEventListener('scroll', function () { if (box.scrollTop + box.clientHeight >= box.scrollHeight - 4) more(5); });
+  on('show-delayed', 'click', function () {
+    setTimeout(function () { $('delayed-slot').innerHTML = '<p class="result" id="delayed">Delayed element appeared</p>'; }, 3000);
+  });
+  on('stale-btn', 'click', function () {
+    var old = $('stale-btn'), fresh = old.cloneNode(true); fresh.textContent = 'Replaced button'; fresh.id = 'stale-new';
+    old.replaceWith(fresh);
+    $('stale-slot').innerHTML = '<p class="result" id="stale-replaced">The old button was replaced - its reference is now stale</p>';
+  });
+  on('flaky-btn', 'click', function () { $('flaky-result').textContent = Math.random() > 0.5 ? 'Success' : 'Failed'; });
+  on('fetch-data', 'click', function () {
+    var out = $('api-result'); out.textContent = 'Loading...';
+    setTimeout(function () {
+      fetch('api/data.json', { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+        .then(function () { out.textContent = 'Data loaded'; })
+        .catch(function () { out.textContent = 'No data'; });
+    }, 800);
+  });
+
+  /* shadow DOM */
+  var root = $('shadow-host').attachShadow({ mode: 'open' });
+  root.innerHTML = '<style>button{font:inherit;font-weight:700;padding:7px 14px;border-radius:9px;border:1px solid #1c7ed6;background:#1c7ed6;color:#fff;cursor:pointer}p{margin:8px 0 0}</style>' +
+    '<button type="button">Shadow button</button><p id="shadow-msg">Inside the shadow root</p>';
+  root.querySelector('button').addEventListener('click', function () { root.getElementById('shadow-msg').textContent = 'Shadow DOM action triggered'; });
+})();
+</script>
+</body>
+</html>
