@@ -13,12 +13,14 @@
 :root{
   --paper:#f6f4ef;--panel:#ffffff;--panel2:#f2f4f7;--soft:#f8fafc;--ink:#0d141f;--muted:#56606e;
   --line:rgba(13,23,35,.12);--line-h:rgba(13,23,35,.26);--accent:#1c7ed6;--on-accent:#fff;
-  --ok:#2b8a3e;--bad:#c92a2a;--warn:#e67700;--chip:rgba(13,23,35,.06);--code:#eef2f7;
+  --ok:#2b8a3e;--bad:#c92a2a;--warn:#e67700;--chip:rgba(13,23,35,.06);--code:#eef2f7;--track:#e3e8ef;
+  color-scheme:light;
 }
 :root[data-theme="dark"]{
   --paper:#0e131a;--panel:#141c27;--panel2:#1c2533;--soft:#10171f;--ink:#e6edf5;--muted:#a6b2c1;
   --line:rgba(255,255,255,.10);--line-h:rgba(255,255,255,.24);--accent:#62a5ff;--on-accent:#0a1e38;
-  --ok:#69db7c;--bad:#ff8787;--warn:#ffc078;--chip:rgba(255,255,255,.07);--code:#1c2533;
+  --ok:#69db7c;--bad:#ff8787;--warn:#ffc078;--chip:rgba(255,255,255,.07);--code:#1c2533;--track:#263243;
+  color-scheme:dark;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
@@ -42,7 +44,7 @@ code{font:12.5px/1.4 "JetBrains Mono",Consolas,monospace;background:var(--code);
 .toc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px}
 .toc a{font-size:12.5px;padding:3px 10px;border-radius:999px;background:var(--chip);color:var(--ink);text-decoration:none}
 .toc a:hover{background:var(--panel2);color:var(--accent)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:start}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
 .card.wide{grid-column:1 / -1}
 .card h2{margin:0 0 4px;font-size:18px}
@@ -52,15 +54,17 @@ code{font:12.5px/1.4 "JetBrains Mono",Consolas,monospace;background:var(--code);
 .cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .field{display:flex;flex-direction:column;gap:4px;min-width:0}
 .field > label,.lbl{font-weight:700;font-size:13px}
-input[type=text],input[type=email],input[type=password],input[type=search],input:not([type]),select,textarea{
+input,select,textarea{accent-color:var(--accent)}
+input[type=text],input[type=email],input[type=password],input[type=search],input[type=date],input:not([type]),select,textarea{
   width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line-h);border-radius:9px;background:var(--soft);color:var(--ink)}
 textarea{min-height:70px;resize:vertical}
 select[multiple]{min-height:96px}
 input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .opts{display:flex;flex-wrap:wrap;gap:14px;margin:4px 0}
 .opts label{display:inline-flex;align-items:center;gap:6px}
-.result{margin-top:10px;padding:8px 12px;border-radius:9px;background:var(--chip);font-weight:700;min-height:38px}
-.result:empty::before{content:"\2014";color:var(--muted);font-weight:400}
+.result{margin-top:10px;padding:6px 12px;border-radius:9px;background:var(--chip);font-weight:700;min-height:34px;font-size:13.5px}
+.result:empty{background:transparent;border:1px dashed var(--line)}
+.result:empty::before{content:"Result appears here";color:var(--muted);font-weight:400;font-style:italic}
 table{width:100%;border-collapse:collapse;font-size:13.5px}
 th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
 th{background:var(--panel2);font-weight:700}
@@ -81,18 +85,31 @@ th{background:var(--panel2);font-weight:700}
 .tip-wrap{position:relative;display:inline-block}
 .tooltip{position:absolute;left:0;top:calc(100% + 6px);white-space:nowrap;background:var(--ink);color:var(--paper);padding:4px 10px;border-radius:7px;font-size:12.5px;visibility:hidden}
 .tip-wrap:hover .tooltip,.tip-wrap:focus-within .tooltip{visibility:visible}
+.hover-menu{position:relative;display:inline-block}
+.submenu{position:absolute;left:0;top:100%;z-index:25;display:none;flex-direction:column;min-width:140px;padding:4px;background:var(--panel);border:1px solid var(--line-h);border-radius:10px}
+.hover-menu:hover .submenu,.hover-menu:focus-within .submenu{display:flex}
+.submenu a{padding:6px 10px;border-radius:7px;text-decoration:none;color:var(--ink)}
+.submenu a:hover{background:var(--panel2)}
 .area{padding:16px;border:1px dashed var(--line-h);border-radius:10px;background:var(--soft);text-align:center;user-select:none}
 .dnd{display:flex;gap:14px;flex-wrap:wrap}
 .dnd > div{width:140px;height:96px;display:grid;place-items:center;border-radius:12px;font-weight:700}
 #drag-item{background:var(--accent);color:var(--on-accent);cursor:grab}
 #drop-zone{border:2px dashed var(--line-h);background:var(--soft)}
 #drop-zone.over{border-color:var(--accent)}
+.calendar-widget{margin-top:6px;padding:8px;border:1px solid var(--line-h);border-radius:10px;background:var(--panel);width:max-content}
+.calendar-widget[hidden]{display:none}
+.cal-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px;font-weight:700}
+.cal-head button{font:inherit;border:0;border-radius:6px;background:var(--panel2);color:var(--ink);cursor:pointer;padding:2px 10px}
+.calendar{width:auto}
+.calendar th,.calendar td{padding:0;border:0;text-align:center;width:34px;height:30px}
+.calendar td[data-day]{cursor:pointer;border-radius:6px}
+.calendar td[data-day]:hover{background:var(--accent);color:var(--on-accent)}
 .cal{display:grid;grid-template-columns:repeat(7,34px);gap:3px;margin-top:6px;padding:8px;border:1px solid var(--line-h);border-radius:10px;background:var(--panel);width:max-content}
 .cal[hidden]{display:none}
 .cal .h{grid-column:1/-1;font-weight:700;text-align:center;margin-bottom:2px}
 .cal button{font:inherit;padding:5px 0;border:0;border-radius:6px;background:var(--panel2);color:var(--ink);cursor:pointer}
 .cal button:hover{background:var(--accent);color:var(--on-accent)}
-.progress{height:14px;border-radius:999px;background:var(--panel2);overflow:hidden;margin:8px 0}
+.progress{height:14px;border-radius:999px;background:var(--track);overflow:hidden;margin:8px 0}
 #progress-bar{height:100%;width:0;background:var(--ok);transition:width .15s linear}
 .toast{position:fixed;right:20px;bottom:20px;z-index:60;padding:12px 16px;border-radius:10px;background:var(--ok);color:#fff;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.25);transform:translateY(20px);opacity:0;pointer-events:none;transition:.2s}
 .toast.show{transform:none;opacity:1}
@@ -100,8 +117,14 @@ th{background:var(--panel2);font-weight:700}
 #scroll-box > div{padding:8px 12px;border-bottom:1px solid var(--line)}
 .sticky-wrap{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:10px}
 #sticky-table thead th{position:sticky;top:0}
-iframe{width:100%;border:1px solid var(--line-h);border-radius:10px;background:#fff}
-img.broken{width:140px;height:80px;border:2px dashed var(--bad);border-radius:8px;object-fit:cover}
+iframe{width:100%;border:1px solid var(--line-h);border-radius:10px;background:var(--soft)}
+input[type=file]{font:inherit;font-size:13px;color:var(--muted);max-width:100%}
+input[type=file]::file-selector-button{font:inherit;font-weight:700;font-size:13px;margin-right:10px;padding:6px 12px;border-radius:8px;border:1px solid var(--line-h);background:var(--panel);color:var(--ink);cursor:pointer}
+input[type=file]::file-selector-button:hover{background:var(--panel2)}
+input[type=range]{width:100%}
+#page-table .btn{padding:3px 10px;font-size:12.5px}
+#page-table td{vertical-align:middle}
+img.broken{display:block;width:160px;height:80px;border:2px dashed var(--bad);border-radius:8px;object-fit:cover;color:var(--muted);font-size:12.5px;padding:6px}
 .hidden-btn{display:none}
 .foot{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
 @media (max-width:900px){.grid{grid-template-columns:1fr}.cols3{grid-template-columns:1fr}.hero h1{font-size:23px}}
@@ -290,7 +313,10 @@ img.broken{width:140px;height:80px;border:2px dashed var(--bad);border-radius:8p
       <div class="sub">Calendar widget</div>
       <div class="row"><input id="date-text-eu" type="text" aria-label="Calendar date" placeholder="MM/DD/YYYY" readonly style="max-width:180px">
         <button class="btn" type="button" id="date-open-eu" aria-label="Open calendar">&#128197;</button></div>
-      <div class="cal" id="ui-datepicker-eu" hidden></div>
+      <div class="calendar-widget" id="ui-datepicker-eu" hidden>
+        <div class="cal-head"><button type="button" class="prev-month" aria-label="Previous month">&lsaquo;</button><span class="calendar-header"></span><button type="button" class="next-month" aria-label="Next month">&rsaquo;</button></div>
+        <table class="calendar"><thead><tr><th>Su</th><th>Mo</th><th>Tu</th><th>We</th><th>Th</th><th>Fr</th><th>Sa</th></tr></thead><tbody></tbody></table>
+      </div>
     </section>
 
     <!-- MOUSE -->
@@ -300,6 +326,8 @@ img.broken{width:140px;height:80px;border:2px dashed var(--bad);border-radius:8p
       <div class="row">
         <span class="tip-wrap"><button class="btn" type="button" id="hover-btn">Hover me</button><span class="tooltip" role="tooltip">Tooltip visible</span></span>
         <button class="btn" type="button" id="double-click">Double click me</button>
+        <span class="hover-menu"><button class="btn" type="button" id="menu" aria-haspopup="true">Products &#9662;</button>
+          <span class="submenu"><a href="#mouse" id="submenu-item">Laptops</a><a href="#mouse" id="submenu-item-2">Phones</a></span></span>
       </div>
       <div class="result" id="double-result"></div>
       <div class="area" id="context-area" style="margin-top:10px">Right click inside this box</div>
@@ -314,6 +342,7 @@ img.broken{width:140px;height:80px;border:2px dashed var(--bad);border-radius:8p
       <p class="hint">Single and multiple file inputs, a styled file chooser button, and two downloads.</p>
       <div class="field"><label for="upload-single">Single file</label><input id="upload-single" type="file"></div>
       <div class="field" style="margin-top:8px"><label for="upload-multi">Multiple files</label><input id="upload-multi" type="file" multiple></div>
+      <div class="row" style="margin-top:8px"><button class="btn" type="button" id="submit-upload">Upload</button><span class="result" id="upload-result" style="margin:0;flex:1"></span></div>
       <div class="row" style="margin-top:10px">
         <input id="upload-hidden" type="file" hidden>
         <button class="btn" type="button" id="choose-file">Choose file</button>
@@ -367,13 +396,21 @@ img.broken{width:140px;height:80px;border:2px dashed var(--bad);border-radius:8p
         <input id="textBox" type="text" readonly value="" aria-label="Read-only text box" style="max-width:240px">
       </div>
       <div class="result" id="js-result"></div>
+      <div class="sub">Dynamic attributes</div>
+      <div class="row" id="dynamic-zone">
+        <button class="btn" type="button" id="btn-dynamic-part">Dynamic button</button>
+        <input type="text" id="user_" aria-label="Dynamic id field" style="max-width:200px">
+        <button class="btn" type="button" id="save_btn" name="save">Save</button>
+        <span id="order-status"> Order Confirmed </span>
+        <a href="#advanced-dom" id="forgot-link">Forgot your password?</a>
+      </div>
     </section>
   </div>
 
   <p class="foot" id="footer">Automation Practice Playground &middot; part of <a href="../">Compiler Hub</a> &middot; designed &amp; developed by Hussain S I</p>
 </main>
 
-<div class="toast" id="toast" role="status" aria-live="polite">Saved successfully</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Changes saved successfully</div>
 
 <script>
 (function () {
@@ -391,6 +428,7 @@ img.broken{width:140px;height:80px;border:2px dashed var(--bad);border-radius:8p
   on('theme', 'click', function () {
     var t = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     setTheme(t); try { localStorage.setItem('hub-theme', t); } catch (e) {}
+    try { $('demo-frame').contentWindow.postMessage({ hubTheme: t }, '*'); } catch (e) {}
   });
   on('menu-btn', 'click', function () {
     var open = this.getAttribute('aria-expanded') !== 'true';
@@ -476,20 +514,26 @@ img.broken{width:140px;height:80px;border:2px dashed var(--bad);border-radius:8p
   on('pick-today', 'click', function () {
     var d = new Date(); $('date-text-us').value = pad(d.getMonth() + 1) + '/' + pad(d.getDate()) + '/' + d.getFullYear();
   });
-  var now = new Date(), cal = $('ui-datepicker-eu');
-  var days = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
-  cal.innerHTML = '<div class="h">' + now.toLocaleString('en', { month: 'long' }) + ' ' + now.getFullYear() + '</div>';
-  for (var d = 1; d <= days; d++) {
-    var b = document.createElement('button'); b.type = 'button'; b.textContent = d; b.setAttribute('data-day', d); cal.appendChild(b);
+  var cal = $('ui-datepicker-eu'), shown = new Date(); shown.setDate(1);
+  function drawCal() {
+    cal.querySelector('.calendar-header').textContent = shown.toLocaleString('en', { month: 'long' }) + ' ' + shown.getFullYear();
+    var tb = cal.querySelector('tbody'), first = shown.getDay(), n = new Date(shown.getFullYear(), shown.getMonth() + 1, 0).getDate(), html = '<tr>';
+    for (var i = 0; i < first; i++) html += '<td></td>';
+    for (var d = 1; d <= n; d++) { html += '<td data-day="' + d + '">' + d + '</td>'; if ((first + d) % 7 === 0 && d < n) html += '</tr><tr>'; }
+    tb.innerHTML = html + '</tr>';
   }
+  drawCal();
   on('date-open-eu', 'click', function () { cal.hidden = !cal.hidden; });
+  cal.querySelector('.next-month').addEventListener('click', function () { shown.setMonth(shown.getMonth() + 1); drawCal(); });
+  cal.querySelector('.prev-month').addEventListener('click', function () { shown.setMonth(shown.getMonth() - 1); drawCal(); });
   cal.addEventListener('click', function (e) {
-    var day = e.target.getAttribute('data-day'); if (!day) return;
-    $('date-text-eu').value = pad(now.getMonth() + 1) + '/' + pad(+day) + '/' + now.getFullYear(); cal.hidden = true;
+    var day = e.target.getAttribute && e.target.getAttribute('data-day'); if (!day) return;
+    $('date-text-eu').value = pad(shown.getMonth() + 1) + '/' + pad(+day) + '/' + shown.getFullYear(); cal.hidden = true;
   });
 
   /* mouse */
   on('double-click', 'dblclick', function () { $('double-result').textContent = 'Double click captured'; });
+  ['submenu-item', 'submenu-item-2'].forEach(function (id) { on(id, 'click', function (e) { e.preventDefault(); $('double-result').textContent = this.textContent + ' menu item clicked'; }); });
   on('context-area', 'contextmenu', function (e) { e.preventDefault(); $('context-result').textContent = 'Right click captured'; });
   var dz = $('drop-zone');
   $('drag-item').addEventListener('dragstart', function (e) { e.dataTransfer.setData('text/plain', 'drag-item'); });
@@ -508,6 +552,10 @@ img.broken{width:140px;height:80px;border:2px dashed var(--bad);border-radius:8p
   on('choose-file', 'click', function () { $('upload-hidden').click(); });
   on('upload-hidden', 'change', function () {
     $('chosen-file').textContent = [].map.call(this.files, function (f) { return f.name; }).join(', ');
+  });
+
+  on('submit-upload', 'click', function () {
+    var f = $('upload-single').files[0]; $('upload-result').textContent = f ? 'Uploaded: ' + f.name : 'Choose a file first';
   });
 
   /* widgets */
@@ -549,9 +597,15 @@ img.broken{width:140px;height:80px;border:2px dashed var(--bad);border-radius:8p
     }, 800);
   });
 
+  /* ids that change on every load - practise contains() / starts-with() */
+  var tail = Math.floor(1000 + Math.random() * 9000);
+  $('btn-dynamic-part').id = 'btn-dynamic-part-' + tail;
+  $('user_').id = 'user_' + tail;
+  $('save_btn').addEventListener('click', function () { $('toast').classList.add('show'); setTimeout(function () { $('toast').classList.remove('show'); }, 3000); });
+
   /* shadow DOM */
   var root = $('shadow-host').attachShadow({ mode: 'open' });
-  root.innerHTML = '<style>button{font:inherit;font-weight:700;padding:7px 14px;border-radius:9px;border:1px solid #1c7ed6;background:#1c7ed6;color:#fff;cursor:pointer}p{margin:8px 0 0}</style>' +
+  root.innerHTML = '<style>button{font:inherit;font-weight:700;padding:7px 14px;border-radius:9px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);cursor:pointer}p{margin:8px 0 0}</style>' +
     '<button type="button">Shadow button</button><p id="shadow-msg">Inside the shadow root</p>';
   root.querySelector('button').addEventListener('click', function () { root.getElementById('shadow-msg').textContent = 'Shadow DOM action triggered'; });
 })();

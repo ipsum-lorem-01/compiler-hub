@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Login | Automation Practice Playground</title>
+<script>(function(){var t=null;try{t=localStorage.getItem('hub-theme');}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');})();</script>
+<style>
+:root{--paper:#f6f4ef;--panel:#fff;--panel2:#f2f4f7;--soft:#f8fafc;--ink:#0d141f;--muted:#56606e;--line:rgba(13,23,35,.12);--line-h:rgba(13,23,35,.26);--accent:#1c7ed6;--on-accent:#fff;--ok:#2b8a3e;--bad:#c92a2a}
+:root[data-theme="dark"]{--paper:#0e131a;--panel:#141c27;--panel2:#1c2533;--soft:#10171f;--ink:#e6edf5;--muted:#a6b2c1;--line:rgba(255,255,255,.10);--line-h:rgba(255,255,255,.24);--accent:#62a5ff;--on-accent:#0a1e38;--ok:#69db7c;--bad:#ff8787}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:14px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;display:grid;place-items:center;padding:24px 16px}
+.card{width:100%;max-width:440px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+h1{margin:0 0 4px;font-size:22px}
+.hint{margin:0 0 14px;color:var(--muted);font-size:13px}
+.demo{margin:0 0 14px;padding:8px 12px;border-radius:9px;background:var(--panel2);font-size:13px}
+form label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+form input[type=text],form input[type=password]{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line-h);border-radius:9px;background:var(--soft);color:var(--ink)}
+.pw{display:flex;align-items:center;gap:8px}
+#icon{font-size:18px}
+#password-hint{display:block;color:var(--muted);font-size:12.5px;margin-top:3px}
+.opts{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
+.opts label{display:inline-flex;align-items:center;gap:6px;font-weight:400;margin:0}
+.btns{display:flex;gap:10px;margin-top:16px}
+button{font:inherit;font-weight:700;padding:8px 16px;border-radius:9px;border:1px solid var(--line-h);background:var(--panel);color:var(--ink);cursor:pointer}
+.login-button{background:var(--accent);border-color:var(--accent);color:var(--on-accent);flex:1}
+.error-message{color:var(--bad);font-weight:700;min-height:1.4em;margin:10px 0 0}
+.spinner{margin-top:10px;color:var(--muted)}
+.spinner[hidden],#welcome-panel[hidden]{display:none}
+.welcome{margin:0;font-size:18px;font-weight:700;color:var(--ok)}
+#msg{margin:4px 0 8px}
+.row{padding:6px 10px;border-bottom:1px solid var(--line)}
+a{color:var(--accent)}
+.foot{margin-top:14px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Login</h1>
+  <p class="hint">Practice login for Selenium and Playwright. Any username and password work; leave one empty to see the error.</p>
+  <p class="demo">Demo account: <b>student</b> / <b>Password123</b></p>
+  <form id="login" onsubmit="return false" novalidate><label for="username">Username</label><input id="username" name="username" type="text" autocomplete="off"><label for="email">Email (optional)</label><input id="email" name="email" type="text" autocomplete="off"><label for="password" id="password-label">Password</label><div class="pw"><span id="icon" aria-hidden="true">&#128274;</span><input id="password" name="password" type="password"></div><span id="password-hint">At least 8 characters</span>
+    <div class="opts">
+      <label><input type="checkbox" id="terms"> I accept the terms</label>
+      <input type="checkbox" id="newsletter"><label for="newsletter">Send me the newsletter</label>
+    </div>
+    <div class="opts" role="radiogroup" aria-label="Gender">
+      <label><input type="radio" name="gender" id="login-male" value="male"> Male</label>
+      <label><input type="radio" name="gender" id="login-female" value="female"> Female</label>
+    </div>
+    <div class="btns">
+      <button type="button" id="cancel">Cancel</button>
+      <button type="button" id="loginButton" name="login" class="login-button">Login</button>
+    </div>
+  </form>
+  <p class="error-message" role="alert"></p>
+  <p class="spinner" hidden>Signing in...</p>
+  <div id="welcome-panel" hidden>
+    <p class="welcome"></p>
+    <p id="msg"></p>
+    <div id="activity"></div>
+  </div>
+  <p class="foot"><a href="#" id="forgot">Forgot Password?</a> &middot; <a href="./">Back to the playground</a></p>
+</div>
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); };
+  $('#loginButton').addEventListener('click', function () {
+    var u = $('#username').value.trim(), p = $('#password').value;
+    $('.error-message').textContent = '';
+    if (!u || !p) { $('.error-message').textContent = 'Enter both username and password.'; return; }
+    $('.spinner').hidden = false;
+    /* the welcome text is there at once; the spinner and the activity rows finish a moment later (for wait practice) */
+    $('.welcome').textContent = 'Welcome, ' + u + '!';
+    $('#welcome-panel').hidden = false;
+    document.title = 'Home Page';
+    setTimeout(function () {
+      $('.spinner').hidden = true;
+      $('#msg').textContent = 'Success';
+      for (var i = 1; i <= 8; i++) { var d = document.createElement('div'); d.className = 'row'; d.textContent = 'Activity ' + i; $('#activity').appendChild(d); }
+    }, 1200);
+  });
+  $('#cancel').addEventListener('click', function () { $('#login').reset(); $('.error-message').textContent = ''; });
+  $('#forgot').addEventListener('click', function (e) { e.preventDefault(); $('.error-message').textContent = 'Password reset is not available in this demo.'; });
+})();
+</script>
+</body>
+</html>
