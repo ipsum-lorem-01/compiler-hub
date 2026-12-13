@@ -1,0 +1,10 @@
+{
+  "name": "compiler-hub",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@supabase/ssr": "0.5.2",
+    "@supabase/supabase-js": "2.47.10",
+    "@vercel/edge": "1.2.1"
+  }
+}

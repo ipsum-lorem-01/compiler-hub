@@ -331,6 +331,43 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
   .brand small{display:none}
 }
 </style>
+<style id="authStyle">
+/* login / register (auth/hub.js) */
+.au-box{display:flex;align-items:center;gap:8px}
+.topnav + .au-box{margin-left:8px}
+.au-hi{font-size:var(--fs-sm);color:var(--muted);white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis}
+.btn-primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent);border-color:var(--accent);filter:brightness(1.08)}
+:root[data-theme="dark"] .btn-primary{background:var(--accent);color:var(--on-accent)}
+html.au-open{overflow:hidden}
+.au-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:16px;background:rgba(8,12,18,.55);backdrop-filter:blur(3px)}
+.au-modal[hidden]{display:none}
+.au-card{position:relative;width:100%;max-width:400px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:22px 22px 16px;box-shadow:0 20px 60px rgba(0,0,0,.25)}
+.au-card h2{margin:0;font-size:20px}
+.au-sub{margin:4px 0 14px;color:var(--muted);font-size:var(--fs-sm)}
+.au-x{position:absolute;top:10px;right:10px;width:32px;height:32px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:20px;cursor:pointer}
+.au-x:hover{background:var(--panel2);color:var(--ink)}
+.au-tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin-bottom:14px;background:var(--panel2);border-radius:10px}
+.au-tabs button{border:0;border-radius:7px;padding:7px;background:none;color:var(--muted);font:inherit;font-weight:700;font-size:var(--fs-sm);cursor:pointer}
+.au-tabs button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.au-card label{display:block;margin:0 0 4px;font-size:var(--fs-sm);font-weight:700}
+.au-row{margin-bottom:12px}
+.au-row[hidden]{display:none}
+.au-card input{width:100%;box-sizing:border-box;padding:9px 11px;border:1px solid var(--line-h);border-radius:9px;background:var(--soft);color:var(--ink);font:inherit}
+.au-card input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.au-pw{position:relative}
+.au-pw input{padding-right:58px}
+.au-eye{position:absolute;right:5px;top:50%;transform:translateY(-50%);border:0;background:none;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;padding:5px 8px;cursor:pointer}
+.au-go{width:100%;margin-top:4px;padding:10px;border:0;border-radius:9px;background:var(--accent);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+:root[data-theme="dark"] .au-go{color:var(--on-accent)}
+.au-go:disabled{opacity:.6;cursor:progress}
+.au-link{border:0;background:none;padding:0;margin-top:10px;color:var(--accent);font:inherit;font-size:var(--fs-sm);cursor:pointer}
+.au-link[hidden]{display:none}
+.au-msg{min-height:1.4em;margin:10px 0 0;font-size:var(--fs-sm);color:var(--muted)}
+.au-bad{color:#c92a2a}
+:root[data-theme="dark"] .au-bad{color:#ff8787}
+@media (max-width:640px){.au-hi{display:none}}
+</style>
 </head>
 <body>
 
@@ -386,6 +423,7 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
       <a href="#training">Training site</a>
       <a href="#contact">Contact</a>
     </nav>
+    <div class="au-box" id="authBox"></div>
     <button class="btn" id="theme" type="button" aria-pressed="false">Dark mode</button>
   </div>
 </header>
@@ -481,8 +519,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
         <span class="logo" aria-hidden="true"><svg class="lg" width="45" height="34" viewBox="0 0 45 34"><use href="#lg-playwright" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">UI automation</span><span class="num">Step 01</span></div>
-          <h3><a href="https://playwright-compiler.vercel.app/" target="_blank" rel="noopener">Playwright Playground<span class="sr"> (opens in a new tab)</span></a></h3>
-          <span class="domain">playwright-compiler.vercel.app</span>
+          <h3><a href="playwright" data-compiler="playwright">Playwright Playground</a></h3>
+          <span class="domain">compiler-hub.vercel.app/playwright</span>
           <p class="desc">Write Playwright tests against a simulated browser and retail store, with a locator picker,
             a recorder and a trace viewer, across 36 lessons.</p>
           <ul class="chips"><li>Locators</li><li>Recorder</li><li>Trace viewer</li><li>36 lessons</li></ul>
@@ -497,8 +535,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
         <span class="logo" aria-hidden="true"><svg class="lg" width="30" height="30" viewBox="0 0 30 30"><use href="#lg-typescript" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">Programming language</span><span class="num">Step 02</span></div>
-          <h3><a href="https://typescript-compiler-dusky.vercel.app/" target="_blank" rel="noopener">TypeScript Playground<span class="sr"> (opens in a new tab)</span></a></h3>
-          <span class="domain">typescript-compiler-dusky.vercel.app</span>
+          <h3><a href="typescript" data-compiler="typescript">TypeScript Playground</a></h3>
+          <span class="domain">compiler-hub.vercel.app/typescript</span>
           <p class="desc">Write TypeScript, compile it with the real tsc 5.9 compiler and run it with node and tsx in a
             terminal, with genuine compiler errors, across 18 lessons.</p>
           <ul class="chips"><li>tsc 5.9</li><li>Node + tsx</li><li>npm</li><li>18 lessons</li></ul>
@@ -513,8 +551,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
         <span class="logo" aria-hidden="true"><svg class="lg" width="25" height="34" viewBox="0 0 25 34"><use href="#lg-java" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">Programming language</span><span class="num">Step 03</span></div>
-          <h3><a href="https://java-compiler-two.vercel.app/" target="_blank" rel="noopener">Java Playground<span class="sr"> (opens in a new tab)</span></a></h3>
-          <span class="domain">java-compiler-two.vercel.app</span>
+          <h3><a href="java" data-compiler="java">Java Playground</a></h3>
+          <span class="domain">compiler-hub.vercel.app/java</span>
           <p class="desc">Write Java and run it on a simulated JDK 21 with javac, java and jshell in a terminal, with real
             compiler errors and stack traces, across 40 lessons.</p>
           <ul class="chips"><li>JDK 21</li><li>javac + jshell</li><li>OOP &amp; collections</li><li>40 lessons</li></ul>
@@ -529,8 +567,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
         <span class="logo" aria-hidden="true"><svg class="lg" width="32" height="34" viewBox="0 0 32 34"><use href="#lg-selenium" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">UI automation</span><span class="num">Step 04</span></div>
-          <h3><a href="https://selenium-compiler.vercel.app/" target="_blank" rel="noopener">Selenium Playground<span class="sr"> (opens in a new tab)</span></a></h3>
-          <span class="domain">selenium-compiler.vercel.app</span>
+          <h3><a href="selenium" data-compiler="selenium">Selenium Playground</a></h3>
+          <span class="domain">compiler-hub.vercel.app/selenium</span>
           <p class="desc">Write Selenium WebDriver tests in Java and TestNG against a simulated Chrome and retail store,
             with every WebDriver command logged, across 43 lessons.</p>
           <ul class="chips"><li>Java + TestNG</li><li>WebDriver</li><li>Cucumber BDD</li><li>43 lessons</li></ul>
@@ -545,8 +583,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
         <span class="logo" aria-hidden="true"><svg class="lg" width="34" height="34" viewBox="0 0 34 34"><use href="#lg-postman" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">API testing</span><span class="num">Step 05</span></div>
-          <h3><a href="https://postman-compiler.vercel.app/" target="_blank" rel="noopener">Postman Playground<span class="sr"> (opens in a new tab)</span></a></h3>
-          <span class="domain">postman-compiler.vercel.app</span>
+          <h3><a href="postman" data-compiler="postman">Postman Playground</a></h3>
+          <span class="domain">compiler-hub.vercel.app/postman</span>
           <p class="desc">Build and send HTTP requests with collections, environments and test scripts, then export
             the run for Newman.</p>
           <ul class="chips"><li>Collections</li><li>Environments</li><li>Test scripts</li><li>Newman</li></ul>
@@ -561,8 +599,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
         <span class="logo" aria-hidden="true"><svg class="lg lg-l" width="150" height="15" viewBox="0 0 150 15"><use href="#lg-restassured" width="100%" height="100%"/></svg><svg class="lg lg-d" width="150" height="15" viewBox="0 0 150 15"><use href="#lg-restassured-dark" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">API automation</span><span class="num">Step 06</span></div>
-          <h3><a href="https://rest-assured-compiler.vercel.app/" target="_blank" rel="noopener">REST Assured Playground<span class="sr"> (opens in a new tab)</span></a></h3>
-          <span class="domain">rest-assured-compiler.vercel.app</span>
+          <h3><a href="rest-assured" data-compiler="rest-assured">REST Assured Playground</a></h3>
+          <span class="domain">compiler-hub.vercel.app/rest-assured</span>
           <p class="desc">Write Java and TestNG REST Assured tests against the simulated Northwind API, then inspect
             every request and response they sent.</p>
           <ul class="chips"><li>Java</li><li>TestNG</li><li>Given / When / Then</li><li>API traffic</li></ul>
@@ -577,8 +615,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
         <span class="logo" aria-hidden="true"><svg class="lg" width="35" height="34" viewBox="0 0 35 34"><use href="#lg-mysql" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">Database testing</span><span class="num">Step 07</span></div>
-          <h3><a href="https://sql-compiler-seven.vercel.app/" target="_blank" rel="noopener">SQL Playground<span class="sr"> (opens in a new tab)</span></a></h3>
-          <span class="domain">sql-compiler-seven.vercel.app</span>
+          <h3><a href="sql" data-compiler="sql">SQL Playground</a></h3>
+          <span class="domain">compiler-hub.vercel.app/sql</span>
           <p class="desc">Write and run SQL against a simulated MySQL 8.0 database built for ETL testing, with schema
             and ER-diagram views to show how the tables connect.</p>
           <ul class="chips"><li>MySQL 8.0</li><li>ETL testing</li><li>Schema</li><li>ER diagram</li></ul>
@@ -593,8 +631,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
         <span class="logo" aria-hidden="true"><svg class="lg" width="65" height="26" viewBox="0 0 65 26"><use href="#lg-jmeter" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">Performance testing</span><span class="num">Step 08</span></div>
-          <h3><a href="https://jmeter-compiler.vercel.app/" target="_blank" rel="noopener">JMeter Playground<span class="sr"> (opens in a new tab)</span></a></h3>
-          <span class="domain">jmeter-compiler.vercel.app</span>
+          <h3><a href="jmeter" data-compiler="jmeter">JMeter Playground</a></h3>
+          <span class="domain">compiler-hub.vercel.app/jmeter</span>
           <p class="desc">Build a test plan and run a simulated load test with virtual users, read the live metrics
             and results, then export the plan as a .jmx file.</p>
           <ul class="chips"><li>Test plans</li><li>Virtual users</li><li>Live metrics</li><li>.jmx export</li></ul>
@@ -609,8 +647,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
         <span class="logo" aria-hidden="true"><svg class="lg" width="34" height="34" viewBox="0 0 34 34"><use href="#lg-python" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">Programming language</span><span class="num">Step 09</span></div>
-          <h3><a href="https://python-compiler-psi.vercel.app/" target="_blank" rel="noopener">Python Playground<span class="sr"> (opens in a new tab)</span></a></h3>
-          <span class="domain">python-compiler-psi.vercel.app</span>
+          <h3><a href="python" data-compiler="python">Python Playground</a></h3>
+          <span class="domain">compiler-hub.vercel.app/python</span>
           <p class="desc">Write and run Python 3.12 in a terminal with a virtual environment, a variables inspector and real
             CPython error messages, across 40 lessons up to requests and pytest.</p>
           <ul class="chips"><li>Python 3.12</li><li>pytest</li><li>requests</li><li>40 lessons</li></ul>
@@ -625,8 +663,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
         <span class="logo" aria-hidden="true"><svg class="lg" width="35" height="34" viewBox="0 0 35 34"><use href="#lg-deepeval" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">AI testing</span><span class="num">Step 10</span></div>
-          <h3><a href="https://deepeval-compiler.vercel.app/" target="_blank" rel="noopener">DeepEval Playground<span class="sr"> (opens in a new tab)</span></a></h3>
-          <span class="domain">deepeval-compiler.vercel.app</span>
+          <h3><a href="deepeval" data-compiler="deepeval">DeepEval Playground</a></h3>
+          <span class="domain">compiler-hub.vercel.app/deepeval</span>
           <p class="desc">Write Python evaluation tests for a simulated LLM support assistant, graded by a simulated
             judge model, with every retrieval, answer, verdict and score shown.</p>
           <ul class="chips"><li>Python</li><li>LLM metrics</li><li>RAG evaluation</li><li>37 lessons</li></ul>
@@ -641,8 +679,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
         <span class="logo" aria-hidden="true"><svg class="lg" width="34" height="34" viewBox="0 0 34 34"><use href="#lg-git" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">Version control</span><span class="num">Step 11</span></div>
-          <h3><a href="https://git-compiler.vercel.app/" target="_blank" rel="noopener">Git Playground<span class="sr"> (opens in a new tab)</span></a></h3>
-          <span class="domain">git-compiler.vercel.app</span>
+          <h3><a href="git" data-compiler="git">Git Playground</a></h3>
+          <span class="domain">compiler-hub.vercel.app/git</span>
           <p class="desc">Run git commands in a simulated terminal and watch the working directory, staging area,
             local repository and remote change, with a live commit graph.</p>
           <ul class="chips"><li>Terminal</li><li>Commit graph</li><li>Branches</li><li>Remotes</li></ul>
@@ -657,8 +695,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
         <span class="logo" aria-hidden="true"><svg class="lg" width="25" height="34" viewBox="0 0 25 34"><use href="#lg-jenkins" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">DevOps</span><span class="num">Step 12</span></div>
-          <h3><a href="https://cicd-compiler.vercel.app/" target="_blank" rel="noopener">CI/CD Playground<span class="sr"> (opens in a new tab)</span></a></h3>
-          <span class="domain">cicd-compiler.vercel.app</span>
+          <h3><a href="cicd" data-compiler="cicd">CI/CD Playground</a></h3>
+          <span class="domain">compiler-hub.vercel.app/cicd</span>
           <p class="desc">Write a Jenkinsfile and trigger builds in simulated Jenkins and Azure DevOps, then follow the
             pipeline stage by stage through its logs.</p>
           <ul class="chips"><li>Jenkins</li><li>Azure DevOps</li><li>Pipelines</li><li>Build logs</li></ul>
@@ -681,8 +719,8 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
         <div><h3>Practice, not just reading</h3>
         <p>You write real test code and commands, run them, and see right away whether they work.</p></div></li>
       <li><span class="hic" aria-hidden="true"><svg class="ico"><use href="#i-lock"/></svg></span>
-        <div><h3>A quick sign-in for each playground</h3>
-        <p>Each playground opens with its own short sign-in. If you can't get in,
+        <div><h3>One free account for every playground</h3>
+        <p>Browse the hub freely. Log in or register once and every playground opens straight away. If you can't get in,
           <a href="#contact">contact Hussain S I</a>.</p></div></li>
     </ul>
   </section>
@@ -783,5 +821,27 @@ footer{margin-top:48px;border-top:1px solid var(--line);background:var(--bar)}
   $('yr').textContent = new Date().getFullYear();
 })();
 </script>
+<div class="au-modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="auTitle" hidden>
+  <div class="au-card">
+    <button class="au-x" type="button" data-close aria-label="Close">&times;</button>
+    <h2 id="auTitle">Welcome to Compiler Hub</h2>
+    <p class="au-sub" id="auSub">One account opens every compiler.</p>
+    <div class="au-tabs" role="tablist">
+      <button type="button" role="tab" data-mode="login" aria-selected="true">Log in</button>
+      <button type="button" role="tab" data-mode="register" aria-selected="false">Register</button>
+    </div>
+    <form id="authForm" novalidate onsubmit="return false">
+      <div class="au-row" id="auNameRow" hidden><label for="auName">Name</label><input id="auName" autocomplete="name"></div>
+      <div class="au-row"><label for="auEmail">Email</label><input id="auEmail" type="email" autocomplete="email" autocapitalize="none" spellcheck="false"></div>
+      <div class="au-row"><label for="auPass">Password</label>
+        <div class="au-pw"><input id="auPass" type="password" autocomplete="current-password"><button class="au-eye" id="auEye" type="button">Show</button></div></div>
+      <button class="au-go" id="authGo" type="submit">Log in</button>
+      <button class="au-link" id="auForgot" type="button">Forgot password?</button>
+      <p class="au-msg" id="authMsg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
+<script src="auth/config.js"></script>
+<script type="module" src="auth/hub.js"></script>
 </body>
 </html>
