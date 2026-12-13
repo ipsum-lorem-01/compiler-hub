@@ -117,7 +117,7 @@ th{background:var(--panel2);font-weight:700}
 #scroll-box > div{padding:8px 12px;border-bottom:1px solid var(--line)}
 .sticky-wrap{max-height:170px;overflow:auto;border:1px solid var(--line);border-radius:10px}
 #sticky-table thead th{position:sticky;top:0}
-iframe{width:100%;border:1px solid var(--line-h);border-radius:10px;background:var(--soft)}
+iframe{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 input[type=file]{font:inherit;font-size:13px;color:var(--muted);max-width:100%}
 input[type=file]::file-selector-button{font:inherit;font-weight:700;font-size:13px;margin-right:10px;padding:6px 12px;border-radius:8px;border:1px solid var(--line-h);background:var(--panel);color:var(--ink);cursor:pointer}
 input[type=file]::file-selector-button:hover{background:var(--panel2)}
@@ -128,6 +128,15 @@ img.broken{display:block;width:160px;height:80px;border:2px dashed var(--bad);bo
 .hidden-btn{display:none}
 .foot{margin-top:28px;color:var(--muted);font-size:13px;text-align:center}
 @media (max-width:900px){.grid{grid-template-columns:1fr}.cols3{grid-template-columns:1fr}.hero h1{font-size:23px}}
+
+body{background:
+    radial-gradient(circle at 12% 0%, rgba(28,126,214,.15), transparent 55%),
+    radial-gradient(circle at 88% 4%, rgba(18,184,134,.13), transparent 50%),
+    linear-gradient(180deg,#f8f7f3 0%,#eef2f6 55%,#f6f0e9 100%);background-attachment:fixed}
+:root[data-theme="dark"] body{background:
+    radial-gradient(circle at 12% 0%, rgba(98,165,255,.17), transparent 55%),
+    radial-gradient(circle at 88% 4%, rgba(61,220,151,.11), transparent 50%),
+    linear-gradient(180deg,#0b1018 0%,#0a0f16 45%,#0e141d 100%);background-attachment:fixed}
 </style>
 </head>
 <body>
