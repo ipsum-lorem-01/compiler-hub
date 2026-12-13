@@ -6,7 +6,7 @@ const root = document.documentElement;
 const toLogin = () => location.replace(new URL('../?login=1&next=' + encodeURIComponent(location.pathname), location.href));
 
 function addButtons(user) {
-  const theme = document.getElementById('theme');
+  const theme = document.getElementById('theme') || document.getElementById('theme-toggle');
   const cls = theme ? theme.className : '';
   const home = document.createElement('a');
   home.id = 'hubHome'; home.className = cls; home.href = new URL('../', location.href).pathname;

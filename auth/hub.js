@@ -27,6 +27,8 @@ function open(target, m) {
 function close() { modal.hidden = true; document.documentElement.classList.remove('au-open'); }
 function compilerName(path) {
   const slug = path.replace(/^.*\/([^/]+)\/?$/, '$1');
+  const link = document.querySelector('a[data-compiler="' + slug + '"][data-label]');
+  if (link) return link.dataset.label;
   const card = document.querySelector('.card a[data-compiler="' + slug + '"]');
   return card ? card.closest('.card').dataset.name + ' compiler' : '';
 }
