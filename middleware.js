@@ -12,17 +12,27 @@ export const config = {
   ],
 };
 
-function readCookies(header) {
+export function readCookies(header) {
   return (header || '').split(/;\s*/).filter(Boolean).map((c) => {
     const i = c.indexOf('=');
-    return { name: c.slice(0, i), value: decodeURIComponent(c.slice(i + 1)) };
-  });
+    if (i < 1) return null;
+    const raw = c.slice(i + 1);
+    let value = raw;
+    try { value = decodeURIComponent(raw); } catch { /* keep raw if cookie value is not percent-encoded */ }
+    return { name: c.slice(0, i), value };
+  }).filter(Boolean);
 }
 
 export default async function middleware(request) {
   const url = new URL(request.url);
-  /* Supabase not set up in Vercel yet: login is off, same as an empty auth/config.js */
-  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_ANON_KEY) return next();
+  if (!process.env.SUPABASE_URL || !process.env.SUPABASE_ANON_KEY) {
+    /* Fail closed in production so missing Vercel env vars never expose gated pages;
+       local/preview without env vars stays open to match empty auth/config.js. */
+    if (process.env.VERCEL_ENV === 'production') {
+      return new Response('Authentication service is not configured.', { status: 503 });
+    }
+    return next();
+  }
   const setCookies = [];
   const supabase = createServerClient(process.env.SUPABASE_URL, process.env.SUPABASE_ANON_KEY, {
     cookies: {
@@ -38,8 +48,14 @@ export default async function middleware(request) {
   });
 
   /* getUser() asks Supabase, so a forged or expired cookie does not get through */
-  const { data } = await supabase.auth.getUser();
-  if (!data || !data.user) {
+  let user = null;
+  try {
+    const { data } = await supabase.auth.getUser();
+    user = data && data.user ? data.user : null;
+  } catch {
+    user = null;
+  }
+  if (!user) {
     const login = new URL('/', url);
     login.searchParams.set('login', '1');
     login.searchParams.set('next', url.pathname);

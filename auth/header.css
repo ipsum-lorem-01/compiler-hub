@@ -11,8 +11,7 @@
   .bar > .brand > b,.bar > .brand > span{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
   .bar > .ls-now{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   #runBtn,.bar > #run{min-width:112px;justify-content:center}
-  #hubHome{white-space:nowrap}
-}
+#hubHome{white-space:nowrap}
 @media (min-width:881px) and (max-width:1480px){ #hubHome .hh-l{display:none} }
 /* tight desktop widths: the typing-speed slider makes room so every button still fits */
 @media (min-width:881px) and (max-width:1100px){

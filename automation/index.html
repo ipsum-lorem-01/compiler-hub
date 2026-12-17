@@ -4,7 +4,7 @@
 <!--HUB-THEME--><script>(function(){var K='hub-theme',P='pwts-theme',J=0,ls,S=Storage.prototype,set=S.setItem;try{ls=localStorage;}catch(e){return;}var dec=function(v){return v==null?null:String(v).replace(/"/g,'');};var t=dec(ls.getItem(K))==='dark'?'dark':'light';try{set.call(ls,P,J?JSON.stringify(t):t);}catch(e){}S.setItem=function(k,v){set.call(this,k,v);if(this===ls&&k===P){var d=dec(v);if(d==='dark'||d==='light')try{set.call(ls,K,d);}catch(e){}}};})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Playwright TS | Theory Map</title>
+  <title>Automation Theory Map — Compiler Hub</title>
   <meta name="description" content="A guided automation theory map: 345 modules across Playwright UI and API, TypeScript, Core Java, Selenium with Java, Rest Assured, SQL, Git and version control, Python and AI evaluation with DeepEval - with simple explanations, sample code, interview Q&amp;A and edge cases." />
   <meta name="theme-color" content="#f8f7f3" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)" />
@@ -2877,12 +2877,13 @@ mark.hit {
 <body>
 <!--HUB-GUARD  One login for every compiler: hidden until auth/guard.js finds a session
      (middleware.js already turns logged-out visitors away on Vercel).-->
-<style>html.hub-wait body{visibility:hidden}</style>
+<style>html.hub-wait body{visibility:hidden}#hubTimeout{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:#f6f4ef;color:#0d141f;font:15px/1.5 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;text-align:center;visibility:visible!important}:root[data-theme="dark"] #hubTimeout{background:#0e131a;color:#e6edf5}#hubTimeout .ht-card{max-width:380px;padding:24px;border-radius:14px;border:1px solid rgba(128,128,128,.25)}#hubTimeout a,#hubTimeout button{display:inline-block;margin:8px 6px 0;padding:8px 14px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;border:0;background:#1c7ed6;color:#fff}</style>
 <script src="../auth/config.js"></script>
 <script>(function(){var c=window.HUB_AUTH||{};if(!(c.url&&c.anonKey))return;
 document.documentElement.classList.add('hub-wait');
 /* no Supabase cookie at all: skip the wait and go straight to the login */
-if(!/(^|;\s*)sb-[^=]*-auth-token/.test(document.cookie))location.replace(new URL('../?login=1&next='+encodeURIComponent(location.pathname),location.href));})();</script>
+if(!/(^|;\s*)sb-[^=]*-auth-token/.test(document.cookie))location.replace(new URL('../?login=1&next='+encodeURIComponent(location.pathname),location.href));
+setTimeout(function(){if(window.__hubGuardLoaded||!document.documentElement.classList.contains('hub-wait')||document.getElementById('hubTimeout'))return;var d=document.createElement('div');d.id='hubTimeout';d.innerHTML='<div class="ht-card"><h2>Could not verify your session</h2><p>The authentication check timed out. Check your connection and reload, or return to Compiler Hub.</p><button type="button" onclick="location.reload()">Reload</button><a href="'+new URL('../',location.href).pathname+'">Back to Compiler Hub</a></div>';document.body.appendChild(d);},7000);})();</script>
 <link rel="stylesheet" href="../auth/header.css">
 <script type="module" src="../auth/guard.js"></script>
 <!--HUB-GUARD-END-->
@@ -2891,7 +2892,7 @@ if(!/(^|;\s*)sb-[^=]*-auth-token/.test(document.cookie))location.replace(new URL
     <div class="brand">
       <span class="brand-mark">HS</span>
       <div>
-        <div class="brand-title">Playwright + TypeScript</div>
+        <div class="brand-title">Automation Theory Map</div>
         <div class="brand-sub">Developed by <span class="credit"><a href="https://www.linkedin.com/in/hussain-s-i/" target="_blank" rel="noopener noreferrer">Hussain</a> <span class="credit-role">(SDET)</span></span></div>
       </div>
     </div>
@@ -2907,7 +2908,7 @@ if(!/(^|;\s*)sb-[^=]*-auth-token/.test(document.cookie))location.replace(new URL
     <section id="home" class="view" data-view>
       <div class="hero hero-welcome">
         <div class="hero-copy">
-          <p class="eyebrow">Playwright + TypeScript</p>
+          <p class="eyebrow">Automation Theory Map</p>
           <h1>A calmer way to learn test automation.</h1>
           <p class="lead">Focused notes across three stacks - Playwright with TypeScript, Selenium with Java, and Python for testing AI systems. Choose a path below and learn at your own pace.</p>
           <div class="hero-actions">
@@ -3083,7 +3084,7 @@ if(!/(^|;\s*)sb-[^=]*-auth-token/.test(document.cookie))location.replace(new URL
   </div>
 
   <footer class="site-footer">
-    <div>Playwright + TypeScript — Theory Map</div>
+    <div>Automation Theory Map — Compiler Hub</div>
     <div>Built by <span class="credit"><a href="https://www.linkedin.com/in/hussain-s-i/" target="_blank" rel="noopener noreferrer">Hussain</a> <span class="credit-role">(SDET)</span></span></div>
   </footer>
 

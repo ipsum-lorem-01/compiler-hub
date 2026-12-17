@@ -47,6 +47,7 @@ function mobileBlock() {
 }
 
 (async () => {
+  window.__hubGuardLoaded = true;
   const ready = (fn) => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
   const allowMobile = root.hasAttribute('data-allow-mobile');   /* the training site reads fine on a phone */
   if (!allowMobile && matchMedia(SMALL).matches) { root.classList.remove('hub-wait'); ready(mobileBlock); return; }

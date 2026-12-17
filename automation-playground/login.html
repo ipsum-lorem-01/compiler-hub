@@ -83,7 +83,7 @@ body{background:
     $('.spinner').hidden = false;
     /* the welcome text is there at once; the spinner and the activity rows finish a moment later (for wait practice) */
     $('.welcome').textContent = 'Welcome, ' + u + '!';
-    $('#welcome-panel').hidden = false;
+    $('#activity').innerHTML = ''; $('#msg').textContent = ''; $('#welcome-panel').hidden = false;
     document.title = 'Home Page';
     setTimeout(function () {
       $('.spinner').hidden = true;

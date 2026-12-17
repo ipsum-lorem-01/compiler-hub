@@ -906,12 +906,13 @@ pre.treport .gt{color:var(--warn-ink);font-weight:700}
 <body data-m="act">
 <!--HUB-GUARD  One login for every compiler: hidden until auth/guard.js finds a session
      (middleware.js already turns logged-out visitors away on Vercel).-->
-<style>html.hub-wait body{visibility:hidden}</style>
+<style>html.hub-wait body{visibility:hidden}#hubTimeout{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:#f6f4ef;color:#0d141f;font:15px/1.5 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;text-align:center;visibility:visible!important}:root[data-theme="dark"] #hubTimeout{background:#0e131a;color:#e6edf5}#hubTimeout .ht-card{max-width:380px;padding:24px;border-radius:14px;border:1px solid rgba(128,128,128,.25)}#hubTimeout a,#hubTimeout button{display:inline-block;margin:8px 6px 0;padding:8px 14px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;border:0;background:#1c7ed6;color:#fff}</style>
 <script src="../auth/config.js"></script>
 <script>(function(){var c=window.HUB_AUTH||{};if(!(c.url&&c.anonKey))return;
 document.documentElement.classList.add('hub-wait');
 /* no Supabase cookie at all: skip the wait and go straight to the login */
-if(!matchMedia('(max-width:880px), (hover:none) and (pointer:coarse) and (max-width:1180px)').matches&&!/(^|;\s*)sb-[^=]*-auth-token/.test(document.cookie))location.replace(new URL('../?login=1&next='+encodeURIComponent(location.pathname),location.href));})();</script>
+if(!matchMedia('(max-width:880px), (hover:none) and (pointer:coarse) and (max-width:1180px)').matches&&!/(^|;\s*)sb-[^=]*-auth-token/.test(document.cookie))location.replace(new URL('../?login=1&next='+encodeURIComponent(location.pathname),location.href));
+setTimeout(function(){if(window.__hubGuardLoaded||!document.documentElement.classList.contains('hub-wait')||document.getElementById('hubTimeout'))return;var d=document.createElement('div');d.id='hubTimeout';d.innerHTML='<div class="ht-card"><h2>Could not verify your session</h2><p>The authentication check timed out. Check your connection and reload, or return to Compiler Hub.</p><button type="button" onclick="location.reload()">Reload</button><a href="'+new URL('../',location.href).pathname+'">Back to Compiler Hub</a></div>';document.body.appendChild(d);},7000);})();</script>
 <link rel="stylesheet" href="../auth/header.css">
 <script type="module" src="../auth/guard.js"></script>
 <!--HUB-GUARD-END-->
@@ -5149,7 +5150,7 @@ $('#drawerClose').addEventListener('click', () => openDrawer(false));
 $('#drawerScrim').addEventListener('click', () => openDrawer(false));
 $('#drawer').addEventListener('keydown', e => { if (e.key === 'Escape') openDrawer(false); });
 $('#lsList').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (b) { openDrawer(false); loadLesson(+b.dataset.i); } });
-$('#resetProgress').addEventListener('click', () => { doneSet.clear(); store.set('done', []); for (const L of LESSONS) store.set('ticks:' + L.id, null); LS.done.clear(); renderTasks([]); updateProgress(); });
+$('#resetProgress').addEventListener('click', (e) => { const b = e.currentTarget; if (!b.dataset.armed) { b.dataset.armed = '1'; b.textContent = 'Click again to confirm'; setTimeout(() => { b.dataset.armed = ''; b.textContent = 'Reset progress'; }, 2500); return; } b.dataset.armed = ''; b.textContent = 'Reset progress'; doneSet.clear(); store.set('done', []); for (const L of LESSONS) store.set('ticks:' + L.id, null); LS.done.clear(); renderTasks([]); updateProgress(); });
 $('#lsPrev').addEventListener('click', () => loadLesson(LS.idx - 1));
 $('#lsNext').addEventListener('click', () => loadLesson(LS.idx + 1));
 $('#nextBtn').addEventListener('click', () => loadLesson(LS.idx + 1));

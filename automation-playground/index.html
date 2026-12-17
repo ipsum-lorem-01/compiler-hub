@@ -7,7 +7,7 @@
 <title>Playwright Practice | Automation Practice Playground</title>
 <meta name="description" content="A practice page for Playwright and Selenium: forms, dropdowns, alerts, frames, tables, mouse actions, uploads, downloads, waits and more.">
 <!-- relative links work at /automation-playground and /automation-playground/ alike -->
-<script>(function(){var p=location.pathname;if(!/\/$/.test(p)&&!/\.[a-z0-9]+$/i.test(p))p+='/';document.write('<base href="'+p.replace(/[^/]*$/,'')+'">');})();</script>
+<script>(function(){var p=location.pathname;if(!/\/$/.test(p)&&!/\.[a-z0-9]+$/i.test(p))p+='/';var b=document.createElement('base');b.href=p.replace(/[^/]*$/,'');document.head.appendChild(b);})();</script>
 <!-- one theme for the whole Compiler Hub: light unless the visitor picked dark -->
 <script>(function(){var t=null;try{t=localStorage.getItem('hub-theme');}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');})();</script>
 <style>
