@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Automation Theory Map — Compiler Hub</title>
-  <meta name="description" content="A guided automation theory map: 357 modules across Playwright UI and API, TypeScript, Core Java, Selenium with Java, Rest Assured, SQL, Git and version control, Python, DeepEval, LangChain, LangSmith, Vector DBs, Ragas and Promptfoo - with simple explanations, sample code, interview Q&amp;A and edge cases." />
+  <meta name="description" content="A guided automation theory map: 369 modules across Playwright UI and API, TypeScript, Core Java, Selenium with Java, Rest Assured, Mobile Automation with Appium 2 and 3, SQL, Git and version control, Python, DeepEval, LangChain, LangSmith, Vector DBs, Ragas and Promptfoo - with simple explanations, sample code, interview Q&amp;A and edge cases." />
   <meta name="theme-color" content="#f8f7f3" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="#0b1018" media="(prefers-color-scheme: dark)" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d141f'/%3E%3Ctext x='32' y='43' font-family='Segoe UI,sans-serif' font-size='30' font-weight='700' fill='%231c7ed6' text-anchor='middle'%3EHS%3C/text%3E%3C/svg%3E" />
@@ -1326,6 +1326,13 @@ button:focus-visible,
 :root[data-theme="dark"] .subject-aistack {
   --subject-accent: #b197fc;
 }
+.subject-appium {
+  --subject-accent: #0ca678;
+  --subject-wash: rgba(12, 166, 120, 0.15);
+}
+:root[data-theme="dark"] .subject-appium {
+  --subject-accent: #20c997;
+}
 :root[data-theme="dark"] .subject-java {
   --subject-accent: #b197fc;
 }
@@ -1465,11 +1472,17 @@ button:focus-visible,
 .stack-ai {
   --stack-accent: #1098ad;
 }
+.stack-mobile {
+  --stack-accent: #0ca678;
+}
 :root[data-theme="dark"] .stack-selenium {
   --stack-accent: #ff922b;
 }
 :root[data-theme="dark"] .stack-ai {
   --stack-accent: #3bc9db;
+}
+:root[data-theme="dark"] .stack-mobile {
+  --stack-accent: #20c997;
 }
 /* No filled panel here: a tint that works on a card looks muddy sitting
    straight on the page gradient, so the accent lives in the badge and a
@@ -1660,6 +1673,10 @@ button:focus-visible,
   --prep-accent: #7048e8;
   --prep-wash: rgba(112, 72, 232, 0.14);
 }
+.prep-accent-13 {
+  --prep-accent: #0ca678;
+  --prep-wash: rgba(12, 166, 120, 0.15);
+}
 :root[data-theme="dark"] .prep-accent-9 {
   --prep-accent: #f783ac;
 }
@@ -1671,6 +1688,9 @@ button:focus-visible,
 }
 :root[data-theme="dark"] .prep-accent-12 {
   --prep-accent: #b197fc;
+}
+:root[data-theme="dark"] .prep-accent-13 {
+  --prep-accent: #20c997;
 }
 :root[data-theme="dark"] .prep-accent-4 {
   --prep-accent: #b197fc;
@@ -2924,7 +2944,7 @@ setTimeout(function(){if(window.__hubGuardLoaded||!document.documentElement.clas
         <div class="hero-copy">
           <p class="eyebrow">Automation Theory Map</p>
           <h1>A calmer way to learn test automation.</h1>
-          <p class="lead">Focused notes across three stacks - Playwright with TypeScript, Selenium with Java, and Python for testing AI systems. Choose a path below and learn at your own pace.</p>
+          <p class="lead">Focused notes across four stacks - Playwright with TypeScript; Java, Selenium, REST Assured and SQL database testing; Mobile Automation with Appium 2/3; and Python for testing AI systems. Choose a path below and learn at your own pace.</p>
           <div class="hero-actions">
             <button class="primary" type="button" id="cta-browse">Explore learning paths <span aria-hidden="true">↓</span></button>
           </div>
@@ -2934,7 +2954,7 @@ setTimeout(function(){if(window.__hubGuardLoaded||!document.documentElement.clas
           <p>Build practical skills for reliable, maintainable tests.</p>
           <div class="hero-path-list">
             <span>TypeScript, Java &amp; Python</span>
-            <span>Playwright &amp; Selenium</span>
+            <span>Playwright, Selenium &amp; Appium</span>
             <span>API &amp; SQL testing</span>
             <span>DeepEval, LangChain, LangSmith &amp; Vector DBs</span>
           </div>
@@ -2945,7 +2965,7 @@ setTimeout(function(){if(window.__hubGuardLoaded||!document.documentElement.clas
         <div class="topics-title">
           <h2>Explore learning paths</h2>
         </div>
-        <p class="sublead">Three learning stacks, each numbered from module 01. Choose a path and pick up exactly where you left off.</p>
+        <p class="sublead">Four learning stacks, each numbered from module 01. Choose a path and pick up exactly where you left off.</p>
       </div>
 
       <div class="subject-stacks" id="subject-grid"></div>
@@ -2954,7 +2974,7 @@ setTimeout(function(){if(window.__hubGuardLoaded||!document.documentElement.clas
         <div class="topics-title">
           <h2>Interview preparation</h2>
         </div>
-        <p class="sublead" id="prep-sublead">Twelve rapid-fire sets covering Playwright, API testing, TypeScript, Git, Jenkins, Core Java, Selenium, Rest Assured, SQL, Python, DeepEval, and LangChain / LangSmith / Vector DBs. Open a card and expand any question to see the answer.</p>
+        <p class="sublead" id="prep-sublead">Thirteen rapid-fire sets covering Playwright, API testing, TypeScript, Git, Jenkins, Core Java, Selenium, Rest Assured, SQL, Python, DeepEval, LangChain / LangSmith / Vector DBs, and Appium. Open a card and expand any question to see the answer.</p>
       </div>
 
       <div class="prep-grid" id="prep-grid"></div>
@@ -3491,6 +3511,21 @@ const aistackTopicTitles = [
   "Promptfoo - Declarative Matrix Testing & Red Teaming",
   "Runtime Guardrails, PII Filters & Safety Gates",
   "Choosing Your AI Testing Stack"
+];
+
+const appiumTopicTitles = [
+  "Appium 2 & 3 Modular Architecture",
+  "Modern Setup: CLI, Drivers, Android SDK & Xcode",
+  "W3C Capabilities: UiAutomator2Options & XCUITestOptions",
+  "Appium Inspector & Element Hierarchy Inspection",
+  "Modern Mobile Locators with AppiumBy",
+  "Modern Gestures: W3C Actions & mobile Commands",
+  "Mobile Waits, App Lifecycle & System Interrupts",
+  "Testing Hybrid Apps & WebView Contexts",
+  "Cross-Platform Framework (Android + iOS POM)",
+  "What to Test in Mobile Apps & Device Constraints",
+  "Real Devices, Cloud Grids & Parallel Execution",
+  "Appium 1 to 2/3 Migration & Troubleshooting"
 ];
 
     const allowedViews = new Set(["home", "subject", "theory"]);
@@ -11028,6 +11063,230 @@ const aistackTopicTitles = [
       )
     ];
 
+    const appiumContentList = [
+      // 1. Appium 2 & 3 Modular Architecture
+      makeContent(
+        [
+          "<strong>Appium 2 &amp; 3</strong> decoupled the core W3C HTTP server from platform drivers and plugins. Installing <code>appium</code> gives you only the server engine — drivers like <code>uiautomator2</code> (Android) and <code>xcuitest</code> (iOS) are installed and versioned independently.",
+          "<strong>Default endpoint changed:</strong> Appium 1 listened on <code>http://127.0.0.1:4723/wd/hub</code>. Since Appium 2 (and in Appium 3), the default base path is <code>/</code> (<code>http://127.0.0.1:4723/</code>) unless explicitly overridden with <code>--base-path=/wd/hub</code>.",
+          "<strong>Strict W3C WebDriver protocol only:</strong> Legacy JSON Wire Protocol (MJSONWP) endpoints and unprefixed custom capabilities were dropped. Every non-standard capability now requires the <code>appium:</code> vendor prefix or a typed options class.",
+          "<strong>Plugin architecture:</strong> Cross-cutting features like image comparison (<code>images</code>), relaxed capabilities, or the Appium 3 UI <code>inspector</code> plugin install cleanly without bloating core dependencies.",
+          "<strong>Appium 3 security scoping:</strong> Appium 3 requires Node.js 20.19+ and scopes security flags per driver (for example <code>--allow-insecure=uiautomator2:chromedriver_autodownload</code> or <code>*:session_discovery</code> instead of unscoped global flags)."
+        ],
+        `// terminal\n# Appium 2 / 3 setup (Node.js 20.19+ or Node 22+)\nnpm install -g appium\n\n# Install platform drivers explicitly (no drivers come bundled)\nappium driver install uiautomator2\nappium driver install xcuitest\n\n# Optional plugins (Appium Inspector plugin in Appium 3)\nappium plugin install inspector\n\n# Verify installed drivers & start server on root base path (/)\nappium driver list --installed\nappium --use-plugins=inspector --allow-insecure=uiautomator2:chromedriver_autodownload`,
+        [
+          { q: "What is the biggest architectural difference between Appium 1 and Appium 2 / 3?", a: "Appium 1 shipped all drivers bundled inside one monolith and used the legacy JSON Wire Protocol at <code>/wd/hub</code>. Appium 2 and 3 use a modular microkernel: the core server is installed via npm, drivers (<code>uiautomator2</code>, <code>xcuitest</code>) and plugins are managed via CLI, the default server path is <code>/</code>, and only strict W3C WebDriver protocol is supported." },
+          { q: "Why do old Appium 1 tutorials fail immediately against Appium 2 or 3?", a: "Old tutorials point tests to <code>/wd/hub</code> (returning 404/unknown command), pass unprefixed capabilities like <code>deviceName</code> without <code>appium:</code>, use removed <code>TouchAction</code> classes, or rely on bundled drivers that were never installed with <code>appium driver install</code>." }
+        ],
+        [
+          { q: "Forgetting driver-scoped security flags in Appium 3.", a: "Flags such as <code>--allow-insecure=adb_shell</code> are rejected or ignored unless scoped like <code>--allow-insecure=uiautomator2:adb_shell</code> or <code>--allow-insecure=*:session_discovery</code>." },
+          { q: "Mixing global and local npm installations in CI.", a: "Pin <code>appium</code> inside your repo devDependencies alongside exact driver versions via a lock script so CI runners stay reproducible." }
+        ]
+      ),
+      // 2. Modern Setup: CLI, Drivers, Android SDK & Xcode
+      makeContent(
+        [
+          "On <strong>Android (Windows, macOS, Linux)</strong>, install the Android SDK platform-tools and emulator, set <code>ANDROID_HOME</code>, add <code>platform-tools</code> and <code>emulator</code> to <code>PATH</code>, and confirm device connectivity with <code>adb devices</code>.",
+          "<strong>UiAutomator2 requirements:</strong> Enable <strong>Developer Options &rarr; USB Debugging</strong> on physical Android phones. On some OEMs (Xiaomi/Vivo/Oppo), also enable USB Debugging (Security Settings) to allow simulated clicks.",
+          "On <strong>iOS (macOS only)</strong>, Xcode + Xcode Command Line Tools + Carthage/Apple ID signing are required. Simulators run via <code>xcrun simctl list devices</code>; physical iPhones require building &amp; signing <strong>WebDriverAgent (WDA)</strong> with your Apple Developer Team ID and Bundle ID.",
+          "Run <code>npx appium-doctor</code> (or Appium 2/3 driver doctor checks like <code>appium driver run uiautomator2 doctor</code>) to verify Java, <code>ANDROID_HOME</code>, <code>adb</code>, Xcode, and permissions before writing tests.",
+          "In <strong>Maven (<code>pom.xml</code>)</strong>, use <code>io.appium:java-client</code> 9.x+ aligned with Selenium 4 — never mix Java Client 7 with Selenium 4 or Appium 2/3."
+        ],
+        `// terminal\n# 1. Verify Android SDK & connected devices\necho $ANDROID_HOME\nadb devices -l\nadb shell dumpsys window | grep -E "mCurrentFocus|mFocusedApp"\n\n# 2. Verify iOS Simulators on macOS\nxcrun simctl list devices available\n\n# 3. Verify Appium environment health per driver\nappium driver run uiautomator2 doctor\nappium driver run xcuitest doctor`,
+        [
+          { q: "Can you automate iOS real devices from Windows or Linux?", a: "No. XCUITest relies on Apple's Xcode and <code>xcodebuild</code> to compile, sign, and launch WebDriverAgent on iOS, which requires macOS locally or a cloud macOS/real-device farm such as BrowserStack or Sauce Labs." },
+          { q: "How do you find the appPackage and appActivity of an already-installed Android app?", a: "Open the target screen on the device/emulator and run <code>adb shell dumpsys window | grep mCurrentFocus</code> (or <code>adb shell dumpsys activity activities | grep mResumedActivity</code>)." },
+          { q: "What extra step is required for physical iOS devices compared to an iOS Simulator?", a: "Real iPhones enforce Apple code signing on WebDriverAgent. You must pass <code>xcodeOrgId</code> and <code>xcodeSigningId</code> (or a pre-built signed <code>usePrebuiltWDA</code> / custom <code>updatedWDABundleId</code>) in <code>XCUITestOptions</code>." }
+        ],
+        [
+          { q: "Using mismatched Selenium and Appium Java Client versions.", a: "Appium Java Client 9 ships paired with Selenium 4.x internals. Declaring an older Selenium version in <code>pom.xml</code> causes <code>NoSuchMethodError</code> / <code>ClassNotFoundException</code> at driver startup." },
+          { q: "Leaving screen lock on physical test devices.", a: "If a device sleeps or prompts for biometric/PIN unlock in CI, sessions hang. Enable 'Stay awake while charging' in Android Developer Options." }
+        ]
+      ),
+      // 3. W3C Capabilities: UiAutomator2Options & XCUITestOptions
+      makeContent(
+        [
+          "In <strong>Java Client 9</strong>, legacy <code>DesiredCapabilities</code> with unprefixed keys is deprecated/removed. Replace it with strongly typed driver options: <strong><code>UiAutomator2Options</code></strong> for Android and <strong><code>XCUITestOptions</code></strong> for iOS.",
+          "Typed options automatically add the required <code>appium:</code> W3C prefix (so <code>options.setDeviceName(...)</code> sends <code>appium:deviceName</code> on the wire).",
+          "<strong>Standard Android launch flow:</strong> Prefer <code>setApp(...)</code> (path to <code>.apk</code>) or <code>setAppPackage(...)</code> + <code>setAppActivity(...)</code> (already installed). Add <code>setAppWaitActivity(\"*\")</code> if splash screens transition immediately to a home activity.",
+          "<strong>State control flags:</strong> Default mode clears cache (`noReset=false`), <code>setNoReset(true)</code> preserves login state/app data between runs, and <code>setFullReset(true)</code> uninstalls and reinstalls the APK/IPA cleanly.",
+          "Always use <code>URI.create(\"http://127.0.0.1:4723/\").toURL()</code> (remember <code>new URL(String)</code> is deprecated since Java 20) matching Appium 2/3's root base path."
+        ],
+        `import io.appium.java_client.android.AndroidDriver;\nimport io.appium.java_client.android.options.UiAutomator2Options;\nimport java.net.URI;\nimport java.time.Duration;\n\npublic class DriverFactory {\n    public static AndroidDriver createAndroidDriver() throws Exception {\n        UiAutomator2Options options = new UiAutomator2Options()\n            .setPlatformName("Android")\n            .setAutomationName("UiAutomator2")\n            .setDeviceName("Pixel_8_API_35")\n            .setApp(System.getProperty("user.dir") + "/apps/northwind-shop.apk")\n            .setAppPackage("com.northwind.shop")\n            .setAppActivity(".MainActivity")\n            .setAppWaitActivity("com.northwind.shop.*")\n            .setAutoGrantPermissions(true)\n            .setNoReset(false)\n            .setNewCommandTimeout(Duration.ofSeconds(60));\n\n        return new AndroidDriver(\n            URI.create("http://127.0.0.1:4723/").toURL(),\n            options\n        );\n    }\n}`,
+        [
+          { q: "Why should you use UiAutomator2Options or XCUITestOptions instead of DesiredCapabilities?", a: "Appium 2/3 enforces W3C WebDriver protocol where non-standard capabilities require an <code>appium:</code> prefix. Typed options classes provide compile-time autocomplete, avoid typo bugs, automatically namespace keys properly, and align with Selenium 4's Options design." },
+          { q: "Explain the difference between default reset, noReset=true, and fullReset=true.", a: "With default (<code>noReset=false</code>, <code>fullReset=false</code>), Appium clears app cache/state (fast reset) without uninstalling. <code>noReset=true</code> preserves app login and local storage across sessions. <code>fullReset=true</code> completely uninstalls the app and reinstalls it fresh before/after the session (slowest, cleanest)." },
+          { q: "Why does Appium fail with 'Activity used to start app doesn't exist or cannot be launched'?", a: "Modern apps launch a SplashActivity that immediately finishes and redirects to MainActivity or LoginActivity. Setting <code>setAppWaitActivity(\"com.example.*\")</code> tells Appium which activity to wait for after launch." }
+        ],
+        [
+          { q: "Hardcoding local machine paths like C:\\Users\\...\\app.apk.", a: "Paths break on CI runners and teammates' machines. Always resolve paths relative to the workspace or configure via environment variables." },
+          { q: "Forgetting http://127.0.0.1:4723/ (missing slash / keeping /wd/hub).", a: "Appium 2/3 rejects <code>/wd/hub</code> by default with unknown command errors unless you explicitly start Appium with <code>--base-path=/wd/hub</code>." }
+        ]
+      ),
+      // 4. Appium Inspector & Element Hierarchy Inspection
+      makeContent(
+        [
+          "Old <strong>Appium Desktop</strong> bundled server + inspector together and is archived/unmaintained. In modern Appium 2/3, install <strong>Appium Inspector</strong> separately (or load Appium 3's official <code>inspector</code> plugin via <code>appium plugin install inspector</code> and visit <code>http://localhost:4723/inspector</code>).",
+          "In <strong>Appium 3</strong>, to attach Appium Inspector to an already running test session (`Attach to Session`), start the server with <code>--allow-insecure=*:session_discovery</code> so <code>GET /appium/sessions</code> is permitted.",
+          "An Android UI hierarchy shows native widgets (`android.widget.Button`, `EditText`, `TextView`, `RecyclerView`) with attributes like <code>content-desc</code> (mapped to Accessibility ID), <code>resource-id</code>, <code>text</code>, <code>checkable</code>, and screen <code>bounds</code>.",
+          "An iOS UI hierarchy exposes XCUIElement types (`XCUIElementTypeButton`, `XCUIElementTypeTextField`) with <code>name</code> / <code>accessibilityIdentifier</code>, <code>label</code>, <code>value</code>, and <code>visible</code> flags.",
+          "The Inspector lets you test locator expressions directly against the live XML page source (<code>driver.getPageSource()</code>) before pasting them into Java."
+        ],
+        `// Key Android & iOS XML attributes seen in Appium Inspector\n// Android node:\n// <android.widget.Button\n//     index="0"\n//     text="Add to Cart"\n//     resource-id="com.northwind.shop:id/add_cart_btn"\n//     content-desc="add-to-cart-button"\n//     enabled="true" displayed="true" bounds="[48,1420][1032,1560]" />\n//\n// iOS node:\n// <XCUIElementTypeButton\n//     type="XCUIElementTypeButton"\n//     name="add-to-cart-button"\n//     label="Add to Cart"\n//     enabled="true" visible="true" />`,
+        [
+          { q: "What replaced the old bundled Appium Desktop GUI?", a: "Appium 2 decoupled Inspector into standalone <strong>Appium Inspector</strong> desktop/web apps, and Appium 3 can host it directly inside the server via <code>appium plugin install inspector</code> (with <code>--use-plugins=inspector</code>)." },
+          { q: "Which attributes in Android and iOS map to AppiumBy.accessibilityId()?", a: "On Android it reads <code>content-desc</code> (contentDescription); on iOS it reads the element's <code>accessibilityIdentifier</code> / <code>name</code>." }
+        ],
+        [
+          { q: "Using elements where visible='false' on iOS.", a: "Unlike Android, iOS keeps off-screen recycler/scroll items in the accessibility tree with <code>visible=\"false\"</code>. Asserting presence succeeds while <code>click()</code> may silently miss or require scrolling first." }
+        ]
+      ),
+      // 5. Modern Mobile Locators with AppiumBy
+      makeContent(
+        [
+          "Use <strong><code>AppiumBy</code></strong> (replaced legacy <code>MobileBy</code> in Java Client 8+) for mobile-specific locator strategies.",
+          "<strong>Locator priority pyramid (fastest &amp; most stable to slowest):</strong> (1) <strong><code>AppiumBy.accessibilityId(...)</code></strong> — cross-platform (maps to <code>content-desc</code> on Android &amp; <code>accessibilityIdentifier</code> on iOS) and fastest; (2) <strong><code>AppiumBy.id(...)</code></strong> (Android <code>resource-id</code>); (3) Native selectors — <code>AppiumBy.androidUIAutomator</code> on Android or <code>AppiumBy.iOSNsPredicateString</code> / <code>AppiumBy.iOSClassChain</code> on iOS; (4) relative XPath as last resort.",
+          "<strong>Why avoid long absolute XPaths in Appium?</strong> Unlike browser DOMs, serializing a deep native mobile XML hierarchy for XPath evaluation over RPC can take 200–1500 ms per lookup and breaks whenever OS versions insert wrapper layouts.",
+          "<strong>iOS native selectors:</strong> <code>AppiumBy.iOSNsPredicateString(\"label == 'Checkout' AND enabled == 1\")</code> and <code>AppiumBy.iOSClassChain(\"**/XCUIElementTypeButton[`label == 'Checkout'`]\")</code> execute natively inside XCUITest far faster than XPath.",
+          "<strong>Android UiAutomator2 selector:</strong> <code>AppiumBy.androidUIAutomator(\"new UiSelector().textContains(\\\"Cart\\\")\")</code> can even scroll automatically via <code>UiScrollable</code>."
+        ],
+        `import io.appium.java_client.AppiumBy;\nimport org.openqa.selenium.WebElement;\n\n// 1. Cross-platform & fastest (content-desc on Android / name on iOS)\nWebElement loginBtn = driver.findElement(AppiumBy.accessibilityId("login-submit"));\n\n// 2. Android resource-id\nWebElement email = driver.findElement(AppiumBy.id("com.northwind.shop:id/email_input"));\n\n// 3. Android native UiSelector (can combine text, resourceId, instance)\nWebElement promo = driver.findElement(\n    AppiumBy.androidUIAutomator("new UiSelector().textContains(\\"Free Shipping\\")")\n);\n\n// 4. iOS native Predicate & Class Chain (much faster than XPath on iOS)\nWebElement iosCheckout = driver.findElement(\n    AppiumBy.iOSNsPredicateString("type == 'XCUIElementTypeButton' AND name == 'checkout'")\n);`,
+        [
+          { q: "Why was MobileBy replaced with AppiumBy, and which strategy should you always pick first?", a: "<code>MobileBy</code> was deprecated in Java Client 8 and removed in 9 in favor of <code>AppiumBy</code>. Always prefer <strong>Accessibility ID</strong> first because it works identically on both Android and iOS, survives UI layout refactors, and doesn't serialize the entire XML tree like XPath." },
+          { q: "Why are XPath locators noticeably slower on mobile (especially iOS) than on web?", a: "Mobile drivers must convert native accessibility views into an XML snapshot before running an XPath engine. On large React Native / Flutter / SwiftUI lists, XPath traversal is orders of magnitude slower than <code>accessibilityId</code>, <code>iOSNsPredicateString</code>, or <code>androidUIAutomator</code>." }
+        ],
+        [
+          { q: "Forgetting that Flutter/React Native widgets need semantic accessibility labels.", a: "If an app uses Flutter or Compose without explicit <code>Semantics</code> / <code>testTag</code>, Inspector shows blank containers. Work with mobile developers to add <code>testID</code> (RN), <code>Semantics(label:)</code> (Flutter), or <code>contentDescription</code> (Android)." }
+        ]
+      ),
+      // 6. Modern Gestures: W3C Actions & mobile Commands
+      makeContent(
+        [
+          "<strong>TouchAction &amp; MultiTouchAction are completely REMOVED</strong> in Appium Java Client 9+ and Appium 2/3 servers. Calling them fails with compile errors or <code>UnsupportedCommandException</code>.",
+          "<strong>Option 1 — Standard W3C Actions API (cross-platform):</strong> Build gestures using Selenium's <code>PointerInput(PointerInput.Kind.TOUCH, \"finger\")</code> + <code>Sequence</code> and call <code>driver.perform(Collections.singletonList(seq))</code>.",
+          "Every touch gesture follows four steps on a <code>Sequence</code>: <code>createPointerMove</code> (start X,Y) &rarr; <code>createPointerDown</code> &rarr; <code>createPause</code> / <code>createPointerMove</code> (duration &amp; end X,Y) &rarr; <code>createPointerUp</code>.",
+          "Use two separate <code>PointerInput</code> hands (`finger1`, `finger2`) passed together to <code>driver.perform(List.of(seq1, seq2))</code> for pinch/zoom multi-touch.",
+          "<strong>Option 2 — Driver native mobile commands (simpler &amp; faster):</strong> Use <code>driver.executeScript(\"mobile: scrollGesture\", Map.of(...))</code>, <code>mobile: swipeGesture</code>, or <code>mobile: longClickGesture</code> on UiAutomator2 / <code>mobile: scroll</code> on XCUITest."
+        ],
+        `import org.openqa.selenium.interactions.PointerInput;\nimport org.openqa.selenium.interactions.Sequence;\nimport java.time.Duration;\nimport java.util.Collections;\nimport java.util.Map;\n\n// Option A: Cross-platform W3C Actions vertical swipe\nPointerInput finger = new PointerInput(PointerInput.Kind.TOUCH, "finger");\nSequence swipeUp = new Sequence(finger, 1)\n    .addAction(finger.createPointerMove(Duration.ZERO, PointerInput.Origin.viewport(), 540, 1600))\n    .addAction(finger.createPointerDown(PointerInput.MouseButton.LEFT.asArg()))\n    .addAction(finger.createPointerMove(Duration.ofMillis(450), PointerInput.Origin.viewport(), 540, 500))\n    .addAction(finger.createPointerUp(PointerInput.MouseButton.LEFT.asArg()));\ndriver.perform(Collections.singletonList(swipeUp));\n\n// Option B: UiAutomator2 native mobile gesture command\nBoolean canScrollMore = (Boolean) driver.executeScript("mobile: scrollGesture", Map.of(\n    "left", 100, "top", 400, "width", 800, "height", 1200,\n    "direction", "down", "percent", 0.75\n));`,
+        [
+          { q: "How do you automate touch gestures (tap, swipe, scroll, long press, pinch) in Appium 2 / 3?", a: "Since <code>TouchAction</code> and <code>MultiTouchAction</code> are removed, you use either W3C Actions (<code>PointerInput</code> + <code>Sequence</code> executed via <code>driver.perform(...)</code>) for cross-platform control, or driver-specific gesture commands via <code>driver.executeScript(\"mobile: swipeGesture\" / \"mobile: scrollGesture\", Map.of(...))</code>." },
+          { q: "How do you avoid hardcoding pixel coordinates when swiping across different screen sizes?", a: "Compute start/end coordinates as ratios of <code>driver.manage().window().getSize()</code> (e.g., <code>width * 0.5</code>, <code>height * 0.8</code> to <code>height * 0.2</code>), or bind <code>elementId</code> / bounding box in <code>mobile: scrollGesture</code>." }
+        ],
+        [
+          { q: "Swiping immediately before an animation/scroll settles.", a: "Check <code>driver.findElements(locator).isEmpty()</code> inside a bounded scroll loop (with a max swipe guard like <code>for (int i = 0; i < 6; i++)</code>) instead of infinite scrolling." }
+        ]
+      ),
+      // 7. Mobile Waits, App States & System Interrupts
+      makeContent(
+        [
+          "Mobile apps suffer from network latency, splash animations, and OS dialogs far more than desktop browsers. Use explicit <strong><code>WebDriverWait</code></strong> / <code>FluentWait</code> with <code>ExpectedConditions</code> — never <code>Thread.sleep()</code> and avoid mixing non-zero implicit + explicit waits.",
+          "<strong>Handling OS permission popups cleanly:</strong> Configure <code>setAutoGrantPermissions(true)</code> (Android — grants permissions at install via ADB) or <code>setAutoAcceptAlerts(true)</code> / <code>setAutoDismissAlerts(true)</code> (iOS), OR write explicit tests verifying the permission prompt behavior first.",
+          "<strong>Toast notifications (Android):</strong> Native Toasts do not stay clickable; UiAutomator2 captures them briefly via <code>//android.widget.Toast[1]</code> using `presenceOfElementLocated` (not visibility!).",
+          "<strong>App lifecycle APIs:</strong> Control app states natively with <code>driver.runAppInBackground(Duration.ofSeconds(3))</code>, <code>driver.terminateApp(bundleOrPkg)</code>, <code>driver.activateApp(bundleOrPkg)</code>, and <code>driver.queryAppState(bundleOrPkg)</code> (returns <code>RUNNING_IN_FOREGROUND</code>, <code>RUNNING_IN_BACKGROUND</code>, or <code>NOT_RUNNING</code>)."
+        ],
+        `import org.openqa.selenium.support.ui.WebDriverWait;\nimport org.openqa.selenium.support.ui.ExpectedConditions;\nimport io.appium.java_client.AppiumBy;\nimport io.appium.java_client.appmanagement.ApplicationState;\nimport java.time.Duration;\n\nWebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));\nwait.until(ExpectedConditions.elementToBeClickable(\n    AppiumBy.accessibilityId("checkout-btn")\n)).click();\n\n// Background the app for 2 seconds and verify it resumes in foreground\ndriver.runAppInBackground(Duration.ofSeconds(2));\nApplicationState state = driver.queryAppState("com.northwind.shop");\nAssert.assertEquals(state, ApplicationState.RUNNING_IN_FOREGROUND);\n\n// Relaunch cleanly between scenarios\ndriver.terminateApp("com.northwind.shop");\ndriver.activateApp("com.northwind.shop");`,
+        [
+          { q: "How do you test that an app preserves user session state when backgrounded or interrupted?", a: "Call <code>driver.runAppInBackground(Duration.ofSeconds(5))</code> (or simulate incoming lock/network changes), verify <code>queryAppState()</code> returns <code>RUNNING_IN_FOREGROUND</code>, and assert the active screen and cart state remain intact." },
+          { q: "Why should you use presenceOfElementLocated instead of visibilityOfElementLocated for Android Toast messages?", a: "Android Toasts are transient system overlays that often report invisible or disappear before a strict visibility check polls. <code>presenceOfElementLocated(AppiumBy.xpath(\"//android.widget.Toast\"))</code> reliably reads the toast text attribute." }
+        ],
+        [
+          { q: "Setting implicitWait(10s) together with WebDriverWait.", a: "Mixing implicit and explicit waits makes negative assertions (`invisibility` / `isEmpty`) stall for multiples of 10 seconds inside Appium's polling loop. Keep implicit wait at `Duration.ZERO` and rely on explicit `WebDriverWait`." }
+        ]
+      ),
+      // 8. Testing Hybrid Apps & WebView Contexts
+      makeContent(
+        [
+          "Many real mobile apps are <strong>Hybrid</strong>: native navigation shells wrapping embedded HTML pages (payment gateways, OAuth login, Terms pages) inside an Android <code>WebView</code> or iOS <code>WKWebView</code>.",
+          "While in the <code>NATIVE_APP</code> context, CSS/DOM selectors won't find WebView internals cleanly across versions. Call <strong><code>driver.getContextHandles()</code></strong> to inspect available contexts (e.g. `[\"NATIVE_APP\", \"WEBVIEW_com.northwind.shop\"]`).",
+          "Switch with <strong><code>driver.context(\"WEBVIEW_com.northwind.shop\")</code></strong> — once inside WebView, standard Selenium web locators (`By.cssSelector`, `By.name`) work directly on the embedded DOM!",
+          "<strong>Critical prerequisites:</strong> On Android, developers must call <code>WebView.setWebContentsDebuggingEnabled(true)</code> in debug/QA builds. And start Appium 2/3 with <code>--allow-insecure=uiautomator2:chromedriver_autodownload</code> so Appium automatically fetches the Chromedriver matching the phone's WebView version.",
+          "Always switch back with <code>driver.context(\"NATIVE_APP\")</code> when returning to native screens."
+        ],
+        `import org.openqa.selenium.By;\nimport java.util.Set;\n\n// 1. Discover available contexts after opening embedded WebView\nSet<String> contexts = driver.getContextHandles();\nfor (String ctx : contexts) {\n    if (ctx.startsWith("WEBVIEW_")) {\n        driver.context(ctx);\n        break;\n    }\n}\n\n// 2. Drive the embedded HTML DOM using standard CSS selectors\ndriver.findElement(By.cssSelector("input[name='cardNumber']")).sendKeys("4111111111111111");\ndriver.findElement(By.cssSelector("button.pay-now")).click();\n\n// 3. Switch back to native app controls\ndriver.context("NATIVE_APP");`,
+        [
+          { q: "Why does driver.getContextHandles() return only NATIVE_APP when you open a WebView on Android?", a: "The Android app build was compiled without <code>WebView.setWebContentsDebuggingEnabled(true)</code> (common in release builds). Without debug mode enabled on the WebView, Chrome DevTools / Chromedriver cannot attach and Appium only sees <code>NATIVE_APP</code>." },
+          { q: "How do you fix Chromedriver version mismatch errors when switching to an Android WebView?", a: "Start Appium 2/3 with <code>--allow-insecure=uiautomator2:chromedriver_autodownload</code> (or specify <code>chromedriverExecutableDir</code> in capabilities) so Appium downloads and launches the Chromedriver matching the device's system WebView major version." }
+        ],
+        [
+          { q: "Forgetting to switch back to NATIVE_APP after closing the WebView.", a: "Any subsequent <code>AppiumBy.accessibilityId</code> call executes inside the stale WebView context and throws <code>NoSuchElementException</code> or <code>NoSuchWindowException</code>." }
+        ]
+      ),
+      // 9. Cross-Platform Framework (Android + iOS POM)
+      makeContent(
+        [
+          "Avoid duplicating entire test suites for Android and iOS. Build a shared <strong>Page Object Model (POM)</strong> architecture backed by a driver factory reading a target platform flag (`-Dplatform=android` or `-Dplatform=ios`).",
+          "Use Appium's built-in <strong><code>@AndroidFindBy</code></strong> and <strong><code>@iOSXCUITFindBy</code></strong> annotations initialized via <code>PageFactory.initElements(new AppiumFieldDecorator(driver), this)</code> so one Java Page Object field works seamlessly across both OSes.",
+          "Wrap <code>AndroidDriver</code> and <code>IOSDriver</code> behind their common parent <strong><code>AppiumDriver</code></strong> stored in a <strong><code>ThreadLocal&lt;AppiumDriver&gt;</code></strong> for thread-safe parallel runs across multiple devices.",
+          "Extract mobile utilities cleanly into a <code>BaseScreen</code> helper class: <code>tap(By)</code>, <code>typeAndHideKeyboard(By, text)</code>, <code>scrollTo(text)</code>, <code>switchToWebView()</code>, and TestNG listener screenshot capture on failure."
+        ],
+        `import io.appium.java_client.AppiumDriver;\nimport io.appium.java_client.pagefactory.AndroidFindBy;\nimport io.appium.java_client.pagefactory.AppiumFieldDecorator;\nimport io.appium.java_client.pagefactory.iOSXCUITFindBy;\nimport org.openqa.selenium.WebElement;\nimport org.openqa.selenium.support.PageFactory;\nimport java.time.Duration;\n\npublic class LoginScreen {\n    private final AppiumDriver driver;\n\n    @AndroidFindBy(accessibility = "email-field")\n    @iOSXCUITFindBy(accessibility = "email-field")\n    private WebElement emailInput;\n\n    @AndroidFindBy(id = "com.northwind.shop:id/login_btn")\n    @iOSXCUITFindBy(iOSNsPredicate = "name == 'Sign In' AND type == 'XCUIElementTypeButton'")\n    private WebElement signInBtn;\n\n    public LoginScreen(AppiumDriver driver) {\n        this.driver = driver;\n        PageFactory.initElements(new AppiumFieldDecorator(driver, Duration.ofSeconds(10)), this);\n    }\n\n    public void signIn(String email) {\n        emailInput.sendKeys(email);\n        signInBtn.click();\n    }\n}`,
+        [
+          { q: "How does AppiumFieldDecorator differ from standard Selenium PageFactory?", a: "<code>AppiumFieldDecorator</code> understands mobile-specific multi-platform annotations (<code>@AndroidFindBy</code>, <code>@iOSXCUITFindBy</code>, <code>@HowToUseLocators</code>) and creates lazy mobile proxies with an element-level lookup wait duration, so one Page Object class supports both Android and iOS." },
+          { q: "Should Android and iOS always share identical tests?", a: "Share business-flow tests (login, search, checkout) where behavior matches, and allow small platform hooks for OS-specific flows such as Android hardware Back button vs iOS swipe-back or system permission wording." }
+        ],
+        [
+          { q: "Casting everything to AndroidDriver in Page Objects.", a: "Type Page Objects against the shared <code>AppiumDriver</code> interface and only guard platform-specific calls (`if (driver instanceof AndroidDriver)`) inside low-level helpers." }
+        ]
+      ),
+      // 10. What to Test in Mobile Apps & Device Constraints
+      makeContent(
+        [
+          "Mobile testing is <strong>not</strong> just clicking buttons like desktop web — high-value mobile suites test device realities that desktop browsers never face:",
+          "<strong>1. Core E2E journeys:</strong> Onboarding, authentication/biometrics fallback, cart &amp; payment (including Hybrid WebView 3DS flows), push notifications &amp; <strong>deep links</strong> (<code>driver.executeScript(\"mobile: deepLink\", ...)</code>).",
+          "<strong>2. Soft keyboard &amp; screen size layout:</strong> Verify input fields aren't obscured when the soft keyboard opens; dismiss cleanly via <code>driver.hideKeyboard()</code> or <code>isKeyboardShown()</code>.",
+          "<strong>3. Screen orientation &amp; state preservation:</strong> Rotate <code>ScreenOrientation.LANDSCAPE</code> &rarr; <code>PORTRAIT</code> and assert form inputs or video players don't lose state or crash.",
+          "<strong>4. Network conditions &amp; offline recovery:</strong> Toggle Airplane mode / Wi-Fi / mobile data via <code>driver.setConnection(...)</code> on Android or verify offline banners + queue sync when reconnected.",
+          "<strong>5. Interruptions &amp; battery/memory pressure:</strong> Backgrounding mid-checkout, OS permission deny vs allow flows, low-storage/no-camera fallbacks, and real accessibility (`content-desc` / VoiceOver labels)."
+        ],
+        `import org.openqa.selenium.ScreenOrientation;\nimport java.time.Duration;\nimport java.util.Map;\n\n// Test deep linking straight into a product detail screen\ndriver.executeScript("mobile: deepLink", Map.of(\n    "url", "northwind://product/42",\n    "package", "com.northwind.shop"\n));\n\n// Dismiss keyboard so lower CTA buttons remain tappable\nif (driver.isKeyboardShown()) {\n    driver.hideKeyboard();\n}\n\n// Verify orientation handling retains screen state\ndriver.rotate(ScreenOrientation.LANDSCAPE);\nAssert.assertTrue(driver.findElement(AppiumBy.accessibilityId("product-title")).isDisplayed());\ndriver.rotate(ScreenOrientation.PORTRAIT);`,
+        [
+          { q: "What scenarios should you test on a mobile app that don't exist in standard web automation?", a: "Deep link &amp; universal link routing, OS permission deny/allow flows, soft keyboard overlap, screen rotation state retention, app background/kill recovery, push notifications, biometric prompt mocking (Touch ID/Face ID/fingerprint via ADB/simulator), and offline/flaky cellular transitions." },
+          { q: "Why are deep links valuable both for test coverage and execution speed?", a: "Testing deep links validates marketing/notification entry points directly, and using deep links in preconditions lets tests jump straight to Checkout or Product pages without clicking through 4 onboarding screens every time." }
+        ],
+        [
+          { q: "Calling driver.hideKeyboard() unconditionally on iOS.", a: "On iOS there is no single universal 'dismiss keyboard' API across all keyboards; tapping Done/Return or tapping outside is more reliable, and guarding Android <code>hideKeyboard()</code> with <code>isKeyboardShown()</code> avoids unnecessary exceptions." }
+        ]
+      ),
+      // 11. Real Devices, Cloud Grids & Parallel Execution
+      makeContent(
+        [
+          "<strong>Emulators/Simulators vs Real Devices:</strong> Use fast headless Emulators/Simulators in PR smoke pipelines; run nightly/release regressions on <strong>real physical devices</strong> (camera, Bluetooth, push notifications, OEM Android skins like Samsung OneUI, thermal throttling).",
+          "<strong>Preventing parallel port collisions (CRITICAL):</strong> Appium uses local proxy ports between server &amp; device. Running 2+ devices in parallel fails randomly unless every thread assigns unique ports:",
+          "On <strong>Android:</strong> pass unique <code>udid</code> AND unique <code>systemPort</code> (range `8200–8299`, default `8200`) + unique <code>chromedriverPort</code> (for Hybrid apps) per thread in `UiAutomator2Options`.",
+          "On <strong>iOS:</strong> pass unique <code>udid</code> AND unique <code>wdaLocalPort</code> (range `8100–8199`, default `8100`) + `mjpegServerPort` in `XCUITestOptions`.",
+          "<strong>Cloud Device Farms (BrowserStack / Sauce Labs / LambdaTest):</strong> Keep your Java Client 9 code identical — swap only the Hub URL + upload APK/IPA for an `appId` (`bs://...`) + vendor W3C capability block (`bstack:options`)."
+        ],
+        `// Thread-safe parallel execution across 2 real Android devices\nUiAutomator2Options threadOptions = new UiAutomator2Options()\n    .setDeviceName(deviceName)\n    .setUdid(deviceUdid)                 // e.g., "R5CT1234ABC"\n    .setSystemPort(uniqueSystemPort)     // Device 1 -> 8201, Device 2 -> 8202 (avoids UiAutomator2 port collision)\n    .setApp(appPath);\n\n// Cloud grid (BrowserStack W3C capabilities cleanly inside options)\nUiAutomator2Options cloud = new UiAutomator2Options();\ncloud.setPlatformName("Android");\ncloud.setCapability("platformVersion", "14.0");\ncloud.setCapability("deviceName", "Google Pixel 8");\ncloud.setCapability("app", "bs://c700ce60cf13ae8ed97705a55b8e02245be7a870");\ncloud.setCapability("bstack:options", Map.of(\n    "projectName", "Northwind Mobile",\n    "buildName", "PR-412",\n    "debug", true\n));`,
+        [
+          { q: "Two Android devices run tests in parallel on one Appium server, and one session kills or steals the other. Why?", a: "Both threads defaulted to <code>systemPort = 8200</code> (and <code>chromedriverPort = 9515</code> if hybrid). Each parallel thread must supply a distinct <code>udid</code> and distinct <code>systemPort</code> on Android (or distinct <code>wdaLocalPort</code> on iOS)." },
+          { q: "Why can't automated CI rely 100% on Android Emulators and iOS Simulators?", a: "Simulators/emulators share the host CPU/RAM, lack real carrier/battery/camera/biometric hardware, and don't reproduce OEM-specific Android customizations (Samsung, Pixel, Xiaomi) or real iOS memory kills." }
+        ],
+        [
+          { q: "Pointing TestNG parallel threads at a single static WebDriver field.", a: "A static driver reference causes race conditions across threads. Always isolate per-thread drivers in <code>ThreadLocal&lt;AppiumDriver&gt;</code> and quit inside <code>@AfterMethod(alwaysRun = true)</code>." }
+        ]
+      ),
+      // 12. Appium 1 to 2/3 Migration & Troubleshooting
+      makeContent(
+        [
+          "<strong>Quick migration checklist (Appium 1 &rarr; Appium 2 / 3):</strong>",
+          "1. Change URL from <code>http://127.0.0.1:4723/wd/hub</code> &rarr; <code>http://127.0.0.1:4723/</code> (or start server with <code>--base-path=/wd/hub</code> during transition).",
+          "2. Upgrade <code>io.appium:java-client</code> to 9.x+ paired with Selenium 4.x; replace `DesiredCapabilities` with `UiAutomator2Options` / `XCUITestOptions`.",
+          "3. Replace `MobileBy` &rarr; `AppiumBy`, and remove `MobileElement` (use `WebElement` directly).",
+          "4. Replace removed `TouchAction` / `MultiTouchAction` &rarr; W3C `PointerInput` + `Sequence` or `executeScript(\"mobile: ...\")`.",
+          "5. Install drivers manually (`appium driver install uiautomator2` / `xcuitest`) and scope Appium 3 `--allow-insecure` flags by driver (`uiautomator2:chromedriver_autodownload`)."
+        ],
+        `// BEFORE (Appium 1 - breaks on Appium 2 / 3)\n// DesiredCapabilities caps = new DesiredCapabilities();\n// caps.setCapability("deviceName", "Pixel_8");\n// new TouchAction(driver).press(PointOption.point(500, 1500)).moveTo(...).release().perform();\n// driver = new AndroidDriver<>(new URL("http://127.0.0.1:4723/wd/hub"), caps);\n\n// AFTER (Appium 2 / 3 + Java Client 9)\nUiAutomator2Options opts = new UiAutomator2Options()\n    .setDeviceName("Pixel_8")\n    .setAppPackage("com.northwind.shop")\n    .setAppActivity(".MainActivity");\nAndroidDriver driver = new AndroidDriver(URI.create("http://127.0.0.1:4723/").toURL(), opts);\n// Use AppiumBy.accessibilityId(...) and W3C PointerInput / "mobile: swipeGesture"`,
+        [
+          { q: "Walk through how you troubleshoot SessionNotCreatedException in Appium.", a: "Check the Appium server log first: (1) Is the target driver installed (`appium driver list --installed`)? (2) Does the URL base path match (`/` vs `/wd/hub`)? (3) Are all non-standard caps prefixed with `appium:`? (4) Is the device visible in `adb devices` (and not `unauthorized`) or `xcrun simctl`? (5) Does `appWaitActivity` match the landing activity?" },
+          { q: "What changed with --allow-insecure flags in Appium 3?", a: "Appium 3 disallowed unscoped global feature names like `--allow-insecure=adb_shell`; you must prefix each feature with the target driver name or wildcard, e.g. `--allow-insecure=uiautomator2:adb_shell`." }
+        ],
+        [
+          { q: "Debugging failures only from TestNG stack traces.", a: "TestNG only prints `SessionNotCreatedException` or `WebDriverException`. Always inspect the Appium server stdout log (`appium --log-level debug`) to see the underlying `adb`, `UiAutomator2`, or `xcodebuild` WDA error." }
+        ]
+      )
+    ];
+
     const formatCode = (code) => code.replace(/\\n/g, "\n");
 
     /* ---------- Sample-code window ---------- */
@@ -11298,7 +11557,7 @@ const aistackTopicTitles = [
       const first = (code.split("\n").find((line) => line.trim()) || "").trim();
 
       if (first.toLowerCase() === "// terminal") return "terminal";
-      const shells = ["npm", "npx", "node", "tsc", "tsx", "git", "set-executionpolicy"];
+      const shells = ["npm", "npx", "node", "tsc", "tsx", "git", "set-executionpolicy", "appium", "adb", "xcrun"];
       if (shells.indexOf(first.split(" ")[0].toLowerCase()) !== -1) return "terminal";
 
       if (first.indexOf("//") === 0) {
@@ -14114,12 +14373,14 @@ const aistackTopicTitles = [
       const raOffset = seleniumOffset + seleniumTopicTitles.length;
       const sqlOffset = raOffset + raTopicTitles.length;
       const gitOffset = sqlOffset + sqlTopicTitles.length;
+      const appiumOffset = 0;
 
       const javaTopics = buildTopics(javaTopicTitles, javaContentList, 0);
       const seleniumTopics = buildTopics(seleniumTopicTitles, seleniumContentList, seleniumOffset);
       const raTopics = buildTopics(raTopicTitles, raContentList, raOffset);
       const sqlTopics = buildTopics(sqlTopicTitles, sqlContentList, sqlOffset);
       const gitTopics = buildTopics(gitTopicTitles, gitContentList, gitOffset);
+      const appiumTopics = buildTopics(appiumTopicTitles, appiumContentList, appiumOffset);
 
       // The AI stack numbers from 01 like the others, and Python comes first
       // in it, so DeepEval and the broader AI stack continue cleanly.
@@ -14132,7 +14393,7 @@ const aistackTopicTitles = [
 
       const topics = [
         ...tsTopics, ...uiTopics, ...apiTopics,
-        ...javaTopics, ...seleniumTopics, ...raTopics, ...sqlTopics, ...gitTopics,
+        ...javaTopics, ...seleniumTopics, ...raTopics, ...sqlTopics, ...gitTopics, ...appiumTopics,
         ...pythonTopics, ...deepevalTopics, ...aistackTopics
       ];
 
@@ -14194,6 +14455,13 @@ const aistackTopicTitles = [
           topics: gitTopics
         },
         {
+          id: "appium",
+          tag: "AP",
+          name: "Appium",
+          blurb: "Modern Android & iOS mobile automation with Appium 2/3 & Java Client 9: decoupled drivers, UiAutomator2Options/XCUITestOptions, AppiumBy, W3C gestures, Hybrid WebViews, real devices and parallel grids.",
+          topics: appiumTopics
+        },
+        {
           id: "python",
           tag: "PY",
           name: "Python Foundations",
@@ -14220,7 +14488,7 @@ const aistackTopicTitles = [
       const subjectOfTopic = new Map();
       subjects.forEach((s) => s.topics.forEach((t) => subjectOfTopic.set(t.id, s.id)));
 
-      // The hub groups the tracks into the three stacks they belong to.
+      // The hub groups the tracks into the four stacks they belong to.
       // Module numbers restart at 01 inside each stack.
       const stacks = [
         {
@@ -14233,9 +14501,16 @@ const aistackTopicTitles = [
         {
           id: "selenium",
           tag: "SE",
-          name: "Selenium + Java Automation",
-          blurb: "The enterprise stack: Core Java foundations, Selenium WebDriver with TestNG and Cucumber, then Rest Assured and SQL for the data layer, plus Git for version control.",
+          name: "Selenium + Java + REST Assured + DB Testing",
+          blurb: "The enterprise stack: Core Java foundations, Selenium WebDriver with TestNG and Cucumber, API testing with REST Assured, SQL & database testing, plus Git for version control.",
           subjectIds: ["java", "selenium", "restassured", "sql", "git"]
+        },
+        {
+          id: "mobile",
+          tag: "MOB",
+          name: "Mobile Automation",
+          blurb: "Modern Appium 2 & 3 with Java Client 9: decoupled Android & iOS drivers, UiAutomator2Options, XCUITestOptions, AppiumBy, W3C gestures, Hybrid WebViews and real device execution.",
+          subjectIds: ["appium"]
         },
         {
           id: "ai",
@@ -17733,9 +18008,58 @@ const aistackTopicTitles = [
             q: "Why must runtime guardrails be tested for false positives as well as attack blocking?",
             a: "A brittle regex or aggressive safety classifier can block 100% of attacks while also blocking normal queries like 'kill background job' or 'what is your security policy?'. Maintain both a red-team attack suite and a benign regression suite so guardrails stay usable."
           },
+            {
+              q: "Where do PII scrubbers like Microsoft Presidio run in an AI pipeline?",
+              a: "Inline as an <b>input guardrail before external LLM API calls</b> (masking SSNs, emails or tokens before leaving your boundary) and again as an <b>output guardrail</b> so sensitive data from retrieved internal docs is never echoed carelessly to users."
+            }
+          ]
+        }
+      ,{
+        id: "appium",
+        tag: "AP",
+        title: "Appium",
+        blurb: "Modern Appium 2 & 3 rounds: decoupled drivers/plugins, UiAutomator2Options vs DesiredCapabilities, W3C Actions vs removed TouchAction, Hybrid WebViews, parallel ports and real devices.",
+        tags: ["Appium 2/3", "Android & iOS", "W3C Gestures", "Real Devices"],
+        questions: [
           {
-            q: "Where do PII scrubbers like Microsoft Presidio run in an AI pipeline?",
-            a: "Inline as an <b>input guardrail before external LLM API calls</b> (masking SSNs, emails or tokens before leaving your boundary) and again as an <b>output guardrail</b> so sensitive data from retrieved internal docs is never echoed carelessly to users."
+            q: "Why do Appium 1 test scripts fail on Appium 2 or Appium 3 without updates?",
+            a: "Three breaking shifts: (1) drivers (`uiautomator2`, `xcuitest`) are no longer bundled and must be installed via `appium driver install`; (2) the default server base path changed from `/wd/hub` to `/`; and (3) legacy JSONWP/unprefixed capabilities, `MobileBy`, and `TouchAction` were removed in favor of W3C `appium:` options, `AppiumBy`, and W3C Actions."
+          },
+          {
+            q: "How do you set up Appium 2/3 from scratch for Android and iOS?",
+            a: "Install Node.js 20.19+ and `npm i -g appium`. Install drivers explicitly (`appium driver install uiautomator2` and `appium driver install xcuitest` on macOS). Configure `ANDROID_HOME` and `adb` for Android, Xcode/simctl + WebDriverAgent signing for real iPhones, verify with `appium driver run uiautomator2 doctor`, and use `io.appium:java-client` 9.x in Maven."
+          },
+          {
+            q: "What replaced DesiredCapabilities and TouchAction in Java Client 9?",
+            a: "Use typed W3C option classes — <b><code>UiAutomator2Options</code></b> and <b><code>XCUITestOptions</code></b> — which apply the `appium:` vendor prefix automatically. Replace removed `TouchAction` with W3C `PointerInput(PointerInput.Kind.TOUCH, \"finger\")` + `Sequence` (`driver.perform(...)`) or driver-native `driver.executeScript(\"mobile: scrollGesture\" / \"mobile: swipeGesture\", Map.of(...))`."
+          },
+          {
+            q: "What extra setup is needed in Appium 3 for Inspector or ADB shell commands?",
+            a: "Appium Inspector can be run standalone or installed as an Appium 3 plugin (`appium plugin install inspector`). In Appium 3, security flags must be scoped by driver (or wildcard): `--allow-insecure=uiautomator2:chromedriver_autodownload`, `--allow-insecure=uiautomator2:adb_shell`, or `--allow-insecure=*:session_discovery`."
+          },
+          {
+            q: "What is your mobile locator strategy order, and why avoid dynamic XPath?",
+            a: "Prefer <b><code>AppiumBy.accessibilityId</code></b> (`content-desc` on Android / `accessibilityIdentifier` on iOS) first, then Android `resource-id` (`AppiumBy.id`), then platform-native selectors (`androidUIAutomator` / `iOSNsPredicateString` / `iOSClassChain`). XPath forces serializing the entire native view tree to XML and is both slow (especially on iOS) and brittle."
+          },
+          {
+            q: "How do you automate Hybrid mobile apps with embedded WebViews?",
+            a: "Ensure `WebView.setWebContentsDebuggingEnabled(true)` is active in Android test builds and launch Appium with `--allow-insecure=uiautomator2:chromedriver_autodownload`. Call `driver.getContextHandles()`, switch to `WEBVIEW_...` via `driver.context(...)`, run standard web CSS/DOM actions, then switch back to `NATIVE_APP`."
+          },
+          {
+            q: "Explain the difference between noReset=true, fullReset=true, and default reset.",
+            a: "Default mode clears app cache/prefs between sessions without reinstalling. `noReset=true` keeps login/storage intact across runs for faster chained suites. `fullReset=true` uninstalls and cleanly reinstalls the APK/IPA (slowest, cleanest state)."
+          },
+          {
+            q: "How do you run Appium tests in parallel across multiple real devices without session collisions?",
+            a: "Isolate drivers in `ThreadLocal&lt;AppiumDriver&gt;`, pass each device's distinct `udid`, and assign unique proxy ports per thread: distinct `systemPort` (e.g. 8201, 8202) and `chromedriverPort` on Android, or distinct `wdaLocalPort` (8101, 8102) on iOS."
+          },
+          {
+            q: "What mobile-specific scenarios do you test besides basic UI flows?",
+            a: "OS permission prompts (`autoGrantPermissions` / explicit deny-allow tests), deep links (`mobile: deepLink`), soft keyboard behavior (`isKeyboardShown` / `hideKeyboard`), orientation switches (`LANDSCAPE` ↔ `PORTRAIT`), background/foreground recovery (`runAppInBackground` + `queryAppState`), offline/network throttling, and Android Toast overlays."
+          },
+          {
+            q: "How do you design one Page Object codebase for both Android and iOS?",
+            a: "Inject a shared `AppiumDriver`, initialize Page Objects with `new AppiumFieldDecorator(driver, Duration.ofSeconds(10))`, and annotate fields with both `@AndroidFindBy` and `@iOSXCUITFindBy`. Keep business flows shared and encapsulate OS differences inside small base-screen helpers."
           }
         ]
       }
@@ -17805,7 +18129,7 @@ const aistackTopicTitles = [
       const sublead = document.getElementById("prep-sublead");
       if (sublead) {
         const total = interviewSets.reduce((sum, set) => sum + set.questions.length, 0);
-        sublead.textContent = total + " of the most-asked questions across Playwright, API testing, TypeScript, Git, Jenkins, Core Java, Selenium, Rest Assured, SQL, Python and testing AI systems - every one with a written answer. Open a card and expand a question.";
+        sublead.textContent = total + " of the most-asked questions across Playwright, API testing, TypeScript, Git, Jenkins, Core Java, Selenium, Rest Assured, SQL, Python, testing AI systems, and Appium - every one with a written answer. Open a card and expand a question.";
       }
     }
 

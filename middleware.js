@@ -7,7 +7,7 @@ import { next } from '@vercel/edge';
 export const config = {
   matcher: [
     '/playwright/:path*', '/typescript/:path*', '/java/:path*', '/selenium/:path*',
-    '/postman/:path*', '/rest-assured/:path*', '/sql/:path*', '/jmeter/:path*',
+    '/appium/:path*', '/postman/:path*', '/rest-assured/:path*', '/sql/:path*', '/jmeter/:path*',
     '/python/:path*', '/deepeval/:path*', '/git/:path*', '/cicd/:path*', '/automation/:path*',
   ],
 };

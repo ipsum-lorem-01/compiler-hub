@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PLAYGROUNDS = [
-  'playwright', 'typescript', 'java', 'selenium', 'postman', 'rest-assured',
+  'playwright', 'typescript', 'java', 'selenium', 'appium', 'postman', 'rest-assured',
   'sql', 'jmeter', 'python', 'deepeval', 'git', 'cicd',
 ];
 const GUARDED = [...PLAYGROUNDS, 'automation'];
@@ -24,7 +24,7 @@ test('all guarded routes exist in middleware matcher and include HUB-GUARD + tim
   }
 });
 
-test('all 12 playgrounds require 2-click confirmation before resetting progress', () => {
+test('all 13 playgrounds require 2-click confirmation before resetting progress', () => {
   for (const slug of PLAYGROUNDS) {
     const html = fs.readFileSync(path.join(root, slug, 'index.html'), 'utf8');
     assert.ok(html.includes('#resetProgress'), `${slug} missing #resetProgress`);
@@ -32,7 +32,7 @@ test('all 12 playgrounds require 2-click confirmation before resetting progress'
   }
 });
 
-test('hub links all 12 playgrounds, training site, and automation-playground', () => {
+test('hub links all 13 playgrounds, training site, and automation-playground', () => {
   const hub = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   for (const slug of GUARDED) {
     assert.ok(hub.includes(`data-compiler="${slug}"`), `index.html missing link for ${slug}`);

@@ -81,15 +81,19 @@ test('hub page: search, sort, theme toggle, modal accessibility, and ?next selec
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
   await page.goto(baseUrl + '/');
-  assert.equal(await page.locator('.card:not([hidden])').count(), 12);
+  assert.equal(await page.locator('.card:not([hidden])').count(), 13);
 
   // Category filter pills
   await page.click('.cats [data-cat="languages"]');
   assert.equal(await page.locator('.card:not([hidden])').count(), 3); // TS, Java, Python
+  await page.click('.cats [data-cat="ui"]');
+  assert.equal(await page.locator('.card:not([hidden])').count(), 2); // Playwright, Selenium
+  await page.click('.cats [data-cat="mobile"]');
+  assert.equal(await page.locator('.card:not([hidden])').count(), 1); // Appium
   await page.click('.cats [data-cat="api"]');
   assert.equal(await page.locator('.card:not([hidden])').count(), 2); // Postman, REST Assured
   await page.click('.cats [data-cat="all"]');
-  assert.equal(await page.locator('.card:not([hidden])').count(), 12);
+  assert.equal(await page.locator('.card:not([hidden])').count(), 13);
 
   // Search filter + empty-state clear button
   await page.fill('#q', 'pytest');
@@ -98,7 +102,7 @@ test('hub page: search, sort, theme toggle, modal accessibility, and ?next selec
   assert.equal(await page.locator('.card:not([hidden])').count(), 0);
   await page.waitForSelector('#clearq:visible');
   await page.click('#clearq');
-  assert.equal(await page.locator('.card:not([hidden])').count(), 12);
+  assert.equal(await page.locator('.card:not([hidden])').count(), 13);
 
   // Sort A-Z and back
   await page.click('[data-sort="az"]');
@@ -294,7 +298,7 @@ test('automation-playground: widgets, frames, shadow DOM, and login page', async
   await ctx.close();
 });
 
-test('all 12 playgrounds and training map boot without errors, run lesson 1, and guard resetProgress', async (t) => {
+test('all 13 playgrounds and training map boot without errors, run lesson 1, and guard resetProgress', async (t) => {
   if (!browser) return t.skip('Playwright not available');
   const ctx = await browser.newContext({ viewport: { width: 1400, height: 900 } });
   // Stub auth/config.js to local preview mode (empty keys) so every simulator can be tested offline
@@ -309,6 +313,7 @@ test('all 12 playgrounds and training map boot without errors, run lesson 1, and
     { slug: 'java', runSel: '#runBtn' },
     { slug: 'python', runSel: '#runBtn' },
     { slug: 'selenium', runSel: '#runBtn' },
+    { slug: 'appium', runSel: '#runBtn' },
     { slug: 'postman', runSel: '#runBtn' },
     { slug: 'rest-assured', runSel: '#runBtn' },
     { slug: 'sql', runSel: '#runBtn' },
