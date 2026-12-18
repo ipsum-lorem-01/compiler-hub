@@ -10,6 +10,9 @@
 <script>(function(){var p=location.pathname;if(!/\/$/.test(p)&&!/\.[a-z0-9]+$/i.test(p))p+='/';var b=document.createElement('base');b.href=p.replace(/[^/]*$/,'');document.head.appendChild(b);})();</script>
 <!-- one theme for the whole Compiler Hub: light unless the visitor picked dark -->
 <script>(function(){var t=null;try{t=localStorage.getItem('hub-theme');}catch(e){}document.documentElement.setAttribute('data-theme',t==='dark'?'dark':'light');})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#f6f4ef;--panel:#ffffff;--panel2:#f2f4f7;--soft:#f8fafc;--ink:#0d141f;--muted:#56606e;
@@ -25,12 +28,12 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 'IBM Plex Sans','Segoe UI',system-ui,sans-serif}
 a{color:var(--accent)}
 code{font:12.5px/1.4 "JetBrains Mono",Consolas,monospace;background:var(--code);padding:1px 5px;border-radius:5px}
 .top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--panel) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .in{max-width:1180px;margin:auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
-.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#0d141f,#1c7ed6);color:#fff;font:700 13px/1 Calibri,Carlito,sans-serif;font-style:normal;flex:none}
+.mark{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,#0d141f,#1c7ed6);color:#fff;font:700 13px/1 'Space Grotesk','IBM Plex Sans',system-ui,sans-serif;font-style:normal;flex:none}
 .brand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;min-width:0}
 .brand b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .top .sp{flex:1}

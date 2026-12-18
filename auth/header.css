@@ -2,21 +2,33 @@
    to a second line when a label changes (lesson title, "Saved", "Running…", Log out…).
    Buttons keep their size and stay pinned right; only the brand name and the lesson title give way. */
 @media (min-width:881px){
-  .bar{flex-wrap:nowrap!important;overflow:hidden}
+  .bar{flex-wrap:nowrap!important;overflow:hidden;gap:8px!important}
   .bar > *{flex-shrink:0}
   .bar > .spacer{flex:1 1 0!important;min-width:0!important}
   .bar > .brand{flex-shrink:1;min-width:30px;overflow:hidden}
   .bar > .brand > *{flex-shrink:0}
   .bar > .brand *{white-space:nowrap}
-  .bar > .brand > b,.bar > .brand > span{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .bar > .ls-now{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #runBtn,.bar > #run{min-width:112px;justify-content:center}
+  .bar > .brand > b{flex-shrink:0}
+  .bar > .brand > span{flex-shrink:10;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .bar > .ls-now{flex-shrink:4;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #runBtn,.bar > #run{min-width:104px;justify-content:center}
+}
 #hubHome{white-space:nowrap}
-@media (min-width:881px) and (max-width:1480px){ #hubHome .hh-l{display:none} }
-/* tight desktop widths: the typing-speed slider makes room so every button still fits */
-@media (min-width:881px) and (max-width:1100px){
+/* Keep the main compiler title unclipped: hide the secondary tagline and duplicate lesson label first */
+@media (min-width:881px) and (max-width:1680px){
+  .bar > .brand > span{display:none!important}
+}
+@media (min-width:881px) and (max-width:1540px){
+  .bar > .ls-now{display:none!important}
+  #hubHome .hh-l{display:none}
+}
+/* Tight laptop / tablet widths: collapse speed slider and shortcut keycap before shrinking the title */
+@media (min-width:881px) and (max-width:1240px){
   .bar > .speed{display:none!important}
   #runBtn kbd,.bar > #run kbd{display:none!important}   /* Ctrl+Enter still works and is in the tooltip */
+}
+@media (min-width:881px) and (max-width:1020px){
+  .bar > .brand > b{flex-shrink:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 }
 
 /* Phones and small tablets: the compilers need a big screen and a keyboard, so show a
@@ -28,7 +40,7 @@
   html.hub-wait:not([data-allow-mobile]) body{visibility:visible!important}
   #mobileBlock{display:flex;position:fixed;inset:0;z-index:2147483647;align-items:center;justify-content:center;padding:24px 20px;
     background:radial-gradient(circle at 12% 0%, rgba(28,126,214,.15), transparent 55%),radial-gradient(circle at 88% 4%, rgba(18,184,134,.13), transparent 50%),linear-gradient(180deg,#f8f7f3 0%,#eef2f6 55%,#f6f0e9 100%);
-    color:#0d141f;font:15px/1.55 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;text-align:center}
+    color:#0d141f;font:15px/1.55 'IBM Plex Sans','Segoe UI',system-ui,sans-serif;text-align:center}
   :root[data-theme="dark"] #mobileBlock{background:radial-gradient(circle at 12% 0%, rgba(98,165,255,.17), transparent 55%),radial-gradient(circle at 88% 4%, rgba(61,220,151,.11), transparent 50%),linear-gradient(180deg,#0b1018 0%,#0a0f16 45%,#0e141d 100%);color:#e6edf5}
   #mobileBlock .mb-card{max-width:380px;width:100%;padding:28px 22px;border-radius:16px;background:rgba(255,255,255,.85);border:1px solid rgba(13,23,35,.12);box-shadow:0 20px 50px rgba(0,0,0,.12)}
   :root[data-theme="dark"] #mobileBlock .mb-card{background:rgba(20,28,39,.92);border-color:rgba(255,255,255,.10)}

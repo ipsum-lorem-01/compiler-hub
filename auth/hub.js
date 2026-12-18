@@ -57,7 +57,7 @@ function close() {
   lastFocused = null;
 }
 function compilerName(path) {
-  const slug = path.replace(/^.*\/([^/]+)\/?$/, '$1');
+  const slug = path.split('?')[0].replace(/^.*\/([^/]+)\/?$/, '$1');
   if (!slug) return '';
   const escaped = typeof CSS !== 'undefined' && CSS.escape ? CSS.escape(slug) : slug.replace(/[^a-zA-Z0-9_-]/g, '\\$&');
   const link = document.querySelector('a[data-compiler="' + escaped + '"][data-label]');
@@ -91,7 +91,8 @@ document.addEventListener('click', (e) => {
   const a = e.target.closest && e.target.closest('a[data-compiler]');
   if (!a || !configured || user || e.ctrlKey || e.metaKey || e.shiftKey) return;
   e.preventDefault();
-  open(new URL(a.href).pathname);
+  const u = new URL(a.href);
+  open(u.pathname + u.search);
 });
 
 modal.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));

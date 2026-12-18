@@ -14,15 +14,15 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%230d141f'/%3E%3Cstop offset='1' stop-color='%231c7ed6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='Arial,sans-serif' font-size='25' font-weight='700' fill='%23f9fbff'%3EHS%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<!-- Calibri where it is installed (Windows, Office); Carlito, its metric twin, everywhere else -->
-<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&display=swap" rel="stylesheet">
+<!-- IBM Plex Sans for UI/prose and Space Grotesk for headings/brand, matching the technical playgrounds -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
    Compiler Hub — the front door to every playground.
-   One typeface (Calibri), two weights (regular and bold), and
-   one small type scale used everywhere:
-     11px labels · 12.5px meta · 14px body · 15px lead
-     17px card titles · 24px section titles · 42px page title
+   Space Grotesk for headings, IBM Plex Sans for UI & prose,
+   and one clean type scale used everywhere:
+     11px labels · 12.5px meta · 15px body · 16px lead
+     17.5px card titles · 24px section titles · 42px page title
    Light by default; Dark mode is one click and is remembered.
    ============================================================ */
 :root{
@@ -45,9 +45,10 @@
   --on-c:#ffffff;
   --lg-ink:#0a0a0a; --lg-mysql:#00618a; --lg-jmeter:#d22128;
   /* the type scale */
-  --font:Calibri,Carlito,'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
-  --fs-xs:11px; --fs-sm:12.5px; --fs-base:14px; --fs-md:15px;
-  --fs-h3:17px; --fs-h2:24px; --fs-h1:clamp(30px,4.4vw,42px);
+  --font:'IBM Plex Sans','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  --display:'Space Grotesk','IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --fs-xs:11px; --fs-sm:12.5px; --fs-base:15px; --fs-md:16px;
+  --fs-h3:17.5px; --fs-h2:24px; --fs-h1:clamp(30px,4.2vw,42px);
   --r:12px; --r-sm:8px;
 }
 /* Dark mode, built the way the Playwright Playground builds it: the same
@@ -112,7 +113,8 @@ body{margin:0;min-height:100vh;background:var(--paper);
   color:var(--ink);font:400 var(--fs-base)/1.5 var(--font);-webkit-font-smoothing:antialiased}
 /* the glow is pinned to the screen, so it never ends in a seam while scrolling (phones included) */
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--paper);background-image:var(--ground)}
-b,strong,h1,h2,h3{font-weight:700}
+b,strong{font-weight:700}
+h1,h2,h3,.brand b{font-family:var(--display);font-weight:700;letter-spacing:-.02em}
 a{color:inherit}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -142,13 +144,14 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .topnav{display:flex;gap:2px;margin-left:auto}
 .topnav a{font-size:var(--fs-base);color:var(--muted);text-decoration:none;padding:6px 12px;border-radius:var(--r-sm)}
 .topnav a:hover{color:var(--ink);background:var(--panel2)}
-.btn{display:inline-flex;align-items:center;gap:7px;font-size:var(--fs-sm);font-weight:700;padding:7px 14px;
+.btn{display:inline-flex;align-items:center;gap:7px;font-size:var(--fs-sm);font-weight:600;padding:7px 14px;
   border-radius:var(--r-sm);background:var(--panel);border:1px solid var(--line);color:var(--ink);text-decoration:none;
   transition:background .18s,border-color .18s}
 .btn:hover{border-color:var(--line-h);background:var(--panel2)}
+#theme svg{width:15px;height:15px}
 
 /* ---------- hero ---------- */
-.hero{padding-top:44px}
+.hero{padding-top:28px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--accent)}
 .eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--accent-2);
   box-shadow:0 0 0 3px rgba(18,184,134,.18)}
@@ -165,7 +168,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .stats b{font-size:20px;color:var(--ink)}
 
 /* the suggested path, as a line of steps */
-.pathbox{margin-top:26px;padding:14px 18px 12px;background:var(--panel);border:1px solid var(--line);
+.pathbox{margin-top:18px;padding:12px 16px 10px;background:var(--panel);border:1px solid var(--line);
   border-radius:var(--r);box-shadow:var(--shadow-soft)}
 .pathbox h2{margin:0 0 12px;color:var(--dim)}
 .path{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:0;padding:0;list-style:none}
@@ -189,9 +192,9 @@ h1 em{font-style:normal;color:var(--accent)}
 .path small{display:block;font-size:var(--fs-xs);color:var(--dim)}
 
 /* ---------- featured: the training site ---------- */
-.section{padding-top:36px}
-.feature{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center;
-  padding:22px 24px;border-radius:var(--r);color:#e9f2ff;overflow:hidden;
+.section{padding-top:24px}
+.feature{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:22px;align-items:center;
+  padding:18px 22px;border-radius:var(--r);color:#e9f2ff;overflow:hidden;
   background:linear-gradient(135deg,#0d141f 0%,#132a44 58%,#1c5fa8 100%);box-shadow:var(--shadow)}
 .feature::after{content:'';position:absolute;right:-90px;top:-90px;width:260px;height:260px;border-radius:50%;
   background:radial-gradient(circle,rgba(61,220,151,.22),transparent 65%);pointer-events:none}
@@ -225,8 +228,14 @@ h1 em{font-style:normal;color:var(--accent)}
 .listhead p{margin:4px 0 0;font-size:var(--fs-base);color:var(--muted)}
 .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0 14px}
 .seg{display:inline-flex;padding:3px;border-radius:var(--r-sm);background:var(--panel2);border:1px solid var(--line)}
-.seg button{padding:5px 13px;border-radius:6px;font-size:var(--fs-sm);font-weight:700;color:var(--muted)}
+.seg button{padding:5px 12px;border-radius:6px;font-size:var(--fs-sm);font-weight:600;color:var(--muted)}
 .seg button[aria-pressed=true]{background:var(--panel);color:var(--ink);box-shadow:0 1px 3px rgba(13,23,35,.16)}
+.cats{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cats button{padding:5px 11px;border-radius:999px;font-size:var(--fs-sm);font-weight:600;color:var(--muted);
+  background:var(--panel);border:1px solid var(--line);transition:background .15s,border-color .15s,color .15s}
+.cats button:hover{color:var(--ink);border-color:var(--line-h)}
+.cats button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme="dark"] .cats button[aria-pressed=true]{color:var(--on-accent)}
 .search{position:relative;flex:1;min-width:200px;max-width:340px}
 .search svg{position:absolute;left:11px;top:50%;width:15px;height:15px;transform:translateY(-50%);color:var(--dim);pointer-events:none}
 .search input{width:100%;height:34px;padding:0 36px 0 33px;border-radius:var(--r-sm);border:1px solid var(--line);
@@ -245,20 +254,20 @@ h1 em{font-style:normal;color:var(--accent)}
 
 /* the card: the icon sits beside the label, title and link; the description,
    tags and footer run the full width underneath, which keeps the card short */
-.card{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto auto 1fr auto;
+.card{position:relative;display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto auto 1fr auto;
   column-gap:12px;align-items:start;padding:16px 18px 14px;
   background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:var(--r);
   box-shadow:var(--shadow-soft);transition:box-shadow .2s ease,border-color .2s ease,transform .2s ease}
 .cmain{display:contents}
-.cmeta,.card h3,.domain{grid-column:1}
+.cmeta,.card h3{grid-column:1}
 .desc,.chips,.cfoot{grid-column:1 / -1}
 .card:hover{transform:translateY(-2px);box-shadow:var(--shadow);border-color:color-mix(in srgb,var(--c) 45%,var(--line));border-top-color:var(--c)}
 .card:focus-within{outline:2px solid var(--c);outline-offset:2px}
 .card[hidden]{display:none}
 /* the tool's official logo, top right, on no background at all: quiet grey until
    the card is hovered (or focused), then the full official colours */
-.card .logo{grid-column:2;grid-row:1 / 4;align-self:center;justify-self:end;display:flex;align-items:center;
-  min-height:40px;padding-left:12px}
+.card .logo{grid-column:2;grid-row:1 / 3;align-self:center;justify-self:end;display:flex;align-items:center;
+  min-height:38px;padding-left:12px}
 /* measured against the card itself, so a long wordmark shrinks before it crowds the title */
 .card{container-type:inline-size}
 .card .logo .lg{display:block;max-width:40cqi;height:auto;filter:grayscale(1);opacity:.55;transform-origin:right center;
@@ -274,8 +283,7 @@ h1 em{font-style:normal;color:var(--accent)}
 .card h3{margin:2px 0 0;font-size:var(--fs-h3);line-height:1.25}
 .card h3 a{color:var(--ink);text-decoration:none;outline:none}
 .card h3 a::after{content:'';position:absolute;inset:0;z-index:2;border-radius:var(--r)}   /* the whole card is the link */
-.domain{font-size:var(--fs-sm);color:var(--dim)}
-.desc{margin:10px 0 0;font-size:var(--fs-base);line-height:1.5;color:var(--muted)}
+.desc{margin:8px 0 0;font-size:var(--fs-base);line-height:1.55;color:var(--muted)}
 .chips{display:flex;flex-wrap:wrap;align-content:flex-start;gap:5px;margin:9px 0 0;padding:0;list-style:none}
 .chips li{padding:2px 8px;border-radius:6px;font-size:var(--fs-sm);line-height:1.5;
   background:var(--panel2);color:var(--ink-soft);border:1px solid var(--line)}
@@ -286,6 +294,10 @@ h1 em{font-style:normal;color:var(--accent)}
   transition:background .2s,color .2s}
 .go svg{width:13px;height:13px}
 .card:hover .go{background:var(--c);color:var(--on-c)}
+.go-sec{position:relative;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:3px 10px;border-radius:6px;
+  border:1px solid var(--line);font-size:var(--fs-sm);font-weight:600;color:var(--muted);background:var(--panel2);
+  text-decoration:none;transition:border-color .15s,color .15s,background .15s}
+.go-sec:hover{color:var(--ink);border-color:var(--c);background:var(--panel)}
 .empty{margin:4px 0 0;padding:26px 20px;text-align:center;border:1px dashed var(--line-h);border-radius:var(--r);color:var(--muted)}
 .empty button{margin-left:6px;color:var(--accent);font-weight:700;text-decoration:underline}
 
@@ -375,7 +387,7 @@ html.au-open{overflow:hidden}
 .au-ok{color:#0b7a5a}
 :root[data-theme="dark"] .au-bad{color:#ff8787}
 :root[data-theme="dark"] .au-ok{color:#69db7c}
-@media (max-width:640px){.au-hi,.au-long{display:none}}
+@media (max-width:640px){.au-hi,.au-long,.theme-lbl{display:none}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -420,6 +432,8 @@ html.au-open{overflow:hidden}
   <symbol id="i-screen" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
 </svg>
 
 <header class="top">
@@ -434,7 +448,7 @@ html.au-open{overflow:hidden}
       <a href="#contact">Contact</a>
     </nav>
     <div class="au-box" id="authBox"></div>
-    <button class="btn" id="theme" type="button" aria-pressed="false">Dark mode</button>
+    <button class="btn" id="theme" type="button" aria-pressed="false" aria-label="Switch to dark mode"><svg class="ico" aria-hidden="true"><use href="#i-moon"/></svg><span class="theme-lbl">Dark mode</span></button>
   </div>
 </header>
 
@@ -516,6 +530,14 @@ html.au-open{overflow:hidden}
         <button type="button" data-sort="path" aria-pressed="true">Learning path</button>
         <button type="button" data-sort="az" aria-pressed="false">A&ndash;Z</button>
       </div>
+      <div class="cats" role="group" aria-label="Filter by category">
+        <button type="button" data-cat="all" aria-pressed="true">All</button>
+        <button type="button" data-cat="languages" aria-pressed="false">Languages</button>
+        <button type="button" data-cat="ui" aria-pressed="false">UI</button>
+        <button type="button" data-cat="api" aria-pressed="false">API</button>
+        <button type="button" data-cat="data" aria-pressed="false">Data &amp; Perf</button>
+        <button type="button" data-cat="devops" aria-pressed="false">AI &amp; DevOps</button>
+      </div>
       <label class="search">
         <span class="sr">Search the playgrounds</span>
         <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
@@ -526,13 +548,12 @@ html.au-open{overflow:hidden}
     </div>
 
     <ol class="grid" id="grid">
-      <li class="card" id="pg-playwright" data-tool="playwright" data-name="Playwright" data-path="1"
+      <li class="card" id="pg-playwright" data-tool="playwright" data-cat="ui" data-name="Playwright" data-path="1"
           data-find="playwright ui automation browser typescript javascript locators recorder trace e2e lessons">
         <span class="logo" aria-hidden="true"><svg class="lg" width="45" height="34" viewBox="0 0 45 34"><use href="#lg-playwright" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">UI automation</span><span class="num">Step 01</span></div>
           <h3><a href="playwright" data-compiler="playwright">Playwright Playground</a></h3>
-          <span class="domain">compiler-hub.vercel.app/playwright</span>
           <p class="desc">Write Playwright tests against a simulated browser and retail store, with a locator picker,
             a recorder and a trace viewer, across 36 lessons.</p>
           <ul class="chips"><li>Locators</li><li>Recorder</li><li>Trace viewer</li><li>36 lessons</li></ul>
@@ -542,29 +563,28 @@ html.au-open{overflow:hidden}
         </div>
       </li>
 
-      <li class="card" id="pg-typescript" data-tool="typescript" data-name="TypeScript" data-path="2"
+      <li class="card" id="pg-typescript" data-tool="typescript" data-cat="languages" data-name="TypeScript" data-path="2"
           data-find="typescript ts javascript js programming language tsc compiler node tsx npm types interfaces classes generics modules lessons">
         <span class="logo" aria-hidden="true"><svg class="lg" width="30" height="30" viewBox="0 0 30 30"><use href="#lg-typescript" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">Programming language</span><span class="num">Step 02</span></div>
           <h3><a href="typescript" data-compiler="typescript">TypeScript Playground</a></h3>
-          <span class="domain">compiler-hub.vercel.app/typescript</span>
           <p class="desc">Write TypeScript, compile it with the real tsc 5.9 compiler and run it with node and tsx in a
             terminal, with genuine compiler errors, across 18 lessons.</p>
-          <ul class="chips"><li>tsc 5.9</li><li>Node + tsx</li><li>npm</li><li>18 lessons</li></ul>
+          <ul class="chips"><li>tsc 5.9</li><li>Node + tsx</li><li>npm</li><li>18 lessons + Free play</li></ul>
           <div class="cfoot">
+            <a class="go-sec" href="typescript?lesson=sandbox" data-compiler="typescript" title="Open TypeScript Free play scratchpad">&infin; Free play</a>
             <span class="go" aria-hidden="true">Open <svg class="ico"><use href="#i-arrow"/></svg></span>
           </div>
         </div>
       </li>
 
-      <li class="card" id="pg-java" data-tool="java" data-name="Java" data-path="3"
+      <li class="card" id="pg-java" data-tool="java" data-cat="languages" data-name="Java" data-path="3"
           data-find="java core java programming language jdk javac jshell javap oop classes objects inheritance collections generics lambdas streams exceptions jackson threads lessons">
         <span class="logo" aria-hidden="true"><svg class="lg" width="25" height="34" viewBox="0 0 25 34"><use href="#lg-java" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">Programming language</span><span class="num">Step 03</span></div>
           <h3><a href="java" data-compiler="java">Java Playground</a></h3>
-          <span class="domain">compiler-hub.vercel.app/java</span>
           <p class="desc">Write Java and run it on a simulated JDK 21 with javac, java and jshell in a terminal, with real
             compiler errors and stack traces, across 40 lessons.</p>
           <ul class="chips"><li>JDK 21</li><li>javac + jshell</li><li>OOP &amp; collections</li><li>40 lessons</li></ul>
@@ -574,13 +594,12 @@ html.au-open{overflow:hidden}
         </div>
       </li>
 
-      <li class="card" id="pg-selenium" data-tool="selenium" data-name="Selenium" data-path="4"
+      <li class="card" id="pg-selenium" data-tool="selenium" data-cat="ui" data-name="Selenium" data-path="4"
           data-find="selenium webdriver ui automation browser java testng locators xpath css waits page object pagefactory cucumber bdd gherkin lessons">
         <span class="logo" aria-hidden="true"><svg class="lg" width="32" height="34" viewBox="0 0 32 34"><use href="#lg-selenium" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">UI automation</span><span class="num">Step 04</span></div>
           <h3><a href="selenium" data-compiler="selenium">Selenium Playground</a></h3>
-          <span class="domain">compiler-hub.vercel.app/selenium</span>
           <p class="desc">Write Selenium WebDriver tests in Java and TestNG against a simulated Chrome and retail store,
             with every WebDriver command logged, across 43 lessons.</p>
           <ul class="chips"><li>Java + TestNG</li><li>WebDriver</li><li>Cucumber BDD</li><li>43 lessons</li></ul>
@@ -590,13 +609,12 @@ html.au-open{overflow:hidden}
         </div>
       </li>
 
-      <li class="card" id="pg-postman" data-tool="postman" data-name="Postman" data-path="5"
+      <li class="card" id="pg-postman" data-tool="postman" data-cat="api" data-name="Postman" data-path="5"
           data-find="postman api testing http request collections environments test scripts newman rest">
         <span class="logo" aria-hidden="true"><svg class="lg" width="34" height="34" viewBox="0 0 34 34"><use href="#lg-postman" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">API testing</span><span class="num">Step 05</span></div>
           <h3><a href="postman" data-compiler="postman">Postman Playground</a></h3>
-          <span class="domain">compiler-hub.vercel.app/postman</span>
           <p class="desc">Build and send HTTP requests with collections, environments and test scripts, then export
             the run for Newman.</p>
           <ul class="chips"><li>Collections</li><li>Environments</li><li>Test scripts</li><li>Newman</li></ul>
@@ -606,13 +624,12 @@ html.au-open{overflow:hidden}
         </div>
       </li>
 
-      <li class="card" id="pg-restassured" data-tool="restassured" data-name="REST Assured" data-path="6"
+      <li class="card" id="pg-restassured" data-tool="restassured" data-cat="api" data-name="REST Assured" data-path="6"
           data-find="rest assured api automation java testng http json northwind traffic">
         <span class="logo" aria-hidden="true"><svg class="lg lg-l" width="150" height="15" viewBox="0 0 150 15"><use href="#lg-restassured" width="100%" height="100%"/></svg><svg class="lg lg-d" width="150" height="15" viewBox="0 0 150 15"><use href="#lg-restassured-dark" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">API automation</span><span class="num">Step 06</span></div>
           <h3><a href="rest-assured" data-compiler="rest-assured">REST Assured Playground</a></h3>
-          <span class="domain">compiler-hub.vercel.app/rest-assured</span>
           <p class="desc">Write Java and TestNG REST Assured tests against the simulated Northwind API, then inspect
             every request and response they sent.</p>
           <ul class="chips"><li>Java</li><li>TestNG</li><li>Given / When / Then</li><li>API traffic</li></ul>
@@ -622,13 +639,12 @@ html.au-open{overflow:hidden}
         </div>
       </li>
 
-      <li class="card" id="pg-sql" data-tool="sql" data-name="SQL" data-path="7"
+      <li class="card" id="pg-sql" data-tool="sql" data-cat="data" data-name="SQL" data-path="7"
           data-find="sql database mysql query etl testing schema er diagram joins data">
         <span class="logo" aria-hidden="true"><svg class="lg" width="35" height="34" viewBox="0 0 35 34"><use href="#lg-mysql" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">Database testing</span><span class="num">Step 07</span></div>
           <h3><a href="sql" data-compiler="sql">SQL Playground</a></h3>
-          <span class="domain">compiler-hub.vercel.app/sql</span>
           <p class="desc">Write and run SQL against a simulated MySQL 8.0 database built for ETL testing, with schema
             and ER-diagram views to show how the tables connect.</p>
           <ul class="chips"><li>MySQL 8.0</li><li>ETL testing</li><li>Schema</li><li>ER diagram</li></ul>
@@ -638,13 +654,12 @@ html.au-open{overflow:hidden}
         </div>
       </li>
 
-      <li class="card" id="pg-jmeter" data-tool="jmeter" data-name="JMeter" data-path="8"
+      <li class="card" id="pg-jmeter" data-tool="jmeter" data-cat="data" data-name="JMeter" data-path="8"
           data-find="jmeter performance load test plan virtual users thread group metrics jmx">
         <span class="logo" aria-hidden="true"><svg class="lg" width="65" height="26" viewBox="0 0 65 26"><use href="#lg-jmeter" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">Performance testing</span><span class="num">Step 08</span></div>
           <h3><a href="jmeter" data-compiler="jmeter">JMeter Playground</a></h3>
-          <span class="domain">compiler-hub.vercel.app/jmeter</span>
           <p class="desc">Build a test plan and run a simulated load test with virtual users, read the live metrics
             and results, then export the plan as a .jmx file.</p>
           <ul class="chips"><li>Test plans</li><li>Virtual users</li><li>Live metrics</li><li>.jmx export</li></ul>
@@ -654,13 +669,12 @@ html.au-open{overflow:hidden}
         </div>
       </li>
 
-      <li class="card" id="pg-python" data-tool="python" data-name="Python" data-path="9"
+      <li class="card" id="pg-python" data-tool="python" data-cat="languages" data-name="Python" data-path="9"
           data-find="python py programming language cpython pip venv virtual environment pytest requests api generators decorators classes json files lessons">
         <span class="logo" aria-hidden="true"><svg class="lg" width="34" height="34" viewBox="0 0 34 34"><use href="#lg-python" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">Programming language</span><span class="num">Step 09</span></div>
           <h3><a href="python" data-compiler="python">Python Playground</a></h3>
-          <span class="domain">compiler-hub.vercel.app/python</span>
           <p class="desc">Write and run Python 3.12 in a terminal with a virtual environment, a variables inspector and real
             CPython error messages, across 40 lessons up to requests and pytest.</p>
           <ul class="chips"><li>Python 3.12</li><li>pytest</li><li>requests</li><li>40 lessons</li></ul>
@@ -670,13 +684,12 @@ html.au-open{overflow:hidden}
         </div>
       </li>
 
-      <li class="card" id="pg-deepeval" data-tool="deepeval" data-name="DeepEval" data-path="10"
+      <li class="card" id="pg-deepeval" data-tool="deepeval" data-cat="devops" data-name="DeepEval" data-path="10"
           data-find="deepeval ai testing llm evaluation python pytest metrics faithfulness answer relevancy geval rag chatbot lessons">
         <span class="logo" aria-hidden="true"><svg class="lg" width="35" height="34" viewBox="0 0 35 34"><use href="#lg-deepeval" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">AI testing</span><span class="num">Step 10</span></div>
           <h3><a href="deepeval" data-compiler="deepeval">DeepEval Playground</a></h3>
-          <span class="domain">compiler-hub.vercel.app/deepeval</span>
           <p class="desc">Write Python evaluation tests for a simulated LLM support assistant, graded by a simulated
             judge model, with every retrieval, answer, verdict and score shown.</p>
           <ul class="chips"><li>Python</li><li>LLM metrics</li><li>RAG evaluation</li><li>37 lessons</li></ul>
@@ -686,13 +699,12 @@ html.au-open{overflow:hidden}
         </div>
       </li>
 
-      <li class="card" id="pg-git" data-tool="git" data-name="Git" data-path="11"
+      <li class="card" id="pg-git" data-tool="git" data-cat="devops" data-name="Git" data-path="11"
           data-find="git version control terminal commit graph branch merge remote staging lessons">
         <span class="logo" aria-hidden="true"><svg class="lg" width="34" height="34" viewBox="0 0 34 34"><use href="#lg-git" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">Version control</span><span class="num">Step 11</span></div>
           <h3><a href="git" data-compiler="git">Git Playground</a></h3>
-          <span class="domain">compiler-hub.vercel.app/git</span>
           <p class="desc">Run git commands in a simulated terminal and watch the working directory, staging area,
             local repository and remote change, with a live commit graph.</p>
           <ul class="chips"><li>Terminal</li><li>Commit graph</li><li>Branches</li><li>Remotes</li></ul>
@@ -702,13 +714,12 @@ html.au-open{overflow:hidden}
         </div>
       </li>
 
-      <li class="card" id="pg-cicd" data-tool="cicd" data-name="CI/CD" data-path="12"
+      <li class="card" id="pg-cicd" data-tool="cicd" data-cat="devops" data-name="CI/CD" data-path="12"
           data-find="ci cd cicd devops jenkins jenkinsfile azure devops pipeline build logs">
         <span class="logo" aria-hidden="true"><svg class="lg" width="25" height="34" viewBox="0 0 25 34"><use href="#lg-jenkins" width="100%" height="100%"/></svg></span>
         <div class="cmain">
           <div class="cmeta"><span class="cat label">DevOps</span><span class="num">Step 12</span></div>
           <h3><a href="cicd" data-compiler="cicd">CI/CD Playground</a></h3>
-          <span class="domain">compiler-hub.vercel.app/cicd</span>
           <p class="desc">Write a Jenkinsfile and trigger builds in simulated Jenkins and Azure DevOps, then follow the
             pipeline stage by stage through its logs.</p>
           <ul class="chips"><li>Jenkins</li><li>Azure DevOps</li><li>Pipelines</li><li>Build logs</li></ul>
@@ -786,15 +797,27 @@ html.au-open{overflow:hidden}
     var terms = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
     var shown = 0;
     cards.forEach(function (c) {
+      var catOk = activeCat === 'all' || c.dataset.cat === activeCat;
       var hay = (c.dataset.name + ' ' + c.dataset.find + ' ' + c.textContent).toLowerCase();
-      var hit = terms.every(function (t) { return hay.indexOf(t) > -1; });
+      var hit = catOk && terms.every(function (t) { return hay.indexOf(t) > -1; });
       c.hidden = !hit;
       if (hit) shown++;
     });
-    count.textContent = terms.length ? shown + ' of ' + cards.length + ' playgrounds' : cards.length + ' playgrounds';
+    count.textContent = (terms.length || activeCat !== 'all') ? shown + ' of ' + cards.length + ' playgrounds' : cards.length + ' playgrounds';
     empty.hidden = shown > 0;
-    $('emptyq').textContent = q.value.trim();
+    $('emptyq').textContent = q.value.trim() || activeCat;
   }
+
+  var activeCat = 'all';
+  document.querySelectorAll('.cats [data-cat]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      activeCat = b.dataset.cat;
+      document.querySelectorAll('.cats [data-cat]').forEach(function (x) {
+        x.setAttribute('aria-pressed', String(x.dataset.cat === activeCat));
+      });
+      applySearch();
+    });
+  });
 
   document.querySelectorAll('.seg [data-sort]').forEach(function (b) {
     b.addEventListener('click', function () { applySort(b.dataset.sort, true); });
@@ -803,7 +826,15 @@ html.au-open{overflow:hidden}
   q.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') { q.value = ''; applySearch(); }
   });
-  $('clearq').addEventListener('click', function () { q.value = ''; applySearch(); q.focus(); });
+  $('clearq').addEventListener('click', function () {
+    q.value = '';
+    activeCat = 'all';
+    document.querySelectorAll('.cats [data-cat]').forEach(function (x) {
+      x.setAttribute('aria-pressed', String(x.dataset.cat === 'all'));
+    });
+    applySearch();
+    q.focus();
+  });
   /* "/" jumps to the search box, the way most sites do */
   document.addEventListener('keydown', function (e) {
     var t = e.target, typing = t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable);
@@ -815,7 +846,11 @@ html.au-open{overflow:hidden}
   function setTheme(t) {
     var dark = t === 'dark';
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
-    themeBtn.textContent = dark ? 'Light mode' : 'Dark mode';
+    var lbl = themeBtn.querySelector('.theme-lbl'), ico = themeBtn.querySelector('use');
+    if (lbl) lbl.textContent = dark ? 'Light mode' : 'Dark mode';
+    else themeBtn.textContent = dark ? 'Light mode' : 'Dark mode';
+    if (ico) ico.setAttribute('href', dark ? '#i-sun' : '#i-moon');
+    themeBtn.setAttribute('aria-label', dark ? 'Switch to light mode' : 'Switch to dark mode');
     themeBtn.setAttribute('aria-pressed', String(dark));
     var meta = document.querySelector('meta[name=theme-color]');
     if (meta) meta.setAttribute('content', dark ? '#0e131a' : '#f6f4ef');

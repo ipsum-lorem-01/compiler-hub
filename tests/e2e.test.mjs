@@ -83,6 +83,14 @@ test('hub page: search, sort, theme toggle, modal accessibility, and ?next selec
   await page.goto(baseUrl + '/');
   assert.equal(await page.locator('.card:not([hidden])').count(), 12);
 
+  // Category filter pills
+  await page.click('.cats [data-cat="languages"]');
+  assert.equal(await page.locator('.card:not([hidden])').count(), 3); // TS, Java, Python
+  await page.click('.cats [data-cat="api"]');
+  assert.equal(await page.locator('.card:not([hidden])').count(), 2); // Postman, REST Assured
+  await page.click('.cats [data-cat="all"]');
+  assert.equal(await page.locator('.card:not([hidden])').count(), 12);
+
   // Search filter + empty-state clear button
   await page.fill('#q', 'pytest');
   assert.equal(await page.locator('.card:not([hidden])').count(), 2); // Python + DeepEval
