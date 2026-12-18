@@ -103,7 +103,7 @@ test('hub page: search, sort, theme toggle, modal accessibility, and ?next selec
   // Sort A-Z and back
   await page.click('[data-sort="az"]');
   const firstAz = await page.locator('.card h3 a').first().textContent();
-  assert.match(firstAz, /CI\/CD/);
+  assert.match(firstAz, /AI Testing/);
   await page.click('[data-sort="path"]');
   const firstPath = await page.locator('.card h3 a').first().textContent();
   assert.match(firstPath, /Playwright/);
@@ -208,8 +208,10 @@ test('auth guard: redirects logged-out desktop, blocks mobile, and shows timeout
   // Desktop redirect when logged out
   const ctx1 = await browser.newContext({ viewport: { width: 1280, height: 800 } });
   const p1 = await ctx1.newPage();
-  await p1.goto(baseUrl + '/playwright');
-  await p1.waitForURL((u) => u.pathname === '/' && u.searchParams.get('login') === '1');
+  await Promise.all([
+    p1.waitForURL((u) => u.pathname === '/' && u.searchParams.get('login') === '1'),
+    p1.goto(baseUrl + '/playwright'),
+  ]);
   await p1.waitForSelector('#authModal:not([hidden])');
   await ctx1.close();
 
