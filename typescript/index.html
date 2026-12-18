@@ -901,6 +901,12 @@ pre.treport .gt{color:var(--warn-ink);font-weight:700}
 .vfields > div{display:grid;grid-template-columns:minmax(70px,max-content) 1fr;gap:10px;padding:1px 0}
 .vfields .vn{color:var(--ink-soft)}
 .kbv pre.jb{white-space:pre-wrap}
+.nb.freebtn{width:auto;min-width:0;padding:0 9px;gap:4px;font-family:var(--ui);font-size:11.5px;font-weight:700;white-space:nowrap;border:1px solid var(--line)}
+.nb.freebtn.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.free-hint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--accent-soft);color:var(--ink-soft);font-size:12.5px;line-height:1.45}
+.free-hint[hidden]{display:none!important}
+.free-hint span{flex:1;min-width:160px}
+.free-hint .btn{flex:none}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -948,6 +954,7 @@ setTimeout(function(){if(window.__hubGuardLoaded||!document.documentElement.clas
           <span class="ls-badge" id="lsNum">1</span>
           <div class="ls-titles"><small id="lsMod">Getting started</small><h2 id="lsTitle">Lesson</h2></div>
           <div class="ls-nav">
+            <button class="nb freebtn" id="freePlayBtn" type="button" title="Switch to Free play (no TODOs)">&infin; Free play</button>
             <button class="nb" id="lsPrev" type="button" aria-label="Previous lesson" title="Previous lesson">&#8249;</button>
             <button class="nb" id="lsNext" type="button" aria-label="Next lesson" title="Next lesson">&#8250;</button>
           </div>
@@ -964,6 +971,7 @@ setTimeout(function(){if(window.__hubGuardLoaded||!document.documentElement.clas
             <ol class="ls-tasks" id="lsTasks"></ol>
           </section>
           <p class="ls-note" id="lsNote" hidden></p>
+          <div class="free-hint" id="freeHint" hidden><span>Your code ran cleanly &mdash; testing custom code? Switch to <b>Free play</b> so lesson tasks don&rsquo;t get in your way.</span><button class="btn sm" id="freeHintBtn" type="button">&infin; Free play</button></div>
           <div class="ls-actions">
             <span class="spacer"></span>
             <button class="btn sm" id="nextBtn" type="button" hidden>Next lesson &#8250;</button>
@@ -4936,6 +4944,8 @@ function checkTasks() {
   const c = taskCtx();
   const fresh = [];
   L.tasks.forEach(([, f], i) => { if (LS.done.has(i)) return; let ok = false; try { ok = !!f(c); } catch (e) { ok = false; } if (ok) { LS.done.add(i); fresh.push(i); } });
+  const _fh = $('#freeHint');
+  if (_fh) { const _all = LS.done.size === L.tasks.length; _fh.hidden = _all || !(!PLAY && LS.lastRun && LS.lastRun.ok && !(LS.lastRun.tscErrs && LS.lastRun.tscErrs.length) && !LS.lastRun.ex && (LS.lastRun.ran || LS.lastRun.tscRan) && EF.files.some(f => EF.src.get(f) !== EF.starters.get(f))); }
   if (!fresh.length) return;
   store.set('ticks:' + L.id, [...LS.done]);
   renderTasks(fresh);
@@ -4950,6 +4960,12 @@ function projectFiles(L) {
   for (const [k, v] of Object.entries(L.project || {})) { if (v === null) f.delete(k); else f.set(k, v); }
   return f;
 }
+
+let LAST_GUIDED_IDX = 0;
+const sandboxIdx = () => LESSONS.findIndex(x => x.id === 'sandbox' || x.id === 'sb-freestyle' || !x.tasks.length);
+const goSandbox = () => { const si = sandboxIdx(); if (si >= 0) { if (!$('#drawer').hidden) openDrawer(false); loadLesson(si); } };
+$('#freePlayBtn')?.addEventListener('click', () => { const L = typeof LESSON === 'function' ? LESSON() : LESSONS[LS.idx]; if (L && !L.tasks.length) loadLesson(LAST_GUIDED_IDX); else goSandbox(); });
+$('#freeHintBtn')?.addEventListener('click', goSandbox);
 function loadLesson(idx, opt = {}) {
   stopPlay();
   if (RUN) ABORT = true;
@@ -4977,6 +4993,8 @@ function loadLesson(idx, opt = {}) {
   clearConsole(); renderVars(); renderFiles(); syncPrompt();
   const anySaved = names.some(f => EF.src.get(f) !== EF.starters.get(f));
   summary(anySaved && !opt.fresh ? 'Welcome back — your code is as you left it. Press ▶ Run.' : `Ready. ▶ Run runs: ${L.cmd}`);
+  if (LESSONS[idx] && LESSONS[idx].tasks.length) LAST_GUIDED_IDX = idx;
+  const _fh = $('#freeHint'); if (_fh) _fh.hidden = true;
   renderLesson(); updateProgress(); hideToast();
   store.set('cur', L.id);
   HINTS.clear(); OPENTODO.clear();
@@ -4992,6 +5010,8 @@ function renderLesson() {
   $('#showBtn').disabled = !(L.solution || L.solutionFiles || (L.steps && L.steps.some(s => s[0] === 'cmd')));
   $('#lsNow').innerHTML = `<b>${numOf(L)}</b> ${esc(L.title)}`;
   $('#lsPrev').disabled = LS.idx === 0; $('#lsNext').disabled = LS.idx === LESSONS.length - 1;
+  const _fp = $('#freePlayBtn');
+  if (_fp) { const _inFree = !(L.tasks && L.tasks.length); _fp.classList.toggle('on', _inFree); _fp.setAttribute('aria-pressed', String(_inFree)); _fp.innerHTML = _inFree ? '&larr; Lesson' : '&infin; Free play'; _fp.title = _inFree ? 'Return to guided lesson' : 'Switch to Free play (no TODOs)'; }
   renderTasks([]);
   $('#lsBody').scrollTop = 0;
 }

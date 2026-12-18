@@ -501,6 +501,12 @@ body.splitting-y{cursor:row-resize;user-select:none}
   .tl,.cn.enter .dot,.edge.enter,.lbl.enter,.cn.head .halo,.btn.stop,.rdots i.new{animation:none!important}
   .edge.enter{stroke-dasharray:none;stroke-dashoffset:0}
 }
+.nb.freebtn{width:auto;min-width:0;padding:0 9px;gap:4px;font-family:var(--ui);font-size:11.5px;font-weight:700;white-space:nowrap;border:1px solid var(--line)}
+.nb.freebtn.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.free-hint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--accent-soft);color:var(--ink-soft);font-size:12.5px;line-height:1.45}
+.free-hint[hidden]{display:none!important}
+.free-hint span{flex:1;min-width:160px}
+.free-hint .btn{flex:none}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -548,6 +554,7 @@ if(!matchMedia('(max-width:880px), (hover:none) and (pointer:coarse) and (max-wi
           <span class="ls-badge" id="lsNum">1.1</span>
           <div class="ls-titles"><small id="lsMod">Getting started</small><h2 id="lsTitle">Lesson</h2></div>
           <div class="ls-nav">
+            <button class="nb freebtn" id="freePlayBtn" type="button" title="Switch to Free play (no TODOs)">&infin; Free play</button>
             <button class="nb" id="lsPrev" aria-label="Previous lesson" title="Previous lesson">&#8249;</button>
             <button class="nb" id="lsNext" aria-label="Next lesson" title="Next lesson">&#8250;</button>
             <button class="nb" id="lsFold" aria-label="Hide lesson notes" aria-expanded="true" title="Hide lesson notes">&#9662;</button>
@@ -559,6 +566,7 @@ if(!matchMedia('(max-width:880px), (hover:none) and (pointer:coarse) and (max-wi
           <ol class="ls-tasks" id="lsTasks"></ol>
           <p class="ls-note" id="lsNote" hidden></p>
           <p class="ls-hint" id="lsHintText" hidden></p>
+          <div class="free-hint" id="freeHint" hidden><span>Your code ran cleanly &mdash; testing custom code? Switch to <b>Free play</b> so lesson tasks don&rsquo;t get in your way.</span><button class="btn sm" id="freeHintBtn" type="button">&infin; Free play</button></div>
           <div class="ls-actions">
             <button class="btn sm" id="hintBtn" type="button">Hint</button>
             <span class="spacer"></span>
@@ -664,7 +672,7 @@ if(!matchMedia('(max-width:880px), (hover:none) and (pointer:coarse) and (max-wi
   </div>
   <div class="ls-progress" aria-hidden="true"><i id="lsBar"></i></div>
   <div class="ls-list" id="lsList"></div>
-  <div class="ls-dfoot"><span class="spacer">Progress is saved in this browser.</span><button class="btn sm" id="resetProgress" type="button">Reset progress</button></div>
+  <div class="ls-dfoot"><span class="spacer">Progress is saved in this browser.</span><button class="btn sm" id="sandboxBtn" type="button" title="Jump straight to open sandbox mode">&infin; Free play</button><button class="btn sm" id="resetProgress" type="button">Reset progress</button></div>
 </aside>
 
 <div class="toast" id="toast" role="status"></div>
@@ -3184,15 +3192,6 @@ const LESSONS = [
  solution: ['git switch -c add-reviews', 'echo "## Reviews" >> README.md', 'git commit -am "Add reviews section"', 'git push -u origin add-reviews', {pr: 'add-reviews'}, 'git switch main', 'git pull', 'git branch -d add-reviews', 'git log --oneline --graph']},
 
 /* ---- Practice ---- */
-{id: 'sandbox', mod: 'Practice', title: 'Free play sandbox',
- goal: `No tasks — just a repository to experiment in. It has three commits and is already pushed to ${cd('origin')}. Try anything; the <b>Simulate teammate push</b> button in the Remote card gives you incoming work, and <b>Start over</b> resets it all.`,
- cmds: ['git status', 'git log --oneline --graph --all', 'git switch -c idea', 'git fetch'],
- setup(A) { A.base(3); A.emptyServer(URL_YOU); A.git('remote add origin ' + URL_YOU); A.git('push -u origin main'); },
- tasks: [],
- note: 'Ideas: create two branches that conflict and merge them; rebase one onto the other; stash, switch, pop; delete a branch and rescue it with the reflog.',
- hint: 'The Cheat sheet tab lists everything this terminal understands.',
- solution: []},
-
 {id: 'wrongbranch', mod: 'Practice', title: 'Challenge: wrong branch',
  goal: `Oops — you made two commits on ${cd('main')} that were meant for a ${cd('login')} branch. Move them onto ${cd('login')} and put main back where it was, without losing anything.`,
  cmds: ['git log --oneline'],
@@ -3237,6 +3236,15 @@ const LESSONS = [
  note: 'The conflict markers show your headline under HEAD and Priya\'s under origin/main. Write one headline that works for both, or keep one.',
  hint: `After ${cd('git pull')} fails, open index.html in the Files tab, fix it, then ${cd('git add index.html')}, ${cd('git commit')}, ${cd('git push')}.`,
  solution: ['git push', 'git pull', {edit: 'index.html', resolve: 'ours'}, 'git add index.html', 'git commit -m "Merge Priya\'s headline"', 'git push']},
+
+{id: 'sandbox', mod: 'Sandbox (optional)', title: 'Free play sandbox',
+ goal: `No tasks — just a repository to experiment in. It has three commits and is already pushed to ${cd('origin')}. Try anything; the <b>Simulate teammate push</b> button in the Remote card gives you incoming work, and <b>Start over</b> resets it all.`,
+ cmds: ['git status', 'git log --oneline --graph --all', 'git switch -c idea', 'git fetch'],
+ setup(A) { A.base(3); A.emptyServer(URL_YOU); A.git('remote add origin ' + URL_YOU); A.git('push -u origin main'); },
+ tasks: [],
+ note: 'Ideas: create two branches that conflict and merge them; rebase one onto the other; stash, switch, pop; delete a branch and rescue it with the reflog.',
+ hint: 'The Cheat sheet tab lists everything this terminal understands.',
+ solution: []},
 ];
 
 /* ============================================================
@@ -3900,6 +3908,13 @@ function runSetup(L) {
   LS.base = {head: h, parent: h ? (S.commits[h].parents[0] ?? null) : null, branch: curBranch(), files: {...S.wd}, tips: {...S.branches}, marks};
 }
 function saveSession() { store.set('session', {v: 1, id: LESSONS[LS.idx].id, S, log: LS.log.slice(-200), done: [...LS.done], base: LS.base}); }
+
+let LAST_GUIDED_IDX = 0;
+const sandboxIdx = () => LESSONS.findIndex(x => x.id === 'sandbox' || x.id === 'sb-freestyle' || !x.tasks.length);
+const goSandbox = () => { const si = sandboxIdx(); if (si >= 0) { if (!$('#drawer').hidden) openDrawer(false); loadLesson(si); } };
+$('#freePlayBtn')?.addEventListener('click', () => { const L = typeof LESSON === 'function' ? LESSON() : LESSONS[LS.idx]; if (L && !L.tasks.length) loadLesson(LAST_GUIDED_IDX); else goSandbox(); });
+$('#freeHintBtn')?.addEventListener('click', goSandbox);
+$('#sandboxBtn')?.addEventListener('click', goSandbox);
 function loadLesson(idx, opt = {}) {
   stopPlay();
   idx = Math.max(0, Math.min(LESSONS.length - 1, idx));
@@ -3917,6 +3932,8 @@ function loadLesson(idx, opt = {}) {
   termNote(`<b>${L.num} · ${esc(L.title)}</b>\n${restored ? 'Welcome back — your repository is exactly as you left it.' : `Type commands below. ${cd('git status')} is always a good first move. ${cd('help')} lists what this terminal can do.`}`);
   $('#xpList').innerHTML = '';
   addExplain({title: restored ? 'Picking up where you left off' : `Lesson ${L.num}: ${L.title}`, tone: 'info', body: restored ? 'Your repository, terminal history and task ticks were saved in this browser.' : `Each command you run is explained here in plain English. The cards at the top show where your files are — <b>working directory → staging area → repository → remote</b> — and the graph shows every commit.`});
+  if (LESSONS[idx] && LESSONS[idx].tasks.length) LAST_GUIDED_IDX = idx;
+  const _fh = $('#freeHint'); if (_fh) _fh.hidden = true;
   renderLesson(); renderAll(false); updateProgress();
   setTab('explain');
   saveSession();
@@ -3933,6 +3950,8 @@ function renderLesson() {
   $('#showBtn').disabled = !L.solution.length;
   $('#lsNow').innerHTML = `<b>${L.num}</b> ${esc(L.title)}`;
   $('#lsPrev').disabled = LS.idx === 0; $('#lsNext').disabled = LS.idx === LESSONS.length - 1;
+  const _fp = $('#freePlayBtn');
+  if (_fp) { const _inFree = !(L.tasks && L.tasks.length); _fp.classList.toggle('on', _inFree); _fp.setAttribute('aria-pressed', String(_inFree)); _fp.innerHTML = _inFree ? '&larr; Lesson' : '&infin; Free play'; _fp.title = _inFree ? 'Return to guided lesson' : 'Switch to Free play (no TODOs)'; }
   renderTasks([]);
 }
 function renderTasks(fresh) {
@@ -3945,12 +3964,14 @@ function checkTasks() {
   const L = LESSONS[LS.idx]; if (!L.tasks.length) return;
   const c = ctx(), fresh = [];
   L.tasks.forEach(([, fn], i) => { if (LS.done.has(i)) return; let ok = false; try { ok = !!fn(c, R); } catch (e) { ok = false; } if (ok) { LS.done.add(i); fresh.push(i); } });
+  const _fh = $('#freeHint');
+  if (_fh) { const _all = LS.done.size === L.tasks.length; _fh.hidden = _all || !(!PLAY && LS.log && LS.log.length > 0 && R && R.ok); }
   if (!fresh.length) return;
   renderTasks(fresh);
   if (LS.done.size === L.tasks.length) {
     doneSet.add(L.id); store.set('done', [...doneSet]); updateProgress();
     const next = LESSONS[LS.idx + 1];
-    addExplain({title: `Lesson ${L.num} complete`, tone: 'ok', body: next ? `Nice work. Next up: <b>${next.num} ${esc(next.title)}</b> — or keep experimenting here.` : 'That was the last lesson. The sandbox (7.1) is always there for practice.'});
+    addExplain({title: `Lesson ${L.num} complete`, tone: 'ok', body: next ? `Nice work. Next up: <b>${next.num} ${esc(next.title)}</b> — or keep experimenting here.` : 'That was the last lesson. Free play sandbox is always available for optional practice.'});
     toast(`<b>Lesson ${L.num} complete</b>${next ? ` &middot; Next: ${esc(next.title)}` : ''}`, next ? () => loadLesson(LS.idx + 1) : null, 7000);
   }
 }

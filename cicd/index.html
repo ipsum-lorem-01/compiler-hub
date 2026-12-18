@@ -730,6 +730,12 @@ select.fi{font-family:var(--ui);cursor:pointer;padding-inline:6px}
   .ls-tasks li.just .ck,.btn.stop,.si.running,.actor.busy i,.slot.busy::after,.sv td.c-running,.graph svg.edges path.live{animation:none!important}
   .pkt,.lnhl{transition:none!important}
 }
+.nb.freebtn{width:auto;min-width:0;padding:0 9px;gap:4px;font-family:var(--ui);font-size:11.5px;font-weight:700;white-space:nowrap;border:1px solid var(--line)}
+.nb.freebtn.on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.free-hint{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 11px;border-radius:10px;border:1px solid var(--line);background:var(--accent-soft);color:var(--ink-soft);font-size:12.5px;line-height:1.45}
+.free-hint[hidden]{display:none!important}
+.free-hint span{flex:1;min-width:160px}
+.free-hint .btn{flex:none}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -780,6 +786,7 @@ if(!matchMedia('(max-width:880px), (hover:none) and (pointer:coarse) and (max-wi
           <span class="ls-badge" id="lsNum">1.1</span>
           <div class="ls-titles"><small><span id="lsTool" class="tool jk">JENKINS</span><span id="lsMod">Module</span></small><h2 id="lsTitle">Lesson</h2></div>
           <div class="ls-nav">
+            <button class="nb freebtn" id="freePlayBtn" type="button" title="Switch to Free play (no TODOs)">&infin; Free play</button>
             <button class="nb hintnb" id="hintBtn" type="button" aria-label="Show a hint" title="Hint">?</button>
             <button class="nb" id="lsPrev" type="button" aria-label="Previous lesson" title="Previous lesson">&#8249;</button>
             <button class="nb" id="lsNext" type="button" aria-label="Next lesson" title="Next lesson">&#8250;</button>
@@ -792,6 +799,7 @@ if(!matchMedia('(max-width:880px), (hover:none) and (pointer:coarse) and (max-wi
           <ol class="ls-tasks" id="lsTasks"></ol>
           <p class="ls-note" id="lsNote" hidden></p>
           <p class="ls-hint" id="lsHintText" hidden></p>
+          <div class="free-hint" id="freeHint" hidden><span>Your code ran cleanly &mdash; testing custom code? Switch to <b>Free play</b> so lesson tasks don&rsquo;t get in your way.</span><button class="btn sm" id="freeHintBtn" type="button">&infin; Free play</button></div>
           <div class="ls-actions">
             <span class="spacer"></span>
             <button class="btn sm" id="nextBtn" type="button" hidden>Next lesson &#8250;</button>
@@ -901,7 +909,7 @@ if(!matchMedia('(max-width:880px), (hover:none) and (pointer:coarse) and (max-wi
   </div>
   <div class="ls-progress" aria-hidden="true"><i id="lsBar"></i></div>
   <div class="ls-list" id="lsList"></div>
-  <div class="ls-dfoot"><span class="spacer">Progress and your work are saved in this browser.</span><button class="btn sm" id="resetProgress" type="button">Reset progress</button></div>
+  <div class="ls-dfoot"><span class="spacer">Progress and your work are saved in this browser.</span><button class="btn sm" id="sandboxBtn" type="button" title="Jump straight to open sandbox mode">&infin; Free play</button><button class="btn sm" id="resetProgress" type="button">Reset progress</button></div>
 </aside>
 
 <div class="dscrim" id="dscrim" hidden></div>
@@ -8574,6 +8582,8 @@ function checkTasks() {
   const c = {code: CUR.tool === 'freestyle' ? '' : stripComments(CUR.text, CUR.tool === 'azure'), J: CUR.J, P: PLAN, runs: W.runs, U: LS.ui, W};
   const fresh = [];
   L.tasks.forEach(([, fn], i) => { if (LS.done.has(i)) return; let ok = false; try { ok = !!fn(c); } catch (e) { ok = false; } if (ok) { LS.done.add(i); fresh.push(i); } });
+  const _fh = $('#freeHint');
+  if (_fh) { const _all = LS.done.size === L.tasks.length; _fh.hidden = _all || !(!PLAY && W && W.runs && W.runs.length > 0 && W.runs[W.runs.length - 1].result === 'SUCCESS' && CUR && CUR.tool !== 'freestyle' && CUR.text !== (L.script || L.yaml || '')); }
   if (!fresh.length) return;
   store.set('ticks:' + L.id, [...LS.done]);
   renderTasks(fresh);
@@ -8584,6 +8594,13 @@ function checkTasks() {
   }
 }
 function migrateJ(saved) { const base = FS_DEFAULT(saved.name); const merge = (a, b) => { for (const k of Object.keys(a)) if (b[k] === undefined) b[k] = a[k]; else if (a[k] && typeof a[k] === 'object' && !Array.isArray(a[k])) merge(a[k], b[k]); return b; }; return merge(base, JSON.parse(JSON.stringify(saved))); }
+
+let LAST_GUIDED_IDX = 0;
+const sandboxIdx = () => LESSONS.findIndex(x => x.id === 'sandbox' || x.id === 'sb-freestyle' || !x.tasks.length);
+const goSandbox = () => { const si = sandboxIdx(); if (si >= 0) { if (!$('#drawer').hidden) openDrawer(false); loadLesson(si); } };
+$('#freePlayBtn')?.addEventListener('click', () => { const L = typeof LESSON === 'function' ? LESSON() : LESSONS[LS.idx]; if (L && !L.tasks.length) loadLesson(LAST_GUIDED_IDX); else goSandbox(); });
+$('#freeHintBtn')?.addEventListener('click', goSandbox);
+$('#sandboxBtn')?.addEventListener('click', goSandbox);
 function loadLesson(idx, opt = {}) {
   stopPlay();
   if (RUN) { RUN.aborting = true; RUN.dead = true; if (RUN.pause) { const p = RUN.pause; RUN.pause = null; p.resolve('abort'); } RUN = null; }
@@ -8611,6 +8628,8 @@ function loadLesson(idx, opt = {}) {
   syncName();
   if (fsMode) renderForm(); else { paint(); codewrap.scrollTop = 0; }
   validate();
+  if (LESSONS[idx] && LESSONS[idx].tasks.length) LAST_GUIDED_IDX = idx;
+  const _fh = $('#freeHint'); if (_fh) _fh.hidden = true;
   renderLesson(); updateProgress(); hideToast();
   store.set('cur', L.id);
   setOutTab('console'); setPipeTab('run');
@@ -8630,6 +8649,8 @@ function renderLesson() {
   $('#showBtn').disabled = !L.steps;
   $('#lsNow').innerHTML = `<b>${L.num}</b> ${esc(L.title)}`;
   $('#lsPrev').disabled = LS.idx === 0; $('#lsNext').disabled = LS.idx === LESSONS.length - 1;
+  const _fp = $('#freePlayBtn');
+  if (_fp) { const _inFree = !(L.tasks && L.tasks.length); _fp.classList.toggle('on', _inFree); _fp.setAttribute('aria-pressed', String(_inFree)); _fp.innerHTML = _inFree ? '&larr; Lesson' : '&infin; Free play'; _fp.title = _inFree ? 'Return to guided lesson' : 'Switch to Free play (no TODOs)'; }
   renderTasks([]);
 }
 function renderTasks(fresh) {
