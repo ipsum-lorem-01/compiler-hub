@@ -9,7 +9,7 @@ const PLAYGROUNDS = [
   'playwright', 'typescript', 'java', 'selenium', 'appium', 'postman', 'rest-assured',
   'sql', 'jmeter', 'python', 'deepeval', 'git', 'cicd',
 ];
-const GUARDED = [...PLAYGROUNDS, 'automation'];
+const GUARDED = [...PLAYGROUNDS, 'automation', 'dsa'];
 
 test('all guarded routes exist in middleware matcher and include HUB-GUARD + timeout fallback', () => {
   const mw = fs.readFileSync(path.join(root, 'middleware.js'), 'utf8');

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+<!--HUB-THEME--><script>(function(){var K='hub-theme',P='color-scheme',ls;try{ls=localStorage;}catch(e){return;}var t=ls.getItem(K)==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',t);try{ls.setItem(P,t);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.content=t;}catch(e){}})();</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-weight='700' font-size='14' fill='white'%3ESF%3C/text%3E%3C/svg%3E"
+    />
+    <script>
+      try {
+        var scheme = localStorage.getItem('color-scheme');
+        if (scheme === 'light' || scheme === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = scheme;
+        }
+      } catch (e) {}
+    </script>
+    <title>StepForge DSA — Intelligent Problem Decomposition</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="/dsa/assets/index-D0XLE_yN.js"></script>
+    <link rel="stylesheet" crossorigin href="/dsa/assets/index-CQWeDXvm.css">
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+  <body>
+<!--HUB-GUARD  One login for every compiler: hidden until auth/guard.js finds a session
+     (middleware.js already turns logged-out visitors away on Vercel).-->
+<style>html.hub-wait body{visibility:hidden}#hubTimeout{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px;background:#f6f4ef;color:#0d141f;font:15px/1.5 Calibri,Carlito,"Segoe UI",system-ui,sans-serif;text-align:center;visibility:visible!important}:root[data-theme="dark"] #hubTimeout{background:#0e131a;color:#e6edf5}#hubTimeout .ht-card{max-width:380px;padding:24px;border-radius:14px;border:1px solid rgba(128,128,128,.25)}#hubTimeout a,#hubTimeout button{display:inline-block;margin:8px 6px 0;padding:8px 14px;border-radius:8px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;border:0;background:#1c7ed6;color:#fff}
+.hub-dsa-strip{display:flex;align-items:center;gap:10px;padding:7px 14px;border-bottom:1px solid var(--border);background:var(--panel);font-size:13px}
+.hub-dsa-strip .btn{padding:4px 11px;border-radius:999px;border:1px solid var(--border);background:var(--panel-muted);color:var(--text);font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.hub-dsa-strip .btn:hover{border-color:var(--accent)}
+.hub-dsa-strip .spacer{flex:1}
+</style>
+<script src="../auth/config.js"></script>
+<script>(function(){var c=window.HUB_AUTH||{};if(!(c.url&&c.anonKey))return;
+document.documentElement.classList.add('hub-wait');
+if(!matchMedia('(max-width:880px), (hover:none) and (pointer:coarse) and (max-width:1180px)').matches&&!/(^|;\s*)sb-[^=]*-auth-token/.test(document.cookie))location.replace(new URL('../?login=1&next='+encodeURIComponent(location.pathname),location.href));
+setTimeout(function(){if(window.__hubGuardLoaded||!document.documentElement.classList.contains('hub-wait')||document.getElementById('hubTimeout'))return;var d=document.createElement('div');d.id='hubTimeout';d.innerHTML='<div class="ht-card"><h2>Could not verify your session</h2><p>The authentication check timed out. Check your connection and reload, or return to Compiler Hub.</p><button type="button" onclick="location.reload()">Reload</button><a href="'+new URL('../',location.href).pathname+'">Back to Compiler Hub</a></div>';document.body.appendChild(d);},7000);})();</script>
+<link rel="stylesheet" href="../auth/header.css">
+<script type="module" src="../auth/guard.js"></script>
+<!--HUB-GUARD-END-->
+<div class="hub-dsa-strip">
+  <span style="font-weight:700;color:var(--text)">Compiler Hub &middot; DSA Studio</span>
+  <span class="spacer"></span>
+  <button class="btn" id="theme" type="button" style="display:none">Theme</button>
+</div>
+    <div id="root"></div>
+  </body>
+</html>

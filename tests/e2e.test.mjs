@@ -81,7 +81,7 @@ test('hub page: search, sort, theme toggle, modal accessibility, and ?next selec
   page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
 
   await page.goto(baseUrl + '/');
-  assert.equal(await page.locator('.card:not([hidden])').count(), 13);
+  assert.equal(await page.locator('.card:not([hidden])').count(), 14);
 
   // Category filter pills
   await page.click('.cats [data-cat="languages"]');
@@ -92,8 +92,10 @@ test('hub page: search, sort, theme toggle, modal accessibility, and ?next selec
   assert.equal(await page.locator('.card:not([hidden])').count(), 1); // Appium
   await page.click('.cats [data-cat="api"]');
   assert.equal(await page.locator('.card:not([hidden])').count(), 2); // Postman, REST Assured
+  await page.click('.cats [data-cat="dsa"]');
+  assert.equal(await page.locator('.card:not([hidden])').count(), 1); // DSA Studio
   await page.click('.cats [data-cat="all"]');
-  assert.equal(await page.locator('.card:not([hidden])').count(), 13);
+  assert.equal(await page.locator('.card:not([hidden])').count(), 14);
 
   // Search filter + empty-state clear button
   await page.fill('#q', 'pytest');
@@ -102,7 +104,7 @@ test('hub page: search, sort, theme toggle, modal accessibility, and ?next selec
   assert.equal(await page.locator('.card:not([hidden])').count(), 0);
   await page.waitForSelector('#clearq:visible');
   await page.click('#clearq');
-  assert.equal(await page.locator('.card:not([hidden])').count(), 13);
+  assert.equal(await page.locator('.card:not([hidden])').count(), 14);
 
   // Sort A-Z and back
   await page.click('[data-sort="az"]');
@@ -308,6 +310,7 @@ test('all 13 playgrounds and training map boot without errors, run lesson 1, and
 
   const pages = [
     { slug: 'automation', runSel: null },
+    { slug: 'dsa', runSel: null },
     { slug: 'playwright', runSel: '#run' },
     { slug: 'typescript', runSel: '#runBtn' },
     { slug: 'java', runSel: '#runBtn' },
